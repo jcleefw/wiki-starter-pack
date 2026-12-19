@@ -22,6 +22,7 @@ The pack starts a client-project wiki small: a pattern doc and a seed, ingest fi
 | `pack/` | A new wiki repo's day-one root |
 
 - **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo.
+- **No domain and no source tool in `pack/`, `catalog/` or `working-styles/`.** The benchmark's shapes stay in the test projects. The guard blocks any word from `workshop/benchmark-words.txt`.
 - **Skills live in `working-styles/<user>/skills/` for now.** `.claude/skills` is a symlink to them.
 
 ## Records
