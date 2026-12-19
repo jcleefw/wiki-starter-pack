@@ -2,7 +2,7 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-19
+updated: 2026-12-20
 plans: [workshop/plans/pack-restructure.md]
 ---
 
@@ -39,5 +39,5 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`), `check.mjs`, `.gitignore`, `rules/redaction.md`, the redaction-checker agent, the add skill and `profile.mjs` (add takes its time zone) are in. Next: `ingest.mjs`, then `guard.mjs` and `.claude/settings.json` with a prompt hook that asks the missing profile answers. The generator must copy the `.claude/` symlinks as links. | Agent |
+| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`), `check.mjs`, `.gitignore`, `rules/redaction.md`, the redaction-checker agent, the add skill and `profile.mjs` (add takes its time zone) and `ingest.mjs` (start, verdict, finish, stop) are in. Next: `guard.mjs`, which also refuses a page commit made outside an ingest, and `.claude/settings.json` with a prompt hook that asks the missing profile answers. The generator must copy the `.claude/` symlinks as links. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |

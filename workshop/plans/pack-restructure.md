@@ -82,7 +82,7 @@ pack/
 ├─ README.md              step 3
 ├─ wiki.config.json       timestamps format, subject kind
 ├─ installed.md           own catalog, empty at the start
-├─ .gitignore             profile and local logs
+├─ .gitignore             profile, local logs, held sources, the ingest lock
 ├─ .githooks/pre-commit   runs the guard
 ├─ .claude/settings.json  hooks; skills and agents linked from .agents/
 ├─ .agents/
@@ -107,7 +107,8 @@ pack/
       ├─ sources/
       ├─ pages/         subjects/, concepts/, how-to/, answers/
       ├─ index.md       written by scripts
-      └─ log.md         written by scripts
+      ├─ log.md         written by scripts
+      └─ ingested.json  the version of each source the last ingest read
 ```
 
 - The default ingest reads every source changed since the last ingest. Other strategies come later as catalog fixes.
