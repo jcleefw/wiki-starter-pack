@@ -1,0 +1,35 @@
+// Tests for the diary check: what it flags and what it leaves alone.
+//   node --test working-styles/jc/scripts/test/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { checkSection } from '../diary-check.mjs';
+
+const bullets = (...lines) => lines.map((text, i) => ({ line: i + 1, text: `- ${text}` }));
+
+test('diary: dated bullets in order are flagged', () => {
+  const r = checkSection(bullets('A on 2026-11-01.', 'B on 2026-11-05.', 'C on 2026-11-10.', 'D on 2026-11-20.'));
+  assert.match(r.join(' '), /date order/);
+});
+
+test('diary: dated bullets out of order or with gaps are not a run', () => {
+  assert.deepEqual(checkSection(bullets('A on 2026-11-20.', 'B on 2026-11-05.', 'C no date.', 'D on 2026-11-30.', 'E on 2026-11-10.')), []);
+});
+
+test('diary: four bullets that report a conversation are flagged, three are not', () => {
+  const said = ['Acme said A.', 'Acme replied B.', 'The client confirmed C.', 'Sam says D.'];
+  assert.match(checkSection(bullets(...said)).join(' '), /said/);
+  assert.deepEqual(checkSection(bullets(...said.slice(0, 3))), []);
+});
+
+test('diary: two clock times are raw readings', () => {
+  assert.match(checkSection(bullets('Read -6,584 W at 12:05 UTC.', 'Read +2,277 W at 00:00:25 UTC.')).join(' '), /readings/);
+});
+
+test('diary: many dates alone are a status list, not a diary', () => {
+  const r = checkSection(bullets('A as of 2026-11-20.', 'B as of 2026-11-02.', 'C as of 2026-11-15.', 'D as of 2026-11-01.', 'E as of 2026-11-26.', 'F plain.'));
+  assert.deepEqual(r, []);
+});
+
+test('diary: a clean state section has no flag', () => {
+  assert.deepEqual(checkSection(bullets('`m2P` is meter-2 power in W.', 'A negative value means meter-2 is wired wrong.')), []);
+});

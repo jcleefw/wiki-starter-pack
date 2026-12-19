@@ -4,3 +4,4 @@
 *.local.*
 *.jsonl
 .DS_Store
+.agents/discuss.flag
