@@ -1,0 +1,6 @@
+# Private per-user answers and local logs
+.agents/profile.local.env
+.agents/context-warnings.jsonl
+*.local.*
+*.jsonl
+.DS_Store
