@@ -38,10 +38,3 @@ test('status labels: a label with its meaning, or a link, is not flagged', () =>
   assert.deepEqual(labelsIn('- Run the `status-trim` skill and `plan-check.mjs`.'), []);
 });
 
-test('status-trim: a vendor follow-up is flagged, other vendor lines are not', () => {
-  assert.deepEqual(flagsIn('- Hold the minSoc closure until SAJ replies.', ['SAJ']), ['vendor follow-up: move to the vendor page or gaps.md']);
-  assert.deepEqual(flagsIn('- Waiting on Globex to confirm the limit.', ['Globex']), ['vendor follow-up: move to the vendor page or gaps.md']);
-  assert.deepEqual(flagsIn('- Karen confirms the draft.'), []);
-  assert.deepEqual(flagsIn('- SAJ: last refreshed and ingested 2026-12-15.'), []);
-  assert.deepEqual(flagsIn('| Send the Acme ask | JC |', ['Acme']), []);
-});

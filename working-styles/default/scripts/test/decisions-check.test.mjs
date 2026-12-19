@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { editedRows, rowsOf, vendorRows, vendorNames, copiedRuns, decisionsCheck, longRows, rowLengths, LONG_ROW, DECISIONS_FILE } from '../decisions-check.mjs';
+import { editedRows, rowsOf, copiedRuns, decisionsCheck, longRows, rowLengths, LONG_ROW, DECISIONS_FILE } from '../decisions-check.mjs';
 
 const A = '| 2026-11-26 | **Reviewer blocks only on facts.** |';
 const B = '| 2026-11-27 | **Reviewer blocks diary pages.** |';
@@ -79,35 +79,6 @@ test('decisions-check: a first commit of the file does not warn', () => {
   fs.writeFileSync(file, HEAD);
   sh(dir, ['add', '.']);
   assert.deepEqual(decisionsCheck([DECISIONS_FILE], dir), []);
-});
-
-test('decisions-check: a new row that names a vendor warns', () => {
-  const row = '| 2026-11-29 | **Acme auth is covered by onboarding.** |';
-  assert.deepEqual(vendorRows(HEAD, `${HEAD}${row}\n`, ['acme', 'umbrella']), [row]);
-});
-
-test('decisions-check: a new row with no vendor does not warn', () => {
-  assert.deepEqual(vendorRows(HEAD, `${HEAD}| 2026-11-29 | **No counts in plans.** |\n`, ['acme']), []);
-});
-
-test('decisions-check: an existing row that names a vendor does not warn', () => {
-  const old = `${HEAD}| 2026-11-23 | **Other vendors are a mention only (initech).** |\n`;
-  assert.deepEqual(vendorRows(old, old, ['initech']), []);
-});
-
-test('decisions-check: vendor names come from folders, so a new vendor is covered', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'vendors-'));
-  fs.mkdirSync(path.join(root, 'integrations/newvendor'), { recursive: true });
-  fs.mkdirSync(path.join(root, 'wiki/pages/vendors/other-vendor'), { recursive: true });
-  assert.deepEqual(vendorNames(root).sort(), ['newvendor', 'other-vendor']);
-  const row = '| 2026-11-29 | **NewVendor needs a guide.** |';
-  assert.deepEqual(vendorRows(HEAD, `${HEAD}${row}\n`, vendorNames(root)), [row]);
-});
-
-test('decisions-check: a workspace with no vendor folders warns for nothing', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'novendors-'));
-  assert.deepEqual(vendorNames(root), []);
-  assert.deepEqual(vendorRows(HEAD, `${HEAD}| 2026-11-29 | **Anything.** |\n`, []), []);
 });
 
 test('decisions-check: copied wording in a new status line warns', () => {

@@ -1,9 +1,7 @@
 #!/usr/bin/env node
-// Prints the length of each new or edited row in either decision file (DECISIONS-LEN), and warns DECISIONS-LONG over 300 characters.
-// Warns when a commit edits or removes a row that is already in workshop/decisions.md, adds a row that names a vendor (a folder in `integrations/`, `vendor-docs/` or `wiki/pages/vendors/`), or leaves a workshop/decisions.md row and a status.md line with shared wording.
+// Prints the length of each new or edited row in the decision file (DECISIONS-LEN), and warns DECISIONS-LONG over 300 characters.
+// Warns when a commit edits or removes a row that is already in workshop/decisions.md, or leaves a workshop/decisions.md row and a status.md line with shared wording.
 //   decisions-check.mjs    Compare the staged workshop/decisions.md with the last commit. Always exits 0: it warns, it never blocks.
-// Vendor facts and vendor choices go in the wiki or `project/guides/<vendor>.md`, not here (the file's header says so).
-// A vendor name can be a fair example in a rule, so the agent checks the row and says why it stays.
 // The same decision in both files breaks "where a plan line goes". A script finds copied wording (a run of 8 words), not a paraphrase.
 // A row is a table line that starts with a date. A new row is fine. A row that only moves is fine.
 // A row whose text changed, or that is gone, is listed. A refactor can be a valid edit, so the agent
@@ -11,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, git, rawPrefix } from './lib.mjs';
+import { DEFAULT_ROOT, git } from './lib.mjs';
 
 export const DECISIONS_FILE = 'workshop/decisions.md';
 
@@ -24,37 +22,10 @@ export function editedRows(before, after) {
   return rowsOf(before).filter((row) => !kept.has(row));
 }
 
-// A vendor is a folder in one of these places. A new vendor is covered once it has a folder.
-export const VENDOR_DIRS = ['integrations', 'vendor-docs', 'wiki/pages/vendors'];
-
-const RAW_KINDS = new Set(['integrations', 'vendor-docs']);
-
-export function vendorNames(root = DEFAULT_ROOT) {
-  const names = new Set();
-  for (const dir of VENDOR_DIRS) {
-    try {
-      for (const e of fs.readdirSync(path.join(root, RAW_KINDS.has(dir) ? `${rawPrefix(root)}${dir}` : dir), { withFileTypes: true })) if (e.isDirectory()) names.add(e.name.toLowerCase());
-    } catch {
-      // the folder does not exist in this workspace
-    }
-  }
-  return [...names];
-}
-
-// New rows (in `after`, not in `before`) that name a vendor.
-export function vendorRows(before, after, names = vendorNames()) {
-  if (!names.length) return [];
-  const re = new RegExp(`\\b(${names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
-  const had = new Set(rowsOf(before));
-  return rowsOf(after).filter((row) => !had.has(row) && re.test(row));
-}
-
 // A new or reworded row is measured against this many characters. A decision row is short: the decision, then the reason.
 export const LONG_ROW = 300;
-export const CONTENT_FILE = 'wiki/content-decisions.md';
-export const PROJECT_FILE = 'project/decisions.md';
 // Every decision file, by kind: how agents work, how pages are written, rules only this project would make.
-export const DECISION_FILES = [DECISIONS_FILE, CONTENT_FILE, PROJECT_FILE];
+export const DECISION_FILES = [DECISIONS_FILE];
 
 // New or reworded rows of `after`, with their length.
 export function rowLengths(before, after) {
@@ -195,13 +166,6 @@ function rowChecks(files, root) {
         msg: `an existing row was edited or removed: "${row.slice(0, 90)}…". Check that editing it was a decision the user made, and say so.`,
       }))
     : [];
-  const vendor = touchesDecisions
-    ? vendorRows(before, after, vendorNames(root)).map((row) => ({
-        code: 'DECISIONS-VENDOR',
-        file: DECISIONS_FILE,
-        msg: `a new row names a vendor: "${row.slice(0, 90)}…". Vendor facts go in the wiki or the vendor guide. Keep it only if the rule is about how the setup works.`,
-      }))
-    : [];
   // A new row is checked against all of status.md. A new status line is checked against all the rows.
   // So the copy is found even when the two files are committed at different times.
   const dup = [];
@@ -222,7 +186,7 @@ function rowChecks(files, root) {
       });
     }
   }
-  return [...edited, ...vendor, ...dup, ...long];
+  return [...edited, ...dup, ...long];
 }
 
 export function main() {

@@ -5,28 +5,18 @@
 // A regex cannot tell "built, still watching" from "built, finished". The agent decides (skill status-trim).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, readText, loadConfig } from './lib.mjs';
+import { DEFAULT_ROOT, readText } from './lib.mjs';
 
 export const STATUS_FILE = 'workshop/status.md';
 
 const DONE = /\b(done|built|committed|applied|rewritten|ingested|merged|closed|fixed|walk-through done)\b/i;
 const NOT_DONE = /\b(?:not|never|no)\s+(?:yet\s+)?(?:built|done|committed|applied|rewritten|ingested|merged|closed|fixed)\b|\bnot yet\b/gi;
-// The vendor "last refreshed and ingested" lines in Where we are are state, not finished work.
-const LAST_REFRESH = /^\s*-\s+[\w ]+:\s+last refreshed and ingested\b/i;
 const SCRATCH = /\/private\/tmp\/|\bscratchpad\b/i;
-// A vendor follow-up never lives in status.md: it goes on the vendor page or in gaps.md (wiki/content-decisions.md, 2026-12-09).
-// A vendor name next to a waiting word is a candidate. The agent decides.
-// Vendor names come from project/config.json (vendorWords). Without them the vendor-follow-up flag is off.
-const vendorRe = (words) => (words.length ? new RegExp(`\\b(${words.join('|')})\\b`, 'i') : null);
-const WAITING = /\b(repl(?:y|ies|ied)|answers?|confirm(?:s|ed|ation)?|waiting on|awaiting|closures?|follow-ups?)\b/i;
-
-export function flagsIn(line, words = []) {
+export function flagsIn(line) {
   const t = line.replace(/`[^`]*`/g, ' ');
   const out = [];
-  if (LAST_REFRESH.test(line)) return out;
   if (SCRATCH.test(line)) out.push('scratch path');
   if (DONE.test(t.replace(NOT_DONE, ' '))) out.push('looks done');
-  if (vendorRe(words)?.test(t) && WAITING.test(t)) out.push('vendor follow-up: move to the vendor page or gaps.md');
   return out;
 }
 
@@ -60,9 +50,8 @@ export function statusLabels(root = DEFAULT_ROOT, file = STATUS_FILE) {
 
 export function statusTrim(root = DEFAULT_ROOT, file = STATUS_FILE) {
   const flags = [];
-  const words = loadConfig(root).vendorWords;
   readText(path.join(root, file)).split('\n').forEach((line, i) => {
-    const reasons = flagsIn(line, words);
+    const reasons = flagsIn(line);
     if (reasons.length) flags.push({ file, line: i + 1, reason: reasons.join(', '), text: line.trim() });
   });
   return flags;

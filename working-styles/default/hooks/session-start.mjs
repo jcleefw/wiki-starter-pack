@@ -36,11 +36,6 @@ if (judgement || loop) {
   parts.push(`## Standing rules, copied from AGENTS.md\n\nThese fade in a long session. Follow them now.\n\n${[loop && `### Correction loop\n\n${loop}`, judgement && `### Judgement\n\n${judgement}`].filter(Boolean).join('\n\n')}`);
 }
 
-// Project overrides: this project's own rules, applied over the defaults. AGENTS.md tells every harness to read the file,
-// and this hook injects it for Claude Code. A later rule wins.
-const overrides = read('project/overrides.md');
-if (overrides && !/^- None yet\.$/m.test(overrides)) parts.push(`## project/overrides.md (wins over the defaults)\n\n${overrides.trim()}`);
-
 // How to ask the user to decide. The template is read at run time, so editing it changes the next session.
 const askTemplate = read('working-styles/default/templates/decision-question.md');
 if (askTemplate) parts.push(askTemplate.trim());

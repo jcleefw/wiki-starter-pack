@@ -101,7 +101,7 @@ Don't wait for a warning. Offer a compaction at each break point:
 At a break point, in this order:
 
 1. Write the handoff into `workshop/status.md`: the queued checklist (what to do next, in order), the decisions just made, and any open question. A compaction summary does not replace it.
-2. Record decisions in their decision files and commit.
+2. Record decisions in `workshop/decisions.md` and commit.
 3. Say: "Safe to compact now. After it, say go and I continue from the checklist in `status.md`."
 
 Don't finish the whole checklist first. Context size does not matter for this: a break point after a decision round is reason enough, even at 60K.

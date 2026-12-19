@@ -10,9 +10,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, loadConfig } from './lib.mjs';
+import { DEFAULT_KEYWORDS, DEFAULT_ROOT } from './lib.mjs';
 
-const keywordTable = loadConfig(DEFAULT_ROOT).keywords.map((k) => `${k.word} = ${k.meaning}`).join('. ');
+const keywordTable = DEFAULT_KEYWORDS.map((k) => `${k.word} = ${k.meaning}`).join('. ');
 
 export const PROFILE_FILE = '.agents/profile.local.env';
 export const KEYS = {

@@ -21,7 +21,7 @@ Rule: status.md holds open and in-flight work only (its header). The script flag
    | Open work with a done word in it | Keep. Say it is a false positive. |
    | Scratch path | Cut the path. Keep the open work if any. |
 
-3. **Also look for what the script misses:** a Watch section that has proven out, an item moved to `gaps.md`, a counted number (`plan-check.mjs`).
+3. **Also look for what the script misses:** a Watch section that has proven out, a counted number (`plan-check.mjs`).
 4. **Propose.** List each cut as `line - keep/cut - why`, high-value first. Wait for the user's approval.
 5. **Edit status.md.** Do not commit. The user wants to see the result first.
 6. **Report.** Re-run the script. Say which flags remain and why.

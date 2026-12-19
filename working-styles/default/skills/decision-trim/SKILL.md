@@ -1,6 +1,6 @@
 ---
 name: decision-trim
-description: Trim the decision files (workshop/decisions.md, wiki/content-decisions.md and project/decisions.md) in one pass. A script flags long rows, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions" or the guard prints DECISIONS-TRIM. Does not commit until the user has seen the result.
+description: Trim the decision file, workshop/decisions.md, in one pass. A script flags long rows, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions" or the guard prints DECISIONS-TRIM. Does not commit until the user has seen the result.
 metadata: { layer: engine }
 ---
 
@@ -20,7 +20,7 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
 3. **Look for what the script misses:**
    - two rows that conflict, or one that changes the other without saying so,
    - a rule repeated in several rows (a pattern one row could hold),
-   - a row that records a vendor fact or a content choice in the wrong file,
+   - a row that records a subject fact or a content choice in the wrong file,
    - a rejected option that is no longer needed, and one that someone may propose again (keep it).
 4. **Judge each flag.**
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Flags decision rows for the decision-trim skill: long rows, rows in one topic that share most of their words, and paths a row names that no longer exist.
-//   decisions-trim.mjs [<file>]    Prints "topic  line  reason  text" for workshop/decisions.md and wiki/content-decisions.md. Always exits 0.
+//   decisions-trim.mjs [<file>]    Prints "topic  line  reason  text" for workshop/decisions.md. Always exits 0.
 // A flag is a candidate, not an error. Whether two rows conflict, or a long row should stay, is the agent's and the user's call (skill decision-trim).
 // The guard counts decisions added since the last trim (decisions-check.mjs). A trim commit's subject starts "decisions trim:".
 import fs from 'node:fs';
