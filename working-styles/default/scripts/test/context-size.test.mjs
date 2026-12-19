@@ -86,18 +86,18 @@ test('safeFacts: reports git state, and is empty outside a repo', () => {
   assert.equal(safeFacts(dir), '');
 });
 
-test('breakPointLine: reader and contributor keep the handoff uncommitted', () => {
-  for (const t of ['reader', 'contributor']) {
+test('breakPointLine: a reader keeps the handoff uncommitted', () => {
+  for (const t of ['reader']) {
     assert.match(breakPointLine('go', t), /status\.md.*stays uncommitted/);
     assert.doesNotMatch(breakPointLine('go', t), /workshop\/decisions/);
   }
-  for (const t of ['builder', 'power', undefined]) assert.match(breakPointLine('go', t), /workshop\/decisions/);
+  for (const t of ['builder', 'maintainer', 'scope-owner', undefined]) assert.match(breakPointLine('go', t), /workshop\/decisions/);
 });
 
-test('safeFacts: reader and contributor leave out the status.md fact', () => {
+test('safeFacts: a reader leaves out the status.md fact', () => {
   const dir = mkdtempSync(join(tmpdir(), 'facts-'));
   execFileSync('git', ['-C', dir, 'init', '-q']);
-  for (const t of ['reader', 'contributor']) {
+  for (const t of ['reader']) {
     const f = safeFacts(dir, t);
     assert.match(f, /status\.md edits stay uncommitted at your level and do not block compaction/);
     assert.doesNotMatch(f, /has uncommitted edits/);

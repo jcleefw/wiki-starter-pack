@@ -112,7 +112,7 @@ export function sizeLine(tokens) {
 }
 
 // A message starting with "go" ends a decision round: a break point (AGENTS.md, "Compact at break points").
-const lowLevel = (userType) => userType === 'reader' || userType === 'contributor';
+const lowLevel = (userType) => userType === 'reader';
 
 export function breakPointLine(prompt, userType) {
   if (!/^\s*go\b/i.test(String(prompt ?? ''))) return '';

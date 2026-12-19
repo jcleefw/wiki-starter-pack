@@ -28,7 +28,7 @@ test('refuses a bad value and an unknown key, and skip counts as answered', () =
   const root = tmp();
   assert.equal(setAnswer(root, 'TIMEZONE', 'AEDT').ok, false);
   assert.equal(setAnswer(root, 'USER_TYPE', 'admin').ok, false);
-  assert.equal(setAnswer(root, 'USER_TYPE', 'contributor').ok, true);
+  assert.equal(setAnswer(root, 'USER_TYPE', 'maintainer').ok, true);
   assert.equal(setAnswer(root, 'COLOUR', 'red').ok, false);
   assert.equal(setAnswer(root, 'USER_NAME', 'skip').ok, true);
   assert.equal(readProfile(root).USER_NAME, 'skipped');
@@ -40,7 +40,7 @@ test('KEYWORDS is an acknowledgement saved as seen, and every user type is asked
   assert.equal(setAnswer(root, 'KEYWORDS', 'proof').ok, false);
   assert.equal(setAnswer(root, 'KEYWORDS', 'Seen').ok, true);
   assert.equal(readProfile(root).KEYWORDS, 'seen');
-  for (const type of ['reader', 'power']) {
+  for (const type of ['reader', 'scope-owner']) {
     const r = tmp();
     assert.equal(setAnswer(r, 'USER_TYPE', type).ok, true);
     assert.equal(missingKeys(readProfile(r)).includes('KEYWORDS'), true);
