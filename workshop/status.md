@@ -35,4 +35,4 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Phase 3, step 1: build the seed from `PATTERN.md`, with the page rules listed in the plan. | Agent |
-| Give each rule an ID, add the machine violation log, and extend `diary-check` to status and decision files. Length stays a warning. | Agent |
+| Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |

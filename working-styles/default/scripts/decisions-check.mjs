@@ -128,9 +128,7 @@ export function counterWarnings(files, root = DEFAULT_ROOT, threshold = TRIM_AT)
   return out;
 }
 
-// --- A branch that adds a check script, a hook or a lint code without any decision row ---
-const NEW_CODE = /\b(?:err|warn)\('([A-Z][A-Z0-9_-]+)'/g;
-const codesIn = (text) => new Set([...String(text).matchAll(NEW_CODE)].map((m) => m[1]));
+// --- A branch that adds a check script or a hook without any decision row ---
 
 export function missingRowWarnings(root = DEFAULT_ROOT) {
   let base;
@@ -140,9 +138,8 @@ export function missingRowWarnings(root = DEFAULT_ROOT) {
   try { status = git(root, ['diff', '--cached', '--name-status', base]).split('\n').filter(Boolean).map((l) => l.split('\t')); } catch { return []; }
   const changed = status.map(([, f]) => f);
   if (DECISION_FILES.some((f) => changed.includes(f))) return [];
-  const added = status.filter(([s, f]) => s === 'A' && /^(?:wiki\/scripts|working-styles\/[^/]+\/(?:scripts|hooks)|\.agents\/hooks)\/[^/]+\.mjs$/.test(f)).map(([, f]) => f);
-  const newCodes = [...codesIn(show(root, ':working-styles/default/scripts/lint.mjs') ?? '')].filter((c) => !codesIn(show(root, `${base}:working-styles/default/scripts/lint.mjs`) ?? '').has(c));
-  const what = [...added, ...newCodes.map((c) => `lint code ${c}`)];
+  const added = status.filter(([s, f]) => s === 'A' && /^working-styles\/[^/]+\/(?:scripts|hooks)\/[^/]+\.mjs$/.test(f)).map(([, f]) => f);
+  const what = added;
   if (!what.length) return [];
   return [{ code: 'DECISIONS-MISSING', file: DECISIONS_FILE, msg: `this branch adds ${what.join(', ')} and changes no decision row. Does it carry a decision? Add the row, or say none is needed.` }];
 }

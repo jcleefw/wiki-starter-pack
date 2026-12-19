@@ -87,13 +87,3 @@ export function parseFrontMatter(text) {
   }
   return { data, body: lines.slice(end + 1).join('\n'), bodyStartLine: end + 2 };
 }
-
-export function loadPages(root) {
-  const dir = path.join(root, 'wiki', 'pages');
-  return walk(dir)
-    .filter((f) => f.endsWith('.md') && toPosix(path.relative(dir, f)) !== 'index.md')
-    .map((file) => {
-      const text = readText(file);
-      return { file, rel: toPosix(path.relative(dir, file)), text, ...parseFrontMatter(text) };
-    });
-}

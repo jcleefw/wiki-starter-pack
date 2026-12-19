@@ -12,7 +12,7 @@ test('status-trim: finished words are flagged', () => {
 test('status-trim: open work is not flagged', () => {
   assert.deepEqual(flagsIn('- Not built: the needs-placing list.'), []);
   assert.deepEqual(flagsIn('- Not yet proven in a live session.'), []);
-  assert.deepEqual(flagsIn('| Send the Acme ask | JC |', ['Acme']), []);
+  assert.deepEqual(flagsIn('| Send the ask | Builder |'), []);
 });
 
 test('status-trim: scratch paths are flagged', () => {

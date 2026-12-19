@@ -9,8 +9,8 @@ import { DEFAULT_ROOT, readText } from './lib.mjs';
 
 export const STATUS_FILE = 'workshop/status.md';
 
-const DONE = /\b(done|built|committed|applied|rewritten|ingested|merged|closed|fixed|walk-through done)\b/i;
-const NOT_DONE = /\b(?:not|never|no)\s+(?:yet\s+)?(?:built|done|committed|applied|rewritten|ingested|merged|closed|fixed)\b|\bnot yet\b/gi;
+const DONE = /\b(done|built|committed|applied|rewritten|merged|closed|fixed)\b/i;
+const NOT_DONE = /\b(?:not|never|no)\s+(?:yet\s+)?(?:built|done|committed|applied|rewritten|merged|closed|fixed)\b|\bnot yet\b/gi;
 const SCRATCH = /\/private\/tmp\/|\bscratchpad\b/i;
 export function flagsIn(line) {
   const t = line.replace(/`[^`]*`/g, ' ');

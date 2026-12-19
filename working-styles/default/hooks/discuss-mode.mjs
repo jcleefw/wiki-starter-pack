@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Discuss mode: while it is on, file changes in this repo are blocked until the user says "go".
-// One script, two hook events (see .agents/settings.json):
+// One script, two hook events (see .claude/settings.json):
 //   UserPromptSubmit  A message containing the word "discuss" turns it on ("discussed" and "discussion" do not).
 //                     A message starting with "go" turns it off. "approved" does not: approving one item queues it.
 //   PreToolUse        While on, blocks Edit, Write, NotebookEdit and file-changing Bash. Exit 2 = refused, the reason goes to the agent.
@@ -8,7 +8,7 @@
 //                     changes for that one turn. The next message clears it. The agent shows evidence and edits nothing.
 // State is one git-ignored file: .agents/discuss.flag ("on" for discuss, "proof" for one turn).
 // Limits:
-//   - Bash is matched by pattern. A script that writes files by itself (for example `node ingest.mjs`) passes.
+//   - Bash is matched by pattern. A script that writes files by itself (for example `node build.mjs`) passes.
 //   - A pasted brief turns it on only if the pasted text contains the word "discuss".
 //   - A message starting with "go" turns it off even if it also contains "discuss".
 //   - A failure inside this hook lets the call through. It never blocks by accident.

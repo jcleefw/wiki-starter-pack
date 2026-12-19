@@ -22,7 +22,7 @@ test('diary: four bullets that report a conversation are flagged, three are not'
 });
 
 test('diary: two clock times are raw readings', () => {
-  assert.match(checkSection(bullets('Read -6,584 W at 12:05 UTC.', 'Read +2,277 W at 00:00:25 UTC.')).join(' '), /readings/);
+  assert.match(checkSection(bullets('The queue held 120 jobs at 12:05 UTC.', 'The queue held 40 jobs at 00:00:25 UTC.')).join(' '), /readings/);
 });
 
 test('diary: many dates alone are a status list, not a diary', () => {
@@ -31,5 +31,5 @@ test('diary: many dates alone are a status list, not a diary', () => {
 });
 
 test('diary: a clean state section has no flag', () => {
-  assert.deepEqual(checkSection(bullets('`m2P` is meter-2 power in W.', 'A negative value means meter-2 is wired wrong.')), []);
+  assert.deepEqual(checkSection(bullets('`retries` is how many times a job reruns.', 'A value of 0 means a failed job stops.')), []);
 });

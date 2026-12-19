@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, readText } from './lib.mjs';
 
 export const PLANS_DIR = 'workshop'; // status, plans and decisions
-export const DECISIONS_FILE = 'workshop/decisions.md'; // sits in the root, but the count rule covers it
+export const DECISIONS_FILE = 'workshop/decisions.md';
 export const isPlanFile = (f) => f === DECISIONS_FILE || (f.startsWith(`${PLANS_DIR}/`) && f.endsWith('.md'));
 
 const NOUNS = 'pages?|rows?|sources?|items?|steps?|gaps?|facts?|files?|issues?|PRs?|questions?|threads?|sessions?|lines?|corrections?|bullets?|agents?|tickets?|commits?|rules?|scripts?|checks?|decisions?';

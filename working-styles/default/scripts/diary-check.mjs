@@ -1,19 +1,26 @@
 #!/usr/bin/env node
-// Finds page sections that read as a diary instead of the state of today (writing-rules.md §2).
-//   diary-check.mjs [--pages <page>...] [--json] [--root <workspace>]
-//     No --pages: every page under wiki/pages. A page is a path, or a name under wiki/pages.
+// Finds sections of workshop files that read as a diary instead of the state of today.
+//   diary-check.mjs [--files <file>...] [--json] [--root <workspace>]
+//     No --files: workshop/status.md and every workshop/plans/*.md.
 // A section is flagged when a bullet list in it does one of these:
 //   date order   4 or more dated bullets in a row, each with a date on or after the one before
 //   said         4 or more bullets that report a conversation ("said", "replied", "confirmed" ...)
 //   dated        only noted on a section flagged for another reason: 5 or more dated bullets, more than half
 //   readings     2 or more bullets hold a clock time (12:05) or a timestamp, a raw reading
 // Sections named Open questions, Tickets (or "<tool> tickets") and Contradictions are skipped: they are lists by design.
-// The script only finds. The Page writer rewrites the flagged sections, and the Reviewer checks no fact was lost.
+// The script only finds. The agent rewrites the flagged sections and keeps every fact.
 // Exit code: 0 = nothing flagged, 1 = something flagged, 2 = bad arguments.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, loadPages, parseFrontMatter, readText, toPosix } from './lib.mjs';
+import { DEFAULT_ROOT, parseFrontMatter, readText, toPosix } from './lib.mjs';
+
+// The workshop files checked when none are named.
+export function defaultFiles(root) {
+  const plans = path.join(root, 'workshop', 'plans');
+  const listed = fs.existsSync(plans) ? fs.readdirSync(plans).filter((f) => f.endsWith('.md')).sort().map((f) => `workshop/plans/${f}`) : [];
+  return ['workshop/status.md', ...listed].filter((f) => fs.existsSync(path.join(root, f)));
+}
 
 const SKIP = /^(open questions|(\w+ )?tickets|contradictions)$/i;
 const DATE = /\b(\d{4}-\d{2}-\d{2})\b/;
@@ -63,21 +70,19 @@ export function checkSection(bullets) {
   return reasons;
 }
 
-export function diaryCheck({ root = DEFAULT_ROOT, pages = [] } = {}) {
+export function diaryCheck({ root = DEFAULT_ROOT, files = [] } = {}) {
   root = path.resolve(root);
-  const dir = path.join(root, 'wiki', 'pages');
-  const want = new Set(pages.map((p) => toPosix(p).replace(/^.*wiki\/pages\//, '').replace(/\.md$/, '')));
   const flags = [];
-  for (const p of loadPages(root)) {
-    if (want.size && !want.has(p.rel.replace(/\.md$/, '')) && ![...want].some((w) => !w.includes('/') && p.rel.endsWith(`/${w}.md`))) continue;
-    const text = readText(p.file);
+  for (const rel of files.length ? files : defaultFiles(root)) {
+    const file = path.resolve(root, rel);
+    const text = readText(file);
     const body = parseFrontMatter(text).body ?? text;
     const offset = text.split('\n').length - body.split('\n').length + 1;
     for (const s of sections(body, offset)) {
       if (SKIP.test(s.name)) continue;
       const reasons = checkSection(s.bullets);
       if (reasons.length) {
-        flags.push({ page: toPosix(path.relative(root, p.file)), section: s.name || '(top)', reasons, lines: s.bullets.map((b) => b.line) });
+        flags.push({ file: toPosix(path.relative(root, file)), section: s.name || '(top)', reasons, lines: s.bullets.map((b) => b.line) });
       }
     }
   }
@@ -85,21 +90,21 @@ export function diaryCheck({ root = DEFAULT_ROOT, pages = [] } = {}) {
 }
 
 export function format(flags) {
-  return flags.map((f) => `${f.page} → "${f.section}" (lines ${f.lines[0]}–${f.lines.at(-1)})\n${f.reasons.map((r) => `  - ${r}`).join('\n')}`).join('\n');
+  return flags.map((f) => `${f.file} → "${f.section}" (lines ${f.lines[0]}–${f.lines.at(-1)})\n${f.reasons.map((r) => `  - ${r}`).join('\n')}`).join('\n');
 }
 
 export function main(argv) {
   let root = DEFAULT_ROOT;
   let json = false;
-  const pages = [];
+  const files = [];
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--root') root = path.resolve(argv[++i]);
     else if (a === '--json') json = true;
-    else if (a === '--pages') { while (argv[i + 1] && !argv[i + 1].startsWith('--')) pages.push(argv[++i]); }
+    else if (a === '--files') { while (argv[i + 1] && !argv[i + 1].startsWith('--')) files.push(argv[++i]); }
     else { console.error(`Unknown option ${a}`); return 2; }
   }
-  const flags = diaryCheck({ root, pages });
+  const flags = diaryCheck({ root, files });
   if (json) console.log(JSON.stringify(flags, null, 2));
   else console.log(flags.length ? format(flags) : 'No diary sections.');
   return flags.length ? 1 : 0;
