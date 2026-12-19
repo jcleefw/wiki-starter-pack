@@ -207,6 +207,7 @@ export function ingestFinish({ root = DEFAULT_ROOT, scope, summary, now = new Da
   const stamp = formatTimestamp(now, loadConfig(root).timestamps.format, zone);
   const inScope = (file) => toPosix(path.relative(p.rel, file));
   const logFile = path.join(p.dir, LOG_FILE);
+  const saved = [logFile, p.state].map((f) => [f, fs.existsSync(f) ? fs.readFileSync(f) : null]);
   const before = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').replace(/\n*$/, '\n') : LOG_HEAD;
   fs.writeFileSync(logFile, `${before}\n${logEntry({ stamp, summary, sources: Object.keys(lock.sources), removed: lock.removed, pages: Object.keys(pages).map(inScope) })}`);
 
@@ -216,8 +217,16 @@ export function ingestFinish({ root = DEFAULT_ROOT, scope, summary, now = new Da
   writeJson(p.state, Object.fromEntries(Object.entries(read).sort(([a], [b]) => a.localeCompare(b))));
 
   const files = [...Object.keys(pages), ...[INDEX_FILE, LOG_FILE, STATE_FILE].map((f) => `${p.rel}/${f}`)];
-  git(root, ['add', '--', ...files]);
-  git(root, ['commit', '-q', '-m', `ingest ${scope}: ${summary}`, '--', ...files]);
+  try {
+    git(root, ['add', '--', ...files]);
+    git(root, ['commit', '-q', '-m', `ingest ${scope}: ${summary}`, '--', ...files]);
+  } catch (e) {
+    // A refused commit leaves no log entry and no read sources, so finish can run again.
+    for (const [f, text] of saved) if (text === null) fs.rmSync(f, { force: true }); else fs.writeFileSync(f, text);
+    git(root, ['reset', '-q', '--', ...files]);
+    e.message = `the commit was refused. The lock is kept: fix the problem and run finish again.\n${e.message}`;
+    throw e;
+  }
   fs.rmSync(p.lock);
   return { committed: files };
 }

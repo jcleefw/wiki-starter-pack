@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { PROFILE_FILE, readProfile, missingKeys, setAnswer, timeZoneOf, isZone } from '../profile.mjs';
+import { PROFILE_FILE, readProfile, missingKeys, setAnswer, timeZoneOf, isZone, pendingQuestion } from '../profile.mjs';
 import { addStart } from '../add.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-profile-'));
@@ -55,4 +55,12 @@ test('add start writes the added time in the profile time zone', () => {
   fs.writeFileSync(file, 'Notes.\n');
   const r = addStart({ root, file, scope: 'demo', now: new Date(Date.UTC(2026, 2, 2, 23, 5)) });
   assert.match(fs.readFileSync(path.join(root, r.path), 'utf8'), /^added: "?2026-03-03 12:05"?$/m);
+});
+
+test('pendingQuestion: asks the first missing key, and is empty once all are answered', () => {
+  const text = pendingQuestion({ TIMEZONE: 'UTC' });
+  assert.match(text, /ask this one question.*USER_TYPE/);
+  assert.match(text, /profile\.mjs set USER_TYPE <value>/);
+  assert.match(text, /next one \(USER_NAME\)/);
+  assert.equal(pendingQuestion({ TIMEZONE: 'UTC', USER_TYPE: 'reader', USER_NAME: 'skipped' }), '');
 });

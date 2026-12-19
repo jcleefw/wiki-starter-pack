@@ -137,3 +137,18 @@ test('buildIndex groups pages by folder', () => {
   const index = buildIndex(scope);
   assert.match(index, /## how-to\n\n- \[Run it\]\(pages\/how-to\/run.md\)\n\n## subjects\n\n- \[API \\\[v2\\\]\]\(pages\/subjects\/api.md\)/);
 });
+
+test('a refused commit undoes the log entry and keeps the lock', () => {
+  const { root, scope, read } = makeWiki();
+  ingestStart(opts(root));
+  const hook = path.join(root, '.git', 'hooks', 'pre-commit');
+  fs.writeFileSync(hook, '#!/bin/sh\necho refused >&2\nexit 1\n');
+  fs.chmodSync(hook, 0o755);
+  assert.throws(() => ingestFinish({ ...opts(root), summary: 'Nothing' }), /commit was refused[\s\S]*refused/);
+  assert.ok(!fs.existsSync(path.join(scope, 'log.md')));
+  assert.ok(!fs.existsSync(path.join(scope, STATE_FILE)));
+  assert.ok(fs.existsSync(path.join(scope, LOCK_FILE)));
+  fs.rmSync(hook);
+  ingestFinish({ ...opts(root), summary: 'Nothing' });
+  assert.equal((read('log.md').match(/^## /gm) || []).length, 1);
+});

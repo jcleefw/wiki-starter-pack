@@ -2,6 +2,7 @@
 //   node scripts/profile.mjs show                print the answers, one KEY=value per line
 //   node scripts/profile.mjs missing             print the keys not answered yet ("skipped" counts as answered)
 //   node scripts/profile.mjs set <KEY> <value>   check and save one answer ("skip" saves "skipped")
+//   node scripts/profile.mjs hook                for the prompt hook: the next question to ask, or nothing
 // Keys the seed does not own are kept as they are, so another tool can share the file.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,12 +64,28 @@ export function setAnswer(root, key, value) {
   return { ok: true };
 }
 
+// The reminder the prompt hook adds to every message while an answer is missing, or '' when none is.
+export function pendingQuestion(profile) {
+  const missing = missingKeys(profile);
+  if (!missing.length) return '';
+  const [key] = missing;
+  return `Start-up question pending. Before the user's request, ask this one question, with a suggestion: ${key} (${KEYS[key].hint}). `
+    + `If the user's message is the answer, save it with \`node scripts/profile.mjs set ${key} <value>\`, then ask the next one (${missing.slice(1).join(', ') || 'none left'}). `
+    + '"skip" saves `skipped`. When none is left, do the original request.';
+}
+
 function main() {
   const argv = process.argv.slice(2);
   const ri = argv.indexOf('--root');
   const root = ri >= 0 ? path.resolve(argv.splice(ri, 2)[1]) : DEFAULT_ROOT;
   const [cmd, key, ...rest] = argv;
-  if (cmd === 'show') {
+  if (cmd === 'hook') {
+    // Run by the UserPromptSubmit hook. It never blocks a prompt, so a failure prints nothing.
+    try {
+      const text = pendingQuestion(readProfile(root));
+      if (text) console.log(text);
+    } catch { /* never block the prompt */ }
+  } else if (cmd === 'show') {
     for (const [k, v] of Object.entries(readProfile(root))) console.log(`${k}=${v}`);
   } else if (cmd === 'missing') {
     const missing = missingKeys(readProfile(root));
@@ -81,7 +98,7 @@ function main() {
     }
     console.log(`Saved ${key}.`);
   } else {
-    console.error('usage: profile.mjs show | missing | set <KEY> <value>');
+    console.error('usage: profile.mjs show | missing | set <KEY> <value> | hook');
     process.exit(1);
   }
 }

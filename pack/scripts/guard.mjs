@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// The commit guard. .githooks/pre-commit runs it before every commit, so a hand
+// commit that skips the add or ingest step is still checked.
+//
+//   node scripts/guard.mjs           check the staged files: exit 1 blocks the commit
+//   node scripts/guard.mjs install   point this clone's git hooks at .githooks/
+//   node scripts/guard.mjs hint      for the session-start hook: one line when the guard is off in this clone
+//
+// It refuses:
+//   BRANCH_MAIN          a commit on main or master. Changes reach main by pull request.
+//   PAGE_OUTSIDE_INGEST  a staged page, index.md, log.md or ingested.json while no ingest
+//                        of that scope runs. Only the running ingest writes pages.
+//   SOURCE_PATTERN       a staged source that still holds a format the add patterns remove.
+//   and any check.mjs finding in a staged file.
+//
+// It reads the files on disk. Stage the whole file, or it may check a different version.
+// `git commit --no-verify` skips it: a Builder's escape, never a routine step.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DEFAULT_ROOT, git, toPosix } from './lib.mjs';
+import { redact } from './add.mjs';
+import { checkWiki } from './check.mjs';
+import { LOCK_FILE, STATE_FILE } from './ingest.mjs';
+
+export const HOOKS_DIR = '.githooks';
+const MAIN_BRANCHES = ['main', 'master'];
+
+// scopes/<scope>/<rest> -> { scope, rest }, or null for a file outside the scopes.
+function inScope(file) {
+  const m = file.match(/^scopes\/([^/]+)\/(.+)$/);
+  return m ? { scope: m[1], rest: m[2] } : null;
+}
+
+const ingestOwned = (rest) => rest.startsWith('pages/') || ['index.md', 'log.md', STATE_FILE].includes(rest);
+
+function isText(file) {
+  const buf = fs.readFileSync(file);
+  return !buf.subarray(0, 8000).includes(0);
+}
+
+// The problems in a set of staged files. branch is the current branch, or '' when detached.
+export function guardFindings({ root = DEFAULT_ROOT, staged, branch }) {
+  const out = [];
+  const add = (code, file, line, message) => out.push({ code, file, line, message });
+  if (MAIN_BRANCHES.includes(branch)) add('BRANCH_MAIN', '', 0, `commits on ${branch} are refused: create a branch and open a pull request`);
+
+  const scopes = new Set();
+  for (const file of staged) {
+    const where = inScope(file);
+    if (!where) continue;
+    scopes.add(where.scope);
+    const full = path.join(root, file);
+    if (ingestOwned(where.rest) && !fs.existsSync(path.join(root, 'scopes', where.scope, LOCK_FILE))) {
+      add('PAGE_OUTSIDE_INGEST', file, 0, `only a running ingest commits this file: run the ingest step for scope "${where.scope}"`);
+    }
+    if (where.rest.startsWith('sources/') && fs.existsSync(full) && isText(full)) {
+      for (const hit of redact(fs.readFileSync(full, 'utf8')).hits) {
+        add('SOURCE_PATTERN', file, hit.line, `holds a ${hit.kind}: add the source with the add step, which removes it`);
+      }
+    }
+  }
+
+  const stagedSet = new Set(staged);
+  for (const scope of [...scopes].filter((s) => fs.existsSync(path.join(root, 'scopes', s, 'scope.json')))) {
+    for (const f of checkWiki({ root, scope })) if (stagedSet.has(f.file)) out.push(f);
+  }
+  return out;
+}
+
+function stagedFiles(root) {
+  return git(root, ['diff', '--cached', '--name-only', '--diff-filter=ACMR', '-z']).split('\0').filter(Boolean).map(toPosix);
+}
+
+function currentBranch(root) {
+  try {
+    return git(root, ['symbolic-ref', '--short', '-q', 'HEAD']).trim();
+  } catch {
+    return '';
+  }
+}
+
+function main() {
+  const argv = process.argv.slice(2);
+  const ri = argv.indexOf('--root');
+  const root = ri >= 0 ? path.resolve(argv.splice(ri, 2)[1]) : DEFAULT_ROOT;
+  const [cmd] = argv;
+  try {
+    if (cmd === 'install') {
+      git(root, ['config', 'core.hooksPath', HOOKS_DIR]);
+      console.log(`guard: git hooks now run from ${HOOKS_DIR}/ in this clone.`);
+      return;
+    }
+    if (cmd === 'hint') {
+      let on = false;
+      try { on = git(root, ['config', '--get', 'core.hooksPath']).trim() === HOOKS_DIR; } catch { /* not set */ }
+      if (!on) console.log('The commit guard is off in this clone. Tell the user, and suggest running: node scripts/guard.mjs install');
+      return;
+    }
+    if (cmd) {
+      console.error('usage: guard.mjs [install | hint] [--root <wiki>]');
+      process.exitCode = 1;
+      return;
+    }
+    const findings = guardFindings({ root, staged: stagedFiles(root), branch: currentBranch(root) });
+    for (const f of findings) console.error(`${f.code}  ${f.file}${f.line ? `:${f.line}` : ''}  ${f.message}`);
+    if (findings.length) {
+      console.error('guard: commit refused.');
+      process.exitCode = 1;
+    }
+  } catch (e) {
+    if (!e.userFacing) throw e;
+    console.error(`guard: ${e.message}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main();
