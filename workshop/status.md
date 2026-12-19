@@ -37,5 +37,5 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `scripts/lib.mjs` and `wiki.config.json` are in, with tests. Next: `add.mjs` (redaction patterns and the commit-or-hold gate), then `check.mjs`. | Agent |
+| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` and `.gitignore` are in, with tests. Next: `check.mjs`, then the redaction-checker agent that `add` calls between start and finish. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
