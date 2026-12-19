@@ -27,7 +27,6 @@ test('config: a project sets its own format and subject kind, the rest stays def
   const config = loadConfig(wikiWith('{ "timestamps": { "format": "DD/MM/YYYY HH:mm" }, "subjectKind": "service" }'));
   assert.equal(config.timestamps.format, 'DD/MM/YYYY HH:mm');
   assert.equal(config.subjectKind, 'service');
-  assert.deepEqual(config.starter, { repo: '', commit: '' });
 });
 
 test('config: keys the pack does not know are kept', () => {
@@ -43,5 +42,4 @@ test('config: a bad format or subject kind throws and says why', () => {
   assert.throws(() => loadConfig(wikiWith('{ "timestamps": { "format": "YYYY-MM" } }')), /timestamps\.format: needs DD/);
   assert.throws(() => loadConfig(wikiWith('{ "timestamps": { "format": "YYYY-MM-DD hh:mm" } }')), /unknown letters "h"/);
   assert.throws(() => loadConfig(wikiWith('{ "subjectKind": "" }')), /subjectKind/);
-  assert.throws(() => loadConfig(wikiWith('{ "starter": { "repo": 1, "commit": "" } }')), /starter\.repo/);
 });

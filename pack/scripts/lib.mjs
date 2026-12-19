@@ -33,7 +33,6 @@ export function walk(dir, skip = new Set(['.git', 'node_modules'])) {
 export const DEFAULT_CONFIG = Object.freeze({
   timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
   subjectKind: 'subject',
-  starter: Object.freeze({ repo: '', commit: '' }),
 });
 
 function isPlainObject(v) {
@@ -58,10 +57,6 @@ export function configProblems(config) {
   if (typeof format !== 'string' || !format.trim()) problems.push('timestamps.format must be a non-empty string');
   else problems.push(...formatProblems(format).map((p) => `timestamps.format: ${p}`));
   if (typeof config.subjectKind !== 'string' || !config.subjectKind.trim()) problems.push('subjectKind must be a non-empty string');
-  if (!isPlainObject(config.starter)) problems.push('starter must be an object with repo and commit');
-  else for (const key of ['repo', 'commit']) {
-    if (typeof config.starter[key] !== 'string') problems.push(`starter.${key} must be a string`);
-  }
   return problems;
 }
 

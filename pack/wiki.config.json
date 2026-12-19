@@ -1,5 +1,4 @@
 {
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
-  "subjectKind": "subject",
-  "starter": { "repo": "", "commit": "" }
+  "subjectKind": "subject"
 }
