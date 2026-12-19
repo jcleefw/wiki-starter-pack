@@ -152,3 +152,20 @@ test('a refused commit undoes the log entry and keeps the lock', () => {
   ingestFinish({ ...opts(root), summary: 'Nothing' });
   assert.equal((read('log.md').match(/^## /gm) || []).length, 1);
 });
+
+test('an answer run takes the lock with no sources and commits only an answer page', () => {
+  const { root, scope, write, read } = makeWiki();
+  ingestStart(opts(root));
+  ingestFinish({ ...opts(root), summary: 'Read both sources' });
+  assert.equal(ingestStart({ ...opts(root), answer: true }).answer, true);
+  assert.throws(() => ingestFinish({ ...opts(root), summary: 'Rate limits' }), /no answer page/);
+  write('pages/subjects/api.md', page('API', 'Text.'));
+  write('pages/answers/rate-limits.md', page('Rate limits', 'The API has a rate limit.[^1]\n\n[^1]: sources/a.md'));
+  ingestVerdict({ ...opts(root), verdict: 'agree' });
+  assert.throws(() => ingestFinish({ ...opts(root), summary: 'Rate limits' }), /changes only pages\/answers\//);
+  fs.rmSync(path.join(scope, 'pages/subjects'), { recursive: true });
+  ingestVerdict({ ...opts(root), verdict: 'agree' });
+  ingestFinish({ ...opts(root), summary: 'Rate limits' });
+  assert.equal(git(root, 'log', '-1', '--format=%s').trim(), 'answer demo: Rate limits');
+  assert.match(read('index.md'), /## answers\n\n- \[Rate limits\]\(pages\/answers\/rate-limits.md\)/);
+});
