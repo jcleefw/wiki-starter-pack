@@ -70,6 +70,48 @@ The pack is designed fresh. `initial-pack` is reference only: its files are read
 2. Rewrite `start-new-wiki.mjs` to copy `pack/` and write the `starter` pointer.
 3. Write `pack/README.md` for a teammate new to this.
 
+#### Seed file tree
+
+The seed is the smallest wiki that works on day one: add, ingest, ask and check. It ships no sample content. Sample data stays in `tests/`.
+
+```
+pack/
+├─ AGENTS.md              short rules every session reads; points to rules/
+├─ CLAUDE.md              points to AGENTS.md only
+├─ PATTERN.md
+├─ README.md              step 3
+├─ wiki.config.json       timestamps format, subject kind, starter pointer
+├─ installed.md           own catalog, empty at the start
+├─ .gitignore             profile and local logs
+├─ .githooks/pre-commit   runs the guard
+├─ .claude/settings.json  hooks; skills and agents linked from .agents/
+├─ .agents/
+│  ├─ skills/   add, ingest, ask, check
+│  └─ agents/   redaction-checker, fact-finder, page-writer, reviewer, answerer
+├─ rules/
+│  ├─ writing-rules.md    the seed page rules, footnote format
+│  └─ templates/          subject, concept, how-to, saved-answer
+├─ scripts/
+│  ├─ lib.mjs       config, timestamps, front matter, footnotes
+│  ├─ add.mjs       redaction patterns, then the commit-or-hold gate
+│  ├─ ingest.mjs    start (lock, changed sources) and finish (checks, index, log)
+│  ├─ check.mjs     footnotes, placeholders, front matter, links, timestamps
+│  ├─ guard.mjs     the pre-commit checks
+│  ├─ profile.mjs   private start-up answers
+│  └─ test/
+└─ scopes/
+   └─ <project>/      named by the generator script, empty at the start
+      ├─ scope.json     name, parent, owner
+      ├─ decisions.md
+      ├─ sources/
+      ├─ pages/         subjects/, concepts/, how-to/, answers/
+      ├─ index.md       written by scripts
+      └─ log.md         written by scripts
+```
+
+- The default ingest reads every source changed since the last ingest. Other strategies come later as catalog fixes.
+- Left out until their "To discuss" rows settle: `evolve`, standing context and a gaps list. The working-style hooks stay in the workshop.
+
 #### Seed page rules
 
 The seed's writing-rules file starts with these rules. The page writer and the reviewer read it. They come from the generic ideas in the old content decisions.
