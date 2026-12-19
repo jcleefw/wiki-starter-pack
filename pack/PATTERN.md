@@ -134,9 +134,18 @@ Each person's answers to the start-up questions (role, time zone, name) stay in 
 
 A catalog holds known fixes. Each fix has its mess signal, its files and its test.
 
-- **Shared catalog:** in the starter-pack repo. Evolve reads it from GitHub through the `starter` pointer in `wiki.config.json`.
-- **Own catalog:** in each wiki repo, at the root: `installed.md` lists the fixes in use, next to any fix the wiki wrote itself.
-- A Builder promotes a fix to the shared catalog once a second wiki needs it.
+Every catalog lives in the wiki's own repo. A wiki never fetches from the starter pack.
+
+- **Scope catalog:** each scope's own. It lists the fixes that scope uses, and holds any fix only that scope needs.
+- **Shared catalog:** sits over several scopes, such as an organization's teams or one team's projects. A fix moves up into it when a second scope needs it.
+
+A fix in the shared catalog has one of three levels:
+
+| Level | Applies to | Who sets it |
+|---|---|---|
+| Governing | every scope, no opt-out | the owner only |
+| Default | every scope, unless a scope opts out with a decision row and a reason. The check lists every opt-out. | evolve suggests it when a fix moves up |
+| Optional | only the scopes that list it | evolve or the owner |
 
 ## What the pack never assumes
 

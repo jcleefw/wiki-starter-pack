@@ -29,7 +29,7 @@ wiki-starter-pack/            workshop: the user's working style is loaded
 ├── scripts/start-new-wiki.mjs
 └── pack/                     a new wiki repo's day-one root
     ├── README.md, PATTERN.md, AGENTS.md
-    ├── wiki.config.json      starter pointer, settings
+    ├── wiki.config.json      settings
     ├── decisions.md          blank
     ├── catalog/installed.md  blank
     ├── scopes/<scope>/       raw, guides, pages, decisions, scope.json
@@ -67,7 +67,7 @@ The pack is designed fresh. `initial-pack` is reference only: its files are read
 ### Phase 3: the seed
 
 1. Build the seed from `PATTERN.md` around one scope folder: add, ingest, ask and check, with the redaction gate. Write each part and its test new.
-2. Rewrite `start-new-wiki.mjs` to copy `pack/` and write the `starter` pointer.
+2. Rewrite `start-new-wiki.mjs` to copy `pack/` and name the first scope.
 3. Write `pack/README.md` for a teammate new to this.
 
 #### Seed file tree
@@ -80,7 +80,7 @@ pack/
 ├─ CLAUDE.md              points to AGENTS.md only
 ├─ PATTERN.md
 ├─ README.md              step 3
-├─ wiki.config.json       timestamps format, subject kind, starter pointer
+├─ wiki.config.json       timestamps format, subject kind
 ├─ installed.md           own catalog, empty at the start
 ├─ .gitignore             profile and local logs
 ├─ .githooks/pre-commit   runs the guard

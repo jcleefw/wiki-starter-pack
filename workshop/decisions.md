@@ -19,6 +19,7 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
+| 2026-12-19 | A shared extension is governing (no opt-out, set by the owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
 | 2026-12-19 | The seed ships one empty scope folder, `scopes/<project>/`, named by the generator script, with its own index and log. Reason: "main" clashes with the git branch, and a scope with its own index and log can move or retire alone. |
 | 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
 | 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |
@@ -28,10 +29,10 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 | 2026-12-19 | A wiki is built from scopes: a team, an epic, or the whole wiki. Each scope has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. The seed starts with one scope folder, so adding a scope is adding a folder. |
 | 2026-12-19 | Scope folders stay flat and name their parent in `scope.json`. Reason: an epic can move to another team without moving folders or breaking links. |
 | 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
-| 2026-12-19 | Known fixes for a messy wiki live in a catalog, each with its mess signal, its files and its test. The starter repo holds the shared catalog. Each wiki repo holds its own at the root: `installed.md` plus fixes it wrote. The Builder promotes a fix to shared once a second wiki needs it. |
+| 2026-12-19 | A wiki's catalogs live in its own repo: each scope has its own, and a shared catalog sits over several scopes, such as an organization's teams or one team's projects. A wiki never fetches from the starter repo, so `wiki.config.json` has no pointer to it. |
 | 2026-12-19 | A scope-only rule goes in that scope's `decisions.md`, not a catalog. Reason: a fix changes the machinery every scope shares. |
 | 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
-| 2026-12-19 | `evolve` ships in `pack/`, runs inside the teammate's wiki, and reads the shared catalog from GitHub through the `starter` pointer in `wiki.config.json`. Reason: running it from the starter repo would load the workshop rules. |
+| 2026-12-19 | `evolve` ships in `pack/` and runs inside the wiki, reading only that wiki's catalogs. Reason: running it from the starter repo would load the workshop rules. |
 
 ## Checks
 
