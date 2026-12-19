@@ -20,7 +20,8 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 | Date | Decision |
 |---|---|
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
-| 2026-12-20 | A source the add agent judges unsafe or useless moves to the git-ignored `scopes/<scope>/held/`, with its reason in `HELD.md`. The README explains it. Reason: a hold is rare and serious, and holds that come often mean the person feeding the wiki needs help. |
+| 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`, and the add report names it. Reason: holds are rare, and frequent ones mean the person adding sources needs help. |
+| 2026-12-20 | Each agent names the cheapest model that does its job well, such as `haiku` for the redaction checker. Reason: a session on an expensive model should not pay its rate for simple work. |
 | 2026-12-19 | A name already in a scope's `sources/` is refused: `--replace` for a new version, `--name` for a different file. The add agent picks a `--name` itself, and asks before `--replace`. Reason: `--replace` overwrites, and `--name` loses nothing. |
 | 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
 | 2026-12-19 | The seed ships one empty scope folder, `scopes/<project>/`, named by the generator script, with its own index and log. Reason: "main" clashes with the git branch, and a scope with its own index and log can move or retire alone. |
