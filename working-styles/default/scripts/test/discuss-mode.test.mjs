@@ -1,5 +1,5 @@
 // Tests for the discuss-mode hook: what turns it on and off, and what it blocks while on.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -59,7 +59,7 @@ test('discuss: file-changing Bash is blocked', () => {
 });
 
 test('discuss: read-only Bash passes', () => {
-  for (const c of ['git status', 'git diff --cached', 'ls -la', 'grep -n a f 2>/dev/null', 'node working-styles/jc/scripts/plan-check.mjs 2>&1', 'git log --oneline', `node -e "[1].map(x => x)"`, 'node -e "a.map(x=>x*2)"', 'grep -ln text file', 'grep -rn --include=x a .']) {
+  for (const c of ['git status', 'git diff --cached', 'ls -la', 'grep -n a f 2>/dev/null', 'node working-styles/default/scripts/plan-check.mjs 2>&1', 'git log --oneline', `node -e "[1].map(x => x)"`, 'node -e "a.map(x=>x*2)"', 'grep -ln text file', 'grep -rn --include=x a .']) {
     assert.equal(bashWrites(c), false, c);
   }
 });

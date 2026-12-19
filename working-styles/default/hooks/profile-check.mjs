@@ -11,7 +11,7 @@ try {
     const [key] = missing;
     console.log(
       `Start-up question pending. Before doing the user's request, ask this one question first, with a recommendation: ${key} (${KEYS[key].hint}). ` +
-        `If the user's message is the answer, save it with \`node working-styles/jc/scripts/profile.mjs set ${key} <value>\` and ask the next missing key (${missing.slice(1).join(', ') || 'none left'}). ` +
+        `If the user's message is the answer, save it with \`node working-styles/default/scripts/profile.mjs set ${key} <value>\` and ask the next missing key (${missing.slice(1).join(', ') || 'none left'}). ` +
         `"skip" saves \`skipped\`. When none is left, do the user's original request.`,
     );
   }

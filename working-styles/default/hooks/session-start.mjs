@@ -42,7 +42,7 @@ const overrides = read('project/overrides.md');
 if (overrides && !/^- None yet\.$/m.test(overrides)) parts.push(`## project/overrides.md (wins over the defaults)\n\n${overrides.trim()}`);
 
 // How to ask the user to decide. The template is read at run time, so editing it changes the next session.
-const askTemplate = read('working-styles/jc/templates/decision-question.md');
+const askTemplate = read('working-styles/default/templates/decision-question.md');
 if (askTemplate) parts.push(askTemplate.trim());
 
 // The user's private profile (.agents/profile.local.env, Git-ignored). Answered keys go into the session. Missing keys
@@ -52,7 +52,7 @@ const missing = missingKeys(profile);
 const answered = Object.entries(profile).filter(([, v]) => v !== 'skipped');
 if (answered.length) parts.push(`## User profile (.agents/profile.local.env, private)\n\n${answered.map(([k, v]) => `- ${k}: ${v}`).join('\n')}\n\nTIMEZONE is where this user is. Pasted chat times are in it. USER_NAME is how to address them.`);
 if (missing.length) {
-  parts.push(`## Start-up questions (profile not complete)\n\nBefore anything else in this session, ask these once, one question per reply, in this order. Start your first reply with the first question, even if the user made a request: do the request after the last answer. Give a recommendation with each. Save the answer with \`node working-styles/jc/scripts/profile.mjs set <KEY> <value>\`; "skip" saves \`skipped\` so it is not asked again. A refused value: say why and ask again.\n\n${missing.map((k) => `- ${k}: ${KEYS[k].hint}`).join('\n')}`);
+  parts.push(`## Start-up questions (profile not complete)\n\nBefore anything else in this session, ask these once, one question per reply, in this order. Start your first reply with the first question, even if the user made a request: do the request after the last answer. Give a recommendation with each. Save the answer with \`node working-styles/default/scripts/profile.mjs set <KEY> <value>\`; "skip" saves \`skipped\` so it is not asked again. A refused value: say why and ask again.\n\n${missing.map((k) => `- ${k}: ${KEYS[k].hint}`).join('\n')}`);
 }
 
 if (parts.length) {

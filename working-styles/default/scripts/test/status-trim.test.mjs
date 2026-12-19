@@ -1,5 +1,5 @@
 // Tests for the status.md trim flags: what looks finished and what does not.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { flagsIn } from '../status-trim.mjs';

@@ -22,15 +22,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/jc/hooks/context-size.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/default/hooks/context-size.mjs\""
           },
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/jc/hooks/discuss-mode.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/default/hooks/discuss-mode.mjs\""
           },
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/jc/hooks/profile-check.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/default/hooks/profile-check.mjs\""
           }
         ]
       }
@@ -41,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/jc/hooks/discuss-mode.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/default/hooks/discuss-mode.mjs\""
           }
         ]
       }
@@ -51,7 +51,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/jc/hooks/session-start.mjs\""
+            "command": "node \"$CLAUDE_PROJECT_DIR/working-styles/default/hooks/session-start.mjs\""
           }
         ]
       }

@@ -1,5 +1,5 @@
 // Tests for decisions-check: a warning when an existing workshop/decisions.md row is edited or removed.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -181,9 +181,9 @@ function branchRepo() {
   sh(dir, ['init', '-q', '-b', 'main']);
   sh(dir, ['config', 'user.email', 't@example.com']);
   sh(dir, ['config', 'user.name', 't']);
-  fs.mkdirSync(path.join(dir, 'working-styles/jc/scripts'), { recursive: true }); fs.mkdirSync(path.join(dir, 'workshop'), { recursive: true });
+  fs.mkdirSync(path.join(dir, 'working-styles/default/scripts'), { recursive: true }); fs.mkdirSync(path.join(dir, 'workshop'), { recursive: true });
   fs.writeFileSync(path.join(dir, DECISIONS_FILE), HEAD);
-  fs.writeFileSync(path.join(dir, 'working-styles/jc/scripts/lint.mjs'), "err('OLD_CODE', 'x');\n");
+  fs.writeFileSync(path.join(dir, 'working-styles/default/scripts/lint.mjs'), "err('OLD_CODE', 'x');\n");
   sh(dir, ['add', '.']);
   sh(dir, ['commit', '-q', '-m', 'first']);
   sh(dir, ['switch', '-q', '-c', 'work']);
@@ -192,19 +192,19 @@ function branchRepo() {
 
 test('missing row: a branch that adds a check script and no decision row warns', () => {
   const dir = branchRepo();
-  fs.writeFileSync(path.join(dir, 'working-styles/jc/scripts/new-check.mjs'), '// check\n');
+  fs.writeFileSync(path.join(dir, 'working-styles/default/scripts/new-check.mjs'), '// check\n');
   sh(dir, ['add', '.']);
   const w = missingRowWarnings(dir);
   assert.equal(w.length, 1);
-  assert.match(w[0].msg, /working-styles\/jc\/scripts\/new-check\.mjs/);
+  assert.match(w[0].msg, /working-styles\/default\/scripts\/new-check\.mjs/);
 });
 
 test('missing row: a new lint code warns, an old one does not, and a decision row silences it', () => {
   const dir = branchRepo();
-  fs.writeFileSync(path.join(dir, 'working-styles/jc/scripts/lint.mjs'), "err('OLD_CODE', 'x');\n");
+  fs.writeFileSync(path.join(dir, 'working-styles/default/scripts/lint.mjs'), "err('OLD_CODE', 'x');\n");
   sh(dir, ['add', '.']);
   assert.deepEqual(missingRowWarnings(dir), []);
-  fs.appendFileSync(path.join(dir, 'working-styles/jc/scripts/lint.mjs'), "warn('NEW_CODE', 'y');\n");
+  fs.appendFileSync(path.join(dir, 'working-styles/default/scripts/lint.mjs'), "warn('NEW_CODE', 'y');\n");
   sh(dir, ['add', '.']);
   assert.match(missingRowWarnings(dir)[0].msg, /lint code NEW_CODE/);
   fs.appendFileSync(path.join(dir, DECISIONS_FILE), `${rowN(5)}\n`);

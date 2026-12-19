@@ -1,5 +1,5 @@
 // Tests for the private profile: validation, saving, skipping, missing keys.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

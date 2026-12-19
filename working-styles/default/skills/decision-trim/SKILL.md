@@ -15,7 +15,7 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
 
 ## Steps
 
-1. **Flag.** `node working-styles/jc/scripts/decisions-trim.mjs`. The first line of each file gives the count since the last trim. Each flag is `topic  line  reason  text`.
+1. **Flag.** `node working-styles/default/scripts/decisions-trim.mjs`. The first line of each file gives the count since the last trim. Each flag is `topic  line  reason  text`.
 2. **Group.** Read each topic's table. Rows added since the last trim come first.
 3. **Look for what the script misses:**
    - two rows that conflict, or one that changes the other without saying so,

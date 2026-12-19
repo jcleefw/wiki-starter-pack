@@ -62,7 +62,7 @@ export function setAnswer(root, key, value) {
   const body = Object.keys(KEYS).filter((k) => k in profile).map((k) => `${k}=${profile[k]}`).join('\n');
   const file = path.join(root, PROFILE_FILE);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `# Private. Git-ignored. Written by working-styles/jc/scripts/profile.mjs.\n${body}\n`);
+  fs.writeFileSync(file, `# Private. Git-ignored. Written by working-styles/default/scripts/profile.mjs.\n${body}\n`);
   return { ok: true };
 }
 

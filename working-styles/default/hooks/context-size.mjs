@@ -17,7 +17,7 @@
 // assistant message. The transcript format is not documented, so any failure
 // prints nothing.
 //
-// Report: `node working-styles/jc/hooks/context-size.mjs --report` prints ignored warnings per session.
+// Report: `node working-styles/default/hooks/context-size.mjs --report` prints ignored warnings per session.
 // Env: CONTEXT_WARN_TOKENS (default 180000), CONTEXT_STEP_TOKENS (default 30000).
 
 import { readFileSync, statSync, openSync, readSync, closeSync, appendFileSync, existsSync } from 'node:fs';

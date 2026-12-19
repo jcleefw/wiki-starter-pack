@@ -1,5 +1,5 @@
 // Tests for the bullets-to-prose warning: what it flags and what it leaves alone.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { proseTurns, sentences } from '../prose-check.mjs';

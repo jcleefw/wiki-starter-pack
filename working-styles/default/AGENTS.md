@@ -1,6 +1,6 @@
-# Working style: jc
+# Working style: default
 
-How this user wants agents to write, ask and work. The workshop `AGENTS.md` loads this file. Another user adds their own folder in `working-styles/`.
+How agents write, ask and work in this workshop. The workshop `AGENTS.md` loads this file. A user who wants a different style adds their own folder in `working-styles/`.
 
 ## Writing style
 
@@ -118,4 +118,4 @@ Don't finish the whole checklist first. Context size does not matter for this: a
 | "proof" | Show the evidence: quote the source and the line. Change nothing. Counts only at the start of a message ("proof", "prove") or as "show me the proof". A hook blocks file changes for that one turn. |
 | "discuss" | Start a discussion. Approving one item only queues it as a checklist. Implement nothing until the user says "go". A hook blocks file changes meanwhile. |
 
-The keywords are engine defaults in `working-styles/jc/scripts/lib.mjs`.
+The keywords are engine defaults in `working-styles/default/scripts/lib.mjs`.

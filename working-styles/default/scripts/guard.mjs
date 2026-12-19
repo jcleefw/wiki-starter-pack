@@ -1,18 +1,42 @@
 #!/usr/bin/env node
 // Guard: lint the files staged for a commit, so hand edits that skip the skills are still checked.
 // Run by .githooks/pre-commit. It also refuses any commit made on main.
-//   node working-styles/jc/scripts/guard.mjs            check the staged files (exit 1 blocks the commit; a WARN line never blocks)
-//   node working-styles/jc/scripts/guard.mjs install    point this clone's Git hooks at .githooks/
+//   node working-styles/default/scripts/guard.mjs            check the staged files (exit 1 blocks the commit; a WARN line never blocks)
+//   node working-styles/default/scripts/guard.mjs install    point this clone's Git hooks at .githooks/
 // Options: --root <workspace>
 // Lint reads the files on disk. Stage the whole file, or the check may see a different version.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { isPlanFile, planCheck } from './plan-check.mjs';
 import { decisionsCheck } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
 
 export const HOOKS_DIR = '.githooks';
+// Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
+export const BLOCKLIST_FILE = '.agents/blocklist.local.txt';
+
+export function readBlocklist(root) {
+  try {
+    return fs.readFileSync(path.join(root, BLOCKLIST_FILE), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  } catch { return []; }
+}
+
+// A staged file that holds a blocked word, as a whole word, any case. The message never repeats the word.
+export function blocklistHits(root, files, words = readBlocklist(root)) {
+  if (!words.length) return [];
+  const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`\\b(?:${words.map(esc).join('|')})\\b`, 'i');
+  const out = [];
+  for (const f of files) {
+    let text;
+    try { text = fs.readFileSync(path.join(root, f), 'utf8'); } catch { continue; }
+    const i = text.split('\n').findIndex((l) => re.test(l));
+    if (i !== -1) out.push({ code: 'PRIVATE_WORD', file: f, line: i + 1, msg: `holds a word from ${BLOCKLIST_FILE}. This repo is public: rename it.` });
+  }
+  return out;
+}
 // Nobody commits on these branches. Work happens on a branch and reaches main through a pull request.
 export const PROTECTED_BRANCHES = ['main', 'master'];
 
@@ -30,7 +54,7 @@ export function stagedFiles(root) {
 export function guard({ root = DEFAULT_ROOT, files } = {}) {
   root = path.resolve(root);
   const staged = files ?? stagedFiles(root);
-  const errors = [];
+  const errors = [...blocklistHits(root, staged)];
   const plans = staged.filter(isPlanFile);
   if (plans.length) errors.push(...planCheck(plans, root));
   // Warnings print but never block the commit.

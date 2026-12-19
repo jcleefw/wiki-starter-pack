@@ -1,5 +1,5 @@
 // Tests for the decision-trim flags: long rows, overlapping rows in one topic, a path that is gone.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -12,8 +12,8 @@ import { DECISIONS_FILE } from '../decisions-check.mjs';
 function repo(body) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dtrim-'));
   spawnSync('git', ['init', '-q'], { cwd: dir });
-  fs.mkdirSync(path.join(dir, 'working-styles/jc/scripts'), { recursive: true }); fs.mkdirSync(path.join(dir, 'workshop'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'working-styles/jc/scripts/real.mjs'), '');
+  fs.mkdirSync(path.join(dir, 'working-styles/default/scripts'), { recursive: true }); fs.mkdirSync(path.join(dir, 'workshop'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'working-styles/default/scripts/real.mjs'), '');
   fs.writeFileSync(path.join(dir, DECISIONS_FILE), body);
   spawnSync('git', ['add', '.'], { cwd: dir });
   return dir;
@@ -33,8 +33,8 @@ test('decision trim: two rows in one topic that share most words are flagged, in
 });
 
 test('decision trim: a named path that exists by path or by file name passes, a missing one is flagged', () => {
-  const ok = '| 2026-12-01 | **One.** See `working-styles/jc/scripts/real.mjs` and `real.mjs`. |';
-  const gone = '| 2026-12-02 | **Two.** See `working-styles/jc/scripts/gone-check.mjs` for the rest. |';
+  const ok = '| 2026-12-01 | **One.** See `working-styles/default/scripts/real.mjs` and `real.mjs`. |';
+  const gone = '| 2026-12-02 | **Two.** See `working-styles/default/scripts/gone-check.mjs` for the rest. |';
   assert.deepEqual(decisionsTrim(repo(doc(ok))), []);
-  assert.match(decisionsTrim(repo(doc(gone)))[0].reason, /names working-styles\/jc\/scripts\/gone-check\.mjs/);
+  assert.match(decisionsTrim(repo(doc(gone)))[0].reason, /names working-styles\/default\/scripts\/gone-check\.mjs/);
 });

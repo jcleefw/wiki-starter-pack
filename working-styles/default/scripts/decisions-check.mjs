@@ -125,7 +125,7 @@ const COUNTER_MARK = 'DECISIONS-COUNT';
 function trimBase(root) {
   const find = (args) => { try { return git(root, args).trim().split('\n')[0] || null; } catch { return null; } };
   return find(['log', '-1', '--format=%H', `--grep=^${TRIM_SUBJECT}`])
-    ?? find(['log', '--reverse', '--format=%H', `-S${COUNTER_MARK}`, '--', 'working-styles/jc/scripts/decisions-check.mjs']);
+    ?? find(['log', '--reverse', '--format=%H', `-S${COUNTER_MARK}`, '--', 'working-styles/default/scripts/decisions-check.mjs']);
 }
 
 // { added, long, since } for one file against the base commit, or null when there is no base yet.
@@ -170,7 +170,7 @@ export function missingRowWarnings(root = DEFAULT_ROOT) {
   const changed = status.map(([, f]) => f);
   if (DECISION_FILES.some((f) => changed.includes(f))) return [];
   const added = status.filter(([s, f]) => s === 'A' && /^(?:wiki\/scripts|working-styles\/[^/]+\/(?:scripts|hooks)|\.agents\/hooks)\/[^/]+\.mjs$/.test(f)).map(([, f]) => f);
-  const newCodes = [...codesIn(show(root, ':working-styles/jc/scripts/lint.mjs') ?? '')].filter((c) => !codesIn(show(root, `${base}:working-styles/jc/scripts/lint.mjs`) ?? '').has(c));
+  const newCodes = [...codesIn(show(root, ':working-styles/default/scripts/lint.mjs') ?? '')].filter((c) => !codesIn(show(root, `${base}:working-styles/default/scripts/lint.mjs`) ?? '').has(c));
   const what = [...added, ...newCodes.map((c) => `lint code ${c}`)];
   if (!what.length) return [];
   return [{ code: 'DECISIONS-MISSING', file: DECISIONS_FILE, msg: `this branch adds ${what.join(', ')} and changes no decision row. Does it carry a decision? Add the row, or say none is needed.` }];

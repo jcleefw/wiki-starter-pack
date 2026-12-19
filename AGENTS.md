@@ -4,7 +4,7 @@ This repo builds the wiki starter pack. The root is the workshop. `pack/` is wha
 
 ## Working style
 
-Read `working-styles/jc/AGENTS.md` before anything else. It holds how the user wants agents to write, ask and work. Claude Code loads it from `CLAUDE.md`.
+Read `working-styles/default/AGENTS.md` before anything else. It holds how the user wants agents to write, ask and work. Claude Code loads it from `CLAUDE.md`.
 
 ## Goal
 
@@ -45,19 +45,6 @@ The pack starts a client-project wiki small: a pattern doc and a seed, ingest fi
 ## Plans
 
 - When asked for a plan, write it as a file in `workshop/plans/`.
-
-## Tickets
-
-Tickets are GitHub Issues, not files in the branch. Reason: a ticket has a life, and a file goes stale after the merge. A merge commit keeps the small commits, and one revert undoes a whole ticket.
-
-- **Create a ticket only when the user says so.** Never one per small change.
-- One ticket per mergeable chunk of work.
-- Each step of the plan is a milestone, numbered `M<nn>`: `M02: Step 2 – Scripts, subagents and skills`.
-- Ticket title starts with its milestone and build order: `M02-01: Shared scripts`. The count restarts at 01 in each milestone.
-- Labels: `ready-for-agent` (an agent can pick it up), `needs-decision` (waiting on the user).
-- Start work with `gh issue develop <number> --name <number>-<short-name> --checkout`.
-- The PR body says `Closes #<number>`. Merge with a merge commit.
-- A change to finished work is a new ticket. Never reopen a closed one.
 
 ## CLAUDE.md
 

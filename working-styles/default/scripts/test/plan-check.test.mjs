@@ -1,5 +1,5 @@
 // Tests for the plan-file count check: what it blocks and what it leaves alone.
-//   node --test working-styles/jc/scripts/test/
+//   node --test working-styles/default/scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { countsIn } from '../plan-check.mjs';

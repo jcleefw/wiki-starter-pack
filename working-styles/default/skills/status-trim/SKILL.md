@@ -10,7 +10,7 @@ Rule: status.md holds open and in-flight work only (its header). The script flag
 
 ## Steps
 
-1. **Flag.** `node working-styles/jc/scripts/status-trim.mjs`. Each line is `line  reason  text`.
+1. **Flag.** `node working-styles/default/scripts/status-trim.mjs`. Each line is `line  reason  text`.
 2. **Judge each flag.** Read the section around it.
 
    | Case | Action |

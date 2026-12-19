@@ -31,3 +31,16 @@ test('guard: a commit on main is refused', () => {
   const dir = repo('main');
   assert.equal(main(['--root', dir]), 1);
 });
+
+test('guard: a staged file with a private word is blocked, without naming the word', () => {
+  const dir = repo('work');
+  fs.mkdirSync(path.join(dir, '.agents'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.agents/blocklist.local.txt'), '# private\nZorblax\n');
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- Test on the zorblax wiki.\n');
+  const { errors } = guard({ root: dir, files: ['workshop/status.md'] });
+  assert.equal(errors[0].code, 'PRIVATE_WORD');
+  assert.equal(errors[0].line, 3);
+  assert.doesNotMatch(errors[0].msg, /zorblax/i);
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- Test on zorblaxed data.\n');
+  assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
+});
