@@ -28,7 +28,7 @@ One of these:
 3. Remove each fact listed under "Facts to remove", and its footnote if nothing else uses it.
 4. Remove an open question that a new fact answers.
 5. For a saved answer: look in `pages/answers/` for a page on the same topic first. Extend it if there is one. Write a new page only if there is not.
-6. Set `updated` in the front matter of each page you change to the start time.
+6. Set the front matter of each page you change. Follow "Front matter": `updated` is the start time.
 
 ## Return
 

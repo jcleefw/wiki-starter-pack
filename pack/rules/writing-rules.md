@@ -15,6 +15,18 @@ Each page kind has a template in `rules/templates/`. The template sets the page'
 
 A file name is the page's topic in lowercase words joined by dashes, such as `rate-limits.md`.
 
+## Front matter
+
+Every page starts with three fields. `check.mjs` requires them, and `index.md` shows the title and summary of each page.
+
+| Field | Holds |
+|---|---|
+| `title` | The page's topic, in plain words |
+| `updated` | The start time of the ingest that last changed the page |
+| `summary` | One line that says what the page answers. It changes when the page's facts change. |
+
+The page kind is the folder, and the sources are the footnotes, so neither is a field.
+
 ## Facts
 
 A fact is one sentence that a source states.

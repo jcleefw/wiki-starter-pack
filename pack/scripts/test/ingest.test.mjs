@@ -41,7 +41,7 @@ function makeWiki() {
   return { root, scope, write, commit, read };
 }
 
-const page = (title, body) => `---\ntitle: ${title}\nupdated: "2026-03-02 23:05"\n---\n\n${body}\n`;
+const page = (title, body) => `---\ntitle: ${title}\nupdated: "2026-03-02 23:05"\nsummary: About ${title}\n---\n\n${body}\n`;
 const opts = (root) => ({ root, scope: 'demo', now: NOW, timeZone: ZONE });
 
 test('start lists the changed sources and takes the lock', () => {
@@ -135,7 +135,7 @@ test('buildIndex groups pages by folder', () => {
   write('pages/how-to/run.md', page('Run it', 'Text.'));
   write('pages/subjects/api.md', page('API [v2]', 'Text.'));
   const index = buildIndex(scope);
-  assert.match(index, /## how-to\n\n- \[Run it\]\(pages\/how-to\/run.md\)\n\n## subjects\n\n- \[API \\\[v2\\\]\]\(pages\/subjects\/api.md\)/);
+  assert.match(index, /## how-to\n\n- \[Run it\]\(pages\/how-to\/run.md\): About Run it\n\n## subjects\n\n- \[API \\\[v2\\\]\]\(pages\/subjects\/api.md\): About API \[v2\]/);
 });
 
 test('a refused commit undoes the log entry and keeps the lock', () => {

@@ -11,7 +11,7 @@ import {
 import { ADDED_FILE, readAdded } from './add.mjs';
 
 // The fields every page's front matter must hold. Templates may add more.
-export const PAGE_FIELDS = ['title', 'updated'];
+export const PAGE_FIELDS = ['title', 'updated', 'summary'];
 
 // HTML tags a page may use. Any other <…> is a template field left unfilled.
 const HTML_TAGS = new Set([
@@ -114,6 +114,10 @@ function checkPage(add, root, file, scopeRoot, format) {
       const v = fm.data[field];
       if (v === undefined || v === '' || (Array.isArray(v) && !v.length)) {
         add('FRONT_MATTER_FIELD', rel, 1, `front matter has no ${field}`);
+      } else if (typeof v === 'string' && /<[^<>\n]+>/.test(v)) {
+        add('PLACEHOLDER_LEFT', rel, 1, `template field in ${field} was not filled in`);
+      } else if (field === 'summary' && String(v).includes('\n')) {
+        add('FRONT_MATTER_FIELD', rel, 1, 'summary is one line');
       }
     }
     checkTimestamp(add, rel, 1, 'updated', fm.data.updated, format);

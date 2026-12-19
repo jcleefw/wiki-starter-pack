@@ -34,7 +34,7 @@ test('a commit on main or master is refused', () => {
 
 test('pages, index, log and ingested.json commit only while an ingest of their scope runs', () => {
   const { root, write } = makeWiki();
-  write('scopes/demo/pages/subjects/a.md', '---\ntitle: A\nupdated: "2026-03-02 10:00"\n---\nText.\n');
+  write('scopes/demo/pages/subjects/a.md', '---\ntitle: A\nupdated: "2026-03-02 10:00"\nsummary: A\n---\nText.\n');
   write('scopes/demo/log.md', '# Log\n');
   const staged = ['scopes/demo/pages/subjects/a.md', 'scopes/demo/log.md'];
   assert.deepEqual(codes(run(root, staged)), ['PAGE_OUTSIDE_INGEST', 'PAGE_OUTSIDE_INGEST']);

@@ -19,6 +19,7 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
 | 2026-12-20 | A page fix with no changed source is a small ingest: `ingest.mjs start --fix` takes the lock with no sources, and the reviewer checks only the changed pages. Reason: the guard refuses a page commit outside a run. |
 | 2026-12-20 | Saving an answer is a small ingest: `ingest.mjs start --answer` takes the lock with no sources, only `pages/answers/` may change, and the reviewer checks only the answer page. Reason: a saved answer is a trusted page, and a full ingest is overkill. |

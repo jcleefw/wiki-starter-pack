@@ -123,7 +123,7 @@ const sameHashes = (a = {}, b = {}) => JSON.stringify(Object.entries(a).sort()) 
 
 // ---------- Index and log ----------
 
-// index.md lists every page by folder, with its title. Scripts write it, never a person.
+// index.md lists every page by folder, with its title and one-line summary. Scripts write it, never a person.
 export function buildIndex(scopeRoot) {
   const groups = new Map();
   for (const file of walk(path.join(scopeRoot, 'pages')).filter((f) => f.endsWith('.md'))) {
@@ -132,8 +132,9 @@ export function buildIndex(scopeRoot) {
     const group = parts.length > 2 ? parts[1] : 'pages';
     const { data } = parseFrontMatter(fs.readFileSync(file, 'utf8'));
     const title = String(data?.title || path.basename(file, '.md')).replace(/([[\]])/g, '\\$1');
+    const summary = String(data?.summary || '').trim();
     if (!groups.has(group)) groups.set(group, []);
-    groups.get(group).push(`- [${title}](${rel})`);
+    groups.get(group).push(`- [${title}](${rel})${summary ? `: ${summary}` : ''}`);
   }
   const lines = ['# Index', '', 'Written by `ingest.mjs finish`. Do not edit it by hand.', ''];
   if (!groups.size) lines.push('No pages yet.', '');

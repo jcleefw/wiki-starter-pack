@@ -27,14 +27,14 @@ function makeWiki(files = {}) {
 }
 
 const SOURCE = '---\nadded: 2026-03-02 10:00\n---\nNotes.\n';
-const page = (body, fm = 'title: Limits\nupdated: 2026-03-02 10:00') => `---\n${fm}\n---\n${body}`;
+const page = (body, fm = 'title: Limits\nupdated: 2026-03-02 10:00\nsummary: What the limits are') => `---\n${fm}\n---\n${body}`;
 const codes = (root) => checkWiki({ root }).map((f) => f.code);
 
 test('a clean page and source give no findings', () => {
   const root = makeWiki({
     'sources/notes.md': SOURCE,
     'pages/concepts/limits.md': page('The limit applies per site.[^1]\n\nSee [the guide](../how-to/guide.md).\n\n[^1]: sources/notes.md\n'),
-    'pages/how-to/guide.md': page('Steps.\n', 'title: Guide\nupdated: 2026-03-02 11:00'),
+    'pages/how-to/guide.md': page('Steps.\n', 'title: Guide\nupdated: 2026-03-02 11:00\nsummary: How to run it'),
     'index.md': '- [Limits](pages/concepts/limits.md)\n',
   });
   assert.deepEqual(checkWiki({ root }), []);
@@ -64,7 +64,7 @@ test('footnotes: a line number points into the file, front matter counted', () =
   const root = makeWiki({ 'pages/concepts/a.md': page('Text.[^9]\n') });
   const [f] = checkWiki({ root });
   assert.equal(f.code, 'FOOTNOTE_MISSING');
-  assert.equal(f.line, 5);
+  assert.equal(f.line, 6);
   assert.equal(f.file, 'scopes/demo/pages/concepts/a.md');
 });
 
@@ -86,9 +86,16 @@ test('front matter: missing, unreadable and missing a field', () => {
   const root = makeWiki({
     'pages/concepts/none.md': 'No front matter.\n',
     'pages/concepts/open.md': '---\ntitle: Open\n',
-    'pages/concepts/short.md': '---\ntitle: Short\n---\nText.\n',
+    'pages/concepts/short.md': '---\ntitle: Short\nupdated: 2026-03-02 10:00\n---\nText.\n',
   });
   assert.deepEqual(codes(root), ['FRONT_MATTER_MISSING', 'FRONT_MATTER_BAD', 'FRONT_MATTER_FIELD']);
+});
+
+test('front matter: a template field left in a value', () => {
+  const root = makeWiki({
+    'pages/concepts/a.md': page('Text.\n', 'title: <concept name>\nupdated: 2026-03-02 10:00\nsummary: A'),
+  });
+  assert.deepEqual(codes(root), ['PLACEHOLDER_LEFT']);
 });
 
 test('links: a relative link that does not resolve, in a page and in the index', () => {
@@ -102,7 +109,7 @@ test('links: a relative link that does not resolve, in a page and in the index',
 test('timestamps: page and source fields follow the config format', () => {
   const root = makeWiki({
     'sources/notes.md': '---\nadded: 2 March 2026\n---\nNotes.\n',
-    'pages/concepts/a.md': page('Text.\n', 'title: A\nupdated: 2026-02-30 10:00'),
+    'pages/concepts/a.md': page('Text.\n', 'title: A\nupdated: 2026-02-30 10:00\nsummary: A'),
   });
   assert.deepEqual(codes(root), ['TIMESTAMP_BAD', 'TIMESTAMP_BAD']);
 });
