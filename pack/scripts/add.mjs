@@ -19,8 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
-import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix } from './lib.mjs';
+import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, scopeDir } from './lib.mjs';
+export { SCOPE_NAME } from './lib.mjs';
 import { timeZoneOf } from './profile.mjs';
 
 // ---------- Redaction patterns ----------
@@ -55,29 +55,6 @@ export function redact(text) {
     });
   }
   return { text: out, hits: hits.sort((a, b) => a.line - b.line) };
-}
-
-// ---------- Helpers ----------
-
-export const SCOPE_NAME = /^[a-z0-9][a-z0-9-]*$/;
-
-function fail(message) {
-  const e = new Error(message);
-  e.userFacing = true;
-  throw e;
-}
-
-function git(root, args) {
-  const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
-  if (r.status !== 0) fail(`git ${args.join(' ')}: ${(r.stderr || r.stdout).trim()}`);
-  return r.stdout;
-}
-
-function scopeDir(root, scope) {
-  if (!SCOPE_NAME.test(scope || '')) fail(`scope name "${scope}" must be lower case letters, digits and dashes`);
-  const dir = path.join(root, 'scopes', scope);
-  if (!fs.existsSync(path.join(dir, 'scope.json'))) fail(`no scope "${scope}": scopes/${scope}/scope.json is missing`);
-  return dir;
 }
 
 // Adds keys to the front matter that it does not have yet. Keeps the rest as written.

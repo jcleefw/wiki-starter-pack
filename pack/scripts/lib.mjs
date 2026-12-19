@@ -1,8 +1,9 @@
-// Shared helpers for the wiki scripts: config, timestamps, front matter and footnotes.
+// Shared helpers for the wiki scripts: errors, git, scopes, config, timestamps, front matter and footnotes.
 // No dependencies: Node built-ins only.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 
 export const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..'); // scripts -> wiki root
@@ -25,6 +26,32 @@ export function walk(dir, skip = new Set(['.git', 'node_modules'])) {
     else if (entry.isFile()) out.push(full);
   }
   return out.sort();
+}
+
+// ---------- Errors, git and scopes ----------
+
+export const SCOPE_NAME = /^[a-z0-9][a-z0-9-]*$/;
+
+// An error a script prints as one line, without a stack trace.
+export function fail(message) {
+  const e = new Error(message);
+  e.userFacing = true;
+  throw e;
+}
+
+// Runs git in the wiki root. A failure becomes a one-line error.
+export function git(root, args) {
+  const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  if (r.status !== 0) fail(`git ${args.join(' ')}: ${(r.stderr || r.stdout).trim()}`);
+  return r.stdout;
+}
+
+// The folder of a scope. Refuses a bad name or a scope without scope.json.
+export function scopeDir(root, scope) {
+  if (!SCOPE_NAME.test(scope || '')) fail(`scope name "${scope}" must be lower case letters, digits and dashes`);
+  const dir = path.join(root, 'scopes', scope);
+  if (!fs.existsSync(path.join(dir, 'scope.json'))) fail(`no scope "${scope}": scopes/${scope}/scope.json is missing`);
+  return dir;
 }
 
 // ---------- Config ----------

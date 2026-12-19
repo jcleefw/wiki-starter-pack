@@ -3,3 +3,6 @@ scopes/*/held/
 
 # Each person's private start-up answers and local logs.
 .agents/*.local.*
+
+# A running ingest. Only ingest.mjs writes it.
+scopes/*/.ingest.json
