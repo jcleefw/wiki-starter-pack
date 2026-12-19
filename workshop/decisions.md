@@ -19,7 +19,7 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
-| 2026-12-19 | A shared extension is governing (no opt-out, set by the owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
+| 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
 | 2026-12-19 | The seed ships one empty scope folder, `scopes/<project>/`, named by the generator script, with its own index and log. Reason: "main" clashes with the git branch, and a scope with its own index and log can move or retire alone. |
 | 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
 | 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |

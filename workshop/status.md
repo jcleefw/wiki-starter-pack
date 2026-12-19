@@ -24,7 +24,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | The pack should offer several ingestion strategies. The guide plus allow-list approach is one of them. Review the held row that assumes it: `ingest.mjs start --rewrite` ("a vendor's pages"). | Builder |
 | Name for a catalog entry: "fix", "extension" or another word. It is a change to the wiki's setup plus its decision, born in a scope and moved up when shared. | Builder |
 | What the starter repo's root `catalog/` folder is for, now that a wiki never fetches from it: a menu of ready-made extensions a new wiki copies in once, or nothing. | Builder |
-| The row "A scope-only rule goes in that scope's `decisions.md`, not a catalog" conflicts with scope catalogs. Decide which scope-only changes are decision rows and which are catalog entries. | Builder |
+| The Pack design row on scope-only rules conflicts with scope catalogs. Decide which scope-only changes are decision rows and which are catalog entries. | Builder |
 | Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
 | Does a gaps list ship? It holds what is not yet decided, and trimming it by hand cost too much time. Open: how to keep it useful without that trim. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
