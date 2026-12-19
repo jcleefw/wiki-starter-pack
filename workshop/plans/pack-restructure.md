@@ -66,9 +66,23 @@ The pack is designed fresh. `initial-pack` is reference only: its files are read
 
 ### Phase 3: the seed
 
-1. Build the seed from `PATTERN.md` around one scope folder: fetch, ingest, query and lint, with the redaction gate. Write each part and its test new.
+1. Build the seed from `PATTERN.md` around one scope folder: add, ingest, ask and check, with the redaction gate. Write each part and its test new.
 2. Rewrite `start-new-wiki.mjs` to copy `pack/` and write the `starter` pointer.
 3. Write `pack/README.md` for a teammate new to this.
+
+#### Seed page rules
+
+The seed's writing-rules file starts with these rules. The page writer and the reviewer read it. They come from the generic ideas in the old content decisions.
+
+- **No overlapping tables.** A page never holds two tables on the same rows. The writer extends the existing table, and the reviewer blocks a second one.
+- **Templates set the sections.** Each page kind's template sets its sections. The writing rules live in one file, and templates never copy them.
+- **Footnotes are paths.** A footnote is the source path only. Dates go only on decisions, commitments and open-question asks.
+- **A question stays a question.** A fact that is unclear and already an open question is not also written as a fact. It stays a question until a source answers it.
+- **Answered questions leave.** An answered open question is removed from its page.
+- **Moving dates are progress.** A moved date or status is progress, not a contradiction. The page keeps the latest commitment only.
+- **Today's status, not a diary.** A page states what is true now. A newer fact replaces the older one.
+- **Sentence style.** Short sentences, with the condition first. A comment sits next to the fact it is about.
+- **Lead-ins only when needed.** A fact section gets a one-sentence lead-in only when it is unclear without one. Watch the first test-project ingest.
 
 ### Phase 4: violation counting
 
