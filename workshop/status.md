@@ -35,5 +35,4 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Phase 3, step 1: build the seed from `PATTERN.md`, with the page rules listed in the plan. | Agent |
-| Propose a check that warns when a pack file uses a benchmark-shaped word, such as vendor or Notion. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check` to status and decision files. Length stays a warning. | Agent |

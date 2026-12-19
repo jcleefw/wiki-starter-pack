@@ -8,7 +8,7 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
-| 2026-12-19 | The pack's files assume no domain and no source tool: no vendor pages, and no Notion as the main source. Those shapes belong only to the test projects. `initial-pack` files are reference, never copied. Reason: a renamed client wiki is still the client's wiki. |
+| 2026-12-19 | The pack's files and the default working style assume no domain and no source tool: no vendor pages, and no Notion as the main source. Those shapes belong only to the test projects. `initial-pack` files are reference, never copied. Reason: a renamed client wiki is still the client's wiki. |
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
 | 2026-12-19 | The workshop `AGENTS.md` has no ticket rules. |
 | 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |
