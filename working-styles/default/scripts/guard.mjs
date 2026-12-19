@@ -17,10 +17,15 @@ export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
 export const BLOCKLIST_FILE = '.agents/blocklist.local.txt';
 
-export function readBlocklist(root) {
+// One word or phrase per line. A line starting with # is a comment. A missing file means no words.
+export function readWords(root, file) {
   try {
-    return fs.readFileSync(path.join(root, BLOCKLIST_FILE), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+    return fs.readFileSync(path.join(root, file), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   } catch { return []; }
+}
+
+export function readBlocklist(root) {
+  return readWords(root, BLOCKLIST_FILE);
 }
 
 // A staged file that holds a blocked word, as a whole word, any case. The message never repeats the word.
@@ -37,6 +42,29 @@ export function blocklistHits(root, files, words = readBlocklist(root)) {
   }
   return out;
 }
+// Benchmark-shaped words (a domain or a source tool) that pack files must not use, one per line. Public, committed.
+// It lives in workshop/, which the check skips, so the list never flags itself.
+export const BENCHMARK_WORDS_FILE = 'workshop/benchmark-words.txt';
+// Only the files that ship or that a teammate could copy are checked. workshop/ discusses the benchmark on purpose.
+export const BENCHMARK_DIRS = ['pack/', 'catalog/', 'working-styles/'];
+
+// A staged pack file that holds a benchmark word, as a whole word, any case. The word is public, so the message names it.
+export function benchmarkHits(root, files, words = readWords(root, BENCHMARK_WORDS_FILE)) {
+  if (!words.length) return [];
+  const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(`\\b(?:${words.map(esc).join('|')})\\b`, 'i');
+  const out = [];
+  for (const f of files.filter((f) => BENCHMARK_DIRS.some((d) => f.startsWith(d)))) {
+    let text;
+    try { text = fs.readFileSync(path.join(root, f), 'utf8'); } catch { continue; }
+    text.split('\n').forEach((l, i) => {
+      const m = l.match(re);
+      if (m) out.push({ code: 'BENCHMARK_WORD', file: f, line: i + 1, msg: `uses "${m[0]}", a word from the benchmark's domain or source tool. Pack files assume neither: name the generic concept (see pack/PATTERN.md).` });
+    });
+  }
+  return out;
+}
+
 // Nobody commits on these branches. Work happens on a branch and reaches main through a pull request.
 export const PROTECTED_BRANCHES = ['main', 'master'];
 
@@ -54,7 +82,7 @@ export function stagedFiles(root) {
 export function guard({ root = DEFAULT_ROOT, files } = {}) {
   root = path.resolve(root);
   const staged = files ?? stagedFiles(root);
-  const errors = [...blocklistHits(root, staged)];
+  const errors = [...blocklistHits(root, staged), ...benchmarkHits(root, staged)];
   const plans = staged.filter(isPlanFile);
   if (plans.length) errors.push(...planCheck(plans, root));
   // Warnings print but never block the commit.

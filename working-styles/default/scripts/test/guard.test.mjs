@@ -44,3 +44,22 @@ test('guard: a staged file with a private word is blocked, without naming the wo
   fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- Test on zorblaxed data.\n');
   assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
 });
+
+test('guard: a pack file with a benchmark word is blocked, naming the word', () => {
+  const dir = repo('work');
+  fs.writeFileSync(path.join(dir, 'workshop/benchmark-words.txt'), '# public\nqux tool\nwidget\n');
+  fs.mkdirSync(path.join(dir, 'pack'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'pack/rules.md'), '# Rules\n\nCopy pages from the Qux Tool.\nA widgetry note.\n');
+  const { errors } = guard({ root: dir, files: ['pack/rules.md'] });
+  assert.equal(errors.length, 1);
+  assert.equal(errors[0].code, 'BENCHMARK_WORD');
+  assert.equal(errors[0].line, 3);
+  assert.match(errors[0].msg, /Qux Tool/);
+});
+
+test('guard: a benchmark word in workshop/ passes', () => {
+  const dir = repo('work');
+  fs.writeFileSync(path.join(dir, 'workshop/benchmark-words.txt'), 'widget\n');
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- The widget pages stay in the test bed.\n');
+  assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
+});
