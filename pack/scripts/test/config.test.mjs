@@ -1,0 +1,47 @@
+// Tests for wiki.config.json: the shipped file, defaults, and what a broken config says.
+//   node --test scripts/test/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadConfig, DEFAULT_CONFIG, DEFAULT_ROOT, CONFIG_FILE } from '../lib.mjs';
+
+function wikiWith(content) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-config-'));
+  if (content !== undefined) fs.writeFileSync(path.join(dir, CONFIG_FILE), content);
+  return dir;
+}
+
+test('config: the shipped file loads and matches the defaults', () => {
+  const config = loadConfig(DEFAULT_ROOT);
+  assert.deepEqual(config, JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
+  assert.equal(config.timestamps.format, 'YYYY-MM-DD HH:mm');
+});
+
+test('config: a missing file gives the defaults', () => {
+  assert.deepEqual(loadConfig(wikiWith()), JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
+});
+
+test('config: a project sets its own format and subject kind, the rest stays default', () => {
+  const config = loadConfig(wikiWith('{ "timestamps": { "format": "DD/MM/YYYY HH:mm" }, "subjectKind": "service" }'));
+  assert.equal(config.timestamps.format, 'DD/MM/YYYY HH:mm');
+  assert.equal(config.subjectKind, 'service');
+  assert.deepEqual(config.starter, { repo: '', commit: '' });
+});
+
+test('config: keys the pack does not know are kept', () => {
+  assert.deepEqual(loadConfig(wikiWith('{ "extra": [1] }')).extra, [1]);
+});
+
+test('config: broken JSON throws and names the file', () => {
+  assert.throws(() => loadConfig(wikiWith('{ "timestamps": ')), /wiki\.config\.json is not valid JSON/);
+  assert.throws(() => loadConfig(wikiWith('[]')), /one JSON object/);
+});
+
+test('config: a bad format or subject kind throws and says why', () => {
+  assert.throws(() => loadConfig(wikiWith('{ "timestamps": { "format": "YYYY-MM" } }')), /timestamps\.format: needs DD/);
+  assert.throws(() => loadConfig(wikiWith('{ "timestamps": { "format": "YYYY-MM-DD hh:mm" } }')), /unknown letters "h"/);
+  assert.throws(() => loadConfig(wikiWith('{ "subjectKind": "" }')), /subjectKind/);
+  assert.throws(() => loadConfig(wikiWith('{ "starter": { "repo": 1, "commit": "" } }')), /starter\.repo/);
+});
