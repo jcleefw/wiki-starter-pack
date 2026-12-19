@@ -68,7 +68,7 @@ The pack is designed fresh. `initial-pack` is reference only: its files are read
 
 1. Build the seed from `PATTERN.md` around one scope folder: add, ingest, ask and check, with the redaction gate. Write each part and its test new.
 2. Rewrite `start-new-wiki.mjs` to copy `pack/` and name the first scope.
-3. Write `pack/README.md` for a teammate new to this.
+3. Write `pack/README.md` for a teammate new to this. It explains what a held source is and what to do with one.
 
 #### Seed file tree
 

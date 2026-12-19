@@ -56,6 +56,7 @@ A **source** is any file the wiki is built from. It sits in a scope's `sources/`
 | Outside repo | Another Git repo, cloned read-only | No, a catalog fix |
 
 - **Fields:** a Markdown source carries its fields, such as when it was added and where it came from, in front matter. Any other text file gets a row in its scope's `sources/ADDED.md`. Binary files are not supported yet.
+- **Held:** when the add agent judges a source unsafe or of no value, the source moves to its scope's `held/` folder, which Git ignores, with the reason in `held/HELD.md`. A hold should be rare. Frequent holds mean the person adding sources needs help.
 - **Fetcher:** brings in one item from one tool. The seed ships none. Each tool's fetcher is a catalog fix.
 - **Original home:** the place a source's content is kept up to date, if there is one. It is a setting, off by default. With one set, a reader fixes a fact there, and the next add and ingest bring the fix in.
 

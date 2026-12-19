@@ -26,7 +26,6 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | What the starter repo's root `catalog/` folder is for, now that a wiki never fetches from it: a menu of ready-made extensions a new wiki copies in once, or nothing. | Builder |
 | The Pack design row on scope-only rules conflicts with scope catalogs. Decide which scope-only changes are decision rows and which are catalog entries. | Builder |
 | Binary sources (PDF, Word, images): whether a converter ships, and where the original goes. The redaction patterns cannot read binary files. | Builder |
-| The held-file mechanism in `add.mjs` was built without a discussion: a held source moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`. Keep it, or change it. | Builder |
 | Page front matter: `check.mjs` requires `title` and `updated` on every page, chosen without a discussion. Settle the fields when the page templates are written. | Builder |
 | Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
 | Does a gaps list ship? It holds what is not yet decided, and trimming it by hand cost too much time. Open: how to keep it useful without that trim. | Builder |
