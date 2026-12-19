@@ -14,7 +14,7 @@ export function git(cwd, args) {
 export const gitLines = (cwd, args) => git(cwd, args).split('\n').filter(Boolean);
 
 export const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..', '..');
+export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..', '..', '..'); // working-styles/<user>/scripts -> repo root
 
 // Page types come from project/config.json. These defaults apply when the file is absent (a fresh project, test fixtures).
 // The pack's types. A project adds its main entity type to project/config.json once it knows it, for example
