@@ -2,7 +2,7 @@
 
 Decisions about how the starter pack is built and how this workshop works. A record, grouped by topic, newest first within each topic. The workshop rules are in [AGENTS.md](../AGENTS.md) and the working style in [working-styles/default/AGENTS.md](../working-styles/default/AGENTS.md): a row never repeats one. Open work is in [status.md](status.md).
 
-Topics: [Direction and scope](#direction-and-scope)
+Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 ## Direction and scope
 
@@ -27,3 +27,12 @@ Topics: [Direction and scope](#direction-and-scope)
 | 2026-12-19 | Two test projects besides the benchmark wiki: a synthetic client project as committed test data, and an open-source project as the messy real-world run. Reason: the first checks each part against known truth, the second checks the mess signals. |
 | 2026-12-19 | The benchmark wiki is the test bed: a real client wiki, run locally only. Its history shows a wiki that started small and matured. Reason: it proves the migration path, and its data is client data. |
 | 2026-12-19 | The pack's first user is an Everest teammate starting a client-project wiki. Reason: it sets how much the pack explains and which sources and team features it assumes. |
+
+## Pack design
+
+| Date | Decision |
+|---|---|
+| 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
+| 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |
+| 2026-12-19 | The roles are Reader, Maintainer, Builder and Scope owner. Maintainer merges the old Contributor and Power user. |
+| 2026-12-19 | The main page kind is the subject page, and the project names its subject kind. Reason: no domain is built in. |

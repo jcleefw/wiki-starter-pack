@@ -33,6 +33,6 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Run `/decision-trim` on `workshop/decisions.md`: the guard warns that enough decisions were added to need a trim. | Agent |
-| Phase 2: list the pack's generic concepts (kinds of source, kinds of page, run steps, roles) with no domain or source tool, for the user to correct. Then write `pack/PATTERN.md` from it. | Agent |
+| Phase 2, step 3: read the rows of `wiki/content-decisions.md` and the held rows on `initial-pack`, and propose generic rewrites of the rows whose idea is generic. | Agent |
 | Propose a check that warns when a pack file uses a benchmark-shaped word, such as vendor or Notion. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check` to status and decision files. Length stays a warning. | Agent |
