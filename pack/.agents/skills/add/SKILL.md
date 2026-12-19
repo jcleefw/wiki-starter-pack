@@ -15,19 +15,20 @@ Brings one text file into a scope's `sources/`. The script does the copying, the
 
 ## Steps
 
-1. Run `node scripts/add.mjs start <file> --scope <scope>`, adding `--origin "<where>"` when known.
-2. If start refuses, handle it and stop or retry:
+1. If the current branch is `main` or `master`, create a branch: `git switch -c add/<file name>`. The guard refuses commits there.
+2. Run `node scripts/add.mjs start <file> --scope <scope>`, adding `--origin "<where>"` when known.
+3. If start refuses, handle it and stop or retry:
    - **Name exists:** pick a clear new name yourself and run start again with `--name <new name>`. If the user says the file is a new version of the one there, ask before you use `--replace`.
    - **Binary file:** tell the user binary files are not supported yet. Stop.
    - **Anything else:** show the message. Stop.
-3. Give the redaction checker the source path and the pattern hits that start printed.
-4. Run `node scripts/add.mjs finish <path> --verdict <verdict>`. For a hold, add `--reason "<reason>"` from the agent's report.
-5. If finish refuses a clean verdict because a pattern still matches, run start again on the original with `--replace`, then repeat from step 3.
-6. Report to the user, as in "Report".
+4. Give the redaction checker the source path and the pattern hits that start printed.
+5. Run `node scripts/add.mjs finish <path> --verdict <verdict>`. For a hold, add `--reason "<reason>"` from the agent's report.
+6. If finish refuses a clean verdict because a pattern still matches, run start again on the original with `--replace`, then repeat from step 4.
+7. Report to the user, as in "Report".
 
 ## Report
 
-- **Committed:** the source path, and the kinds removed with their lines. Never the values.
+- **Committed:** the source path, and the kinds removed with their lines. Never the values. Name the branch: the source reaches `main` by pull request.
 - **Held:** the held path and the reason. Say what the user can do next:
   - edit the original and run add again, or
   - leave it out, and delete the held copy.

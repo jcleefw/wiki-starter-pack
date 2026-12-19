@@ -160,7 +160,7 @@ export function ingestStart({ root = DEFAULT_ROOT, scope, answer = false, now = 
   const started = formatTimestamp(now, loadConfig(root).timestamps.format, zone);
   if (answer) {
     writeJson(p.lock, { scope, started, answer: true, sources: {}, removed: [] });
-    return { answer: true };
+    return { answer: true, started };
   }
 
   const inScope = (file) => toPosix(path.relative(p.rel, file));
@@ -175,7 +175,7 @@ export function ingestStart({ root = DEFAULT_ROOT, scope, answer = false, now = 
   if (!sources.length && !removed.length) return { nothing: true, uncommitted };
 
   writeJson(p.lock, { scope, started, sources: Object.fromEntries(sources.map((f) => [f, committed[f]])), removed });
-  return { sources, removed, pages: citingPages(p, [...sources, ...removed]), uncommitted };
+  return { started, sources, removed, pages: citingPages(p, [...sources, ...removed]), uncommitted };
 }
 
 // ---------- verdict ----------
@@ -289,10 +289,10 @@ function main() {
   try {
     if (cmd === 'start') {
       const r = ingestStart({ root, scope, answer: opts.answer });
-      if (r.answer) console.log(`Answer run for "${scope}" started. The lock is taken.\nNext: the page writer writes the answer page under pages/answers/.`);
+      if (r.answer) console.log(`Answer run for "${scope}" started at ${r.started}. The lock is taken.\nNext: the page writer writes the answer page under pages/answers/.`);
       else if (r.nothing) console.log(`Nothing changed in "${scope}" since the last ingest. No lock taken.`);
       else {
-        console.log(`Ingest of "${scope}" started. The lock is taken.`);
+        console.log(`Ingest of "${scope}" started at ${r.started}. The lock is taken.`);
         printList('Changed sources:', r.sources);
         printList('Removed sources: their facts leave the pages.', r.removed);
         printList('Pages that cite them:', r.pages);
