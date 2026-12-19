@@ -25,7 +25,6 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
-| A root `README.md` for the public repo: what the starter pack is, and how to start a wiki. | Builder |
 
 ## Next: restructure, resume here
 
