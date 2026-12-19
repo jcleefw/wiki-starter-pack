@@ -18,6 +18,7 @@
 //     committed by accident. A person decides what happens to it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix } from './lib.mjs';
 
@@ -244,4 +245,4 @@ function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) main();
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main();

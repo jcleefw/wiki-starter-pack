@@ -1,0 +1,139 @@
+// Tests for the check step.
+//   node --test scripts/test/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { checkWiki } from '../check.mjs';
+
+const CHECK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'check.mjs');
+
+// A wiki with one scope, "demo", holding the files given as { 'pages/x.md': text }.
+function makeWiki(files = {}) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-check-'));
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }');
+  const scope = path.join(root, 'scopes', 'demo');
+  fs.mkdirSync(scope, { recursive: true });
+  fs.writeFileSync(path.join(scope, 'scope.json'), '{ "name": "demo", "parent": null }\n');
+  for (const [rel, text] of Object.entries(files)) {
+    const file = path.join(scope, rel);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, text);
+  }
+  return root;
+}
+
+const SOURCE = '---\nadded: 2026-03-02 10:00\n---\nNotes.\n';
+const page = (body, fm = 'title: Limits\nupdated: 2026-03-02 10:00') => `---\n${fm}\n---\n${body}`;
+const codes = (root) => checkWiki({ root }).map((f) => f.code);
+
+test('a clean page and source give no findings', () => {
+  const root = makeWiki({
+    'sources/notes.md': SOURCE,
+    'pages/concepts/limits.md': page('The limit applies per site.[^1]\n\nSee [the guide](../how-to/guide.md).\n\n[^1]: sources/notes.md\n'),
+    'pages/how-to/guide.md': page('Steps.\n', 'title: Guide\nupdated: 2026-03-02 11:00'),
+    'index.md': '- [Limits](pages/concepts/limits.md)\n',
+  });
+  assert.deepEqual(checkWiki({ root }), []);
+});
+
+test('footnotes: missing, unused, duplicate, not a path and broken', () => {
+  const root = makeWiki({
+    'sources/notes.md': SOURCE,
+    'pages/concepts/a.md': page([
+      'One.[^1] Two.[^2]',
+      '',
+      '[^1]: sources/notes.md',
+      '[^1]: sources/notes.md',
+      '[^3]: sources/notes.md',
+      '[^4]: [notes](sources/notes.md) 2026-03-02',
+      '[^5]: sources/gone.md',
+      'Cite.[^4][^5]',
+    ].join('\n')),
+  });
+  assert.deepEqual(codes(root).sort(), [
+    'FOOTNOTE_BROKEN', 'FOOTNOTE_DUP', 'FOOTNOTE_MISSING', 'FOOTNOTE_NOT_PATH', 'FOOTNOTE_UNUSED',
+    'LINK_BROKEN', // the link inside [^4] is resolved from the page's folder
+  ]);
+});
+
+test('footnotes: a line number points into the file, front matter counted', () => {
+  const root = makeWiki({ 'pages/concepts/a.md': page('Text.[^9]\n') });
+  const [f] = checkWiki({ root });
+  assert.equal(f.code, 'FOOTNOTE_MISSING');
+  assert.equal(f.line, 5);
+  assert.equal(f.file, 'scopes/demo/pages/concepts/a.md');
+});
+
+test('placeholders: a bad redaction mark and a template field left in', () => {
+  const root = makeWiki({
+    'pages/concepts/a.md': page('Call [removed] or [removed: phone].\n\nOwner: <owner name>.\n'),
+  });
+  assert.deepEqual(codes(root), ['PLACEHOLDER_BAD', 'PLACEHOLDER_LEFT']);
+});
+
+test('placeholders: HTML tags, autolinks and code are left alone', () => {
+  const root = makeWiki({
+    'pages/concepts/a.md': page('Line<br>break <sup>2</sup> and <https://example.com>.\n\nRun `add <file>`.\n\n```\n<example field>\n[removed]\n```\n'),
+  });
+  assert.deepEqual(codes(root), []);
+});
+
+test('front matter: missing, unreadable and missing a field', () => {
+  const root = makeWiki({
+    'pages/concepts/none.md': 'No front matter.\n',
+    'pages/concepts/open.md': '---\ntitle: Open\n',
+    'pages/concepts/short.md': '---\ntitle: Short\n---\nText.\n',
+  });
+  assert.deepEqual(codes(root), ['FRONT_MATTER_MISSING', 'FRONT_MATTER_BAD', 'FRONT_MATTER_FIELD']);
+});
+
+test('links: a relative link that does not resolve, in a page and in the index', () => {
+  const root = makeWiki({
+    'pages/concepts/a.md': page('See [gone](gone.md), [web](https://example.com) and [top](#top).\n'),
+    'index.md': '- [Gone](pages/concepts/gone.md)\n',
+  });
+  assert.deepEqual(codes(root), ['LINK_BROKEN', 'LINK_BROKEN']);
+});
+
+test('timestamps: page and source fields follow the config format', () => {
+  const root = makeWiki({
+    'sources/notes.md': '---\nadded: 2 March 2026\n---\nNotes.\n',
+    'pages/concepts/a.md': page('Text.\n', 'title: A\nupdated: 2026-02-30 10:00'),
+  });
+  assert.deepEqual(codes(root), ['TIMESTAMP_BAD', 'TIMESTAMP_BAD']);
+});
+
+test('sources: Markdown needs added, other files need an ADDED.md row', () => {
+  const root = makeWiki({
+    'sources/bare.md': 'No fields.\n',
+    'sources/data.csv': 'a,b\n',
+    'sources/listed.csv': 'a,b\n',
+    'sources/ADDED.md': '# Added sources\n\n| File | Added | Origin |\n|---|---|---|\n| gone.csv | 2026-03-02 10:00 |  |\n| listed.csv | 2026-03-02 10:00 |  |\n',
+  });
+  assert.deepEqual(codes(root).sort(), ['ADDED_ROW_MISSING', 'ADDED_ROW_STALE', 'FRONT_MATTER_FIELD']);
+});
+
+test('--scope: an unknown scope is refused', () => {
+  const root = makeWiki();
+  assert.throws(() => checkWiki({ root, scope: 'other' }), /no scope "other"/);
+});
+
+test('cli: prints findings and exits 1, exits 0 when clean', () => {
+  const dirty = makeWiki({ 'pages/concepts/a.md': 'No front matter.\n' });
+  const copy = (root) => {
+    fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
+    for (const f of ['check.mjs', 'lib.mjs', 'add.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), f), path.join(root, 'scripts', f));
+    return path.join(root, 'scripts', 'check.mjs');
+  };
+  let r = spawnSync('node', [copy(dirty)], { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /FRONT_MATTER_MISSING {2}scopes\/demo\/pages\/concepts\/a\.md:1/);
+  const clean = makeWiki();
+  r = spawnSync('node', [copy(clean)], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /check: clean/);
+});

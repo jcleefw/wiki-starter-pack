@@ -1,0 +1,187 @@
+// The check step: footnotes, placeholders, front matter, links and timestamps.
+// Reports only, never changes a file. Exits 1 when it finds anything.
+//   node scripts/check.mjs [--scope <name>]
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  DEFAULT_ROOT, loadConfig, readText, toPosix, walk,
+  parseFrontMatter, parseFootnotes, isPathTarget, isTimestamp,
+} from './lib.mjs';
+import { ADDED_FILE, readAdded } from './add.mjs';
+
+// The fields every page's front matter must hold. Templates may add more.
+export const PAGE_FIELDS = ['title', 'updated'];
+
+// HTML tags a page may use. Any other <…> is a template field left unfilled.
+const HTML_TAGS = new Set([
+  'a', 'b', 'br', 'code', 'details', 'div', 'em', 'hr', 'i', 'img', 'kbd', 'li', 'ol', 'p',
+  'pre', 's', 'span', 'strong', 'sub', 'summary', 'sup', 'table', 'tbody', 'td', 'th', 'thead', 'tr', 'u', 'ul',
+]);
+
+const isMarkdown = (file) => path.extname(file).toLowerCase() === '.md';
+
+// The scopes to check: every folder under scopes/ with a scope.json, or only the one named.
+export function scopesOf(root, only) {
+  const dir = path.join(root, 'scopes');
+  if (!fs.existsSync(dir)) return [];
+  const names = fs.readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'scope.json')))
+    .map((e) => e.name)
+    .sort();
+  if (only && !names.includes(only)) throw new Error(`no scope "${only}" (a scope is a folder in scopes/ with a scope.json)`);
+  return only ? [only] : names;
+}
+
+// Each line of a body with code taken out: fenced blocks become empty lines, inline code becomes spaces.
+// Line numbers stay as they were.
+function proseLines(body) {
+  let fence = false;
+  return body.replace(/\r\n/g, '\n').split('\n').map((raw) => {
+    if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; return ''; }
+    if (fence) return '';
+    return raw.replace(/`[^`]*`/g, (m) => ' '.repeat(m.length));
+  });
+}
+
+function checkFootnotes(add, rel, body, firstLine, scopeRoot) {
+  const { refs, defs } = parseFootnotes(body, firstLine);
+  const defined = new Map();
+  for (const d of defs) {
+    if (defined.has(d.label)) add('FOOTNOTE_DUP', rel, d.line, `[^${d.label}] is defined twice`);
+    defined.set(d.label, d);
+    if (!isPathTarget(d.target)) {
+      add('FOOTNOTE_NOT_PATH', rel, d.line, `[^${d.label}] must be one source path, such as sources/notes.md`);
+    } else if (!fs.existsSync(path.join(scopeRoot, d.target))) {
+      add('FOOTNOTE_BROKEN', rel, d.line, `[^${d.label}] points to ${d.target}, which does not exist in this scope`);
+    }
+  }
+  const used = new Set();
+  for (const r of refs) {
+    used.add(r.label);
+    if (!defined.has(r.label)) add('FOOTNOTE_MISSING', rel, r.line, `[^${r.label}] has no definition`);
+  }
+  for (const d of defs) if (!used.has(d.label)) add('FOOTNOTE_UNUSED', rel, d.line, `[^${d.label}] is defined but never cited`);
+}
+
+function checkPlaceholders(add, rel, lines, firstLine) {
+  lines.forEach((line, i) => {
+    const at = firstLine + i;
+    for (const m of line.matchAll(/\[removed\b[^\]]*\]?/g)) {
+      if (!/^\[removed: [a-z][a-z -]*\]$/.test(m[0])) {
+        add('PLACEHOLDER_BAD', rel, at, `"${m[0]}" should read [removed: <kind>]`);
+      }
+    }
+    for (const m of line.matchAll(/<([^<>\n]+)>/g)) {
+      const inner = m[1].trim();
+      if (/^[a-z][a-z0-9+.-]*:/i.test(inner)) continue; // an autolink, such as <https://…>
+      const tag = inner.match(/^\/?([a-z][a-z0-9]*)\b/i);
+      if (tag && HTML_TAGS.has(tag[1].toLowerCase())) continue;
+      add('PLACEHOLDER_LEFT', rel, at, `template field ${m[0]} was not filled in`);
+    }
+  });
+}
+
+function checkLinks(add, rel, file, lines, firstLine) {
+  lines.forEach((line, i) => {
+    for (const m of line.matchAll(/(!?)\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+      const target = m[2].replace(/^<|>$/g, '');
+      if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith('#')) continue;
+      const local = decodeURIComponent(target.split('#')[0]);
+      const resolved = local.startsWith('/') ? null : path.resolve(path.dirname(file), local);
+      if (!resolved || !fs.existsSync(resolved)) {
+        add('LINK_BROKEN', rel, firstLine + i, `link to ${target} does not resolve`);
+      }
+    }
+  });
+}
+
+function checkTimestamp(add, rel, line, field, value, format) {
+  if (value === undefined || value === null || (Array.isArray(value) && !value.length)) return;
+  if (!isTimestamp(String(value), format)) {
+    add('TIMESTAMP_BAD', rel, line, `${field} "${value}" does not match ${format}`);
+  }
+}
+
+function checkPage(add, root, file, scopeRoot, format) {
+  const rel = toPosix(path.relative(root, file));
+  const text = readText(file);
+  const fm = parseFrontMatter(text);
+  if (fm.error) add('FRONT_MATTER_BAD', rel, 1, fm.error);
+  else if (!fm.data) add('FRONT_MATTER_MISSING', rel, 1, `a page starts with front matter holding ${PAGE_FIELDS.join(', ')}`);
+  else {
+    for (const field of PAGE_FIELDS) {
+      const v = fm.data[field];
+      if (v === undefined || v === '' || (Array.isArray(v) && !v.length)) {
+        add('FRONT_MATTER_FIELD', rel, 1, `front matter has no ${field}`);
+      }
+    }
+    checkTimestamp(add, rel, 1, 'updated', fm.data.updated, format);
+  }
+  const lines = proseLines(fm.body);
+  checkFootnotes(add, rel, fm.body, fm.bodyStartLine, scopeRoot);
+  checkPlaceholders(add, rel, lines, fm.bodyStartLine);
+  checkLinks(add, rel, file, lines, fm.bodyStartLine);
+}
+
+// Sources keep their own text, so only the fields add wrote are checked.
+function checkSources(add, root, sourcesDir, format) {
+  const files = walk(sourcesDir).filter((f) => path.basename(f) !== ADDED_FILE);
+  for (const file of files.filter(isMarkdown)) {
+    const rel = toPosix(path.relative(root, file));
+    const fm = parseFrontMatter(readText(file));
+    if (fm.error) add('FRONT_MATTER_BAD', rel, 1, fm.error);
+    else if (!fm.data || fm.data.added === undefined) add('FRONT_MATTER_FIELD', rel, 1, 'a Markdown source needs added in its front matter');
+    else checkTimestamp(add, rel, 1, 'added', fm.data.added, format);
+  }
+  const rows = readAdded(sourcesDir);
+  const addedRel = toPosix(path.relative(root, path.join(sourcesDir, ADDED_FILE)));
+  const byName = new Map(rows.map((r) => [r.file, r]));
+  for (const file of files.filter((f) => !isMarkdown(f))) {
+    const name = toPosix(path.relative(sourcesDir, file));
+    if (!byName.has(name)) add('ADDED_ROW_MISSING', addedRel, 1, `${name} has no row`);
+  }
+  for (const r of rows) {
+    if (!fs.existsSync(path.join(sourcesDir, r.file))) add('ADDED_ROW_STALE', addedRel, 1, `row for ${r.file}, which does not exist`);
+    checkTimestamp(add, addedRel, 1, `added for ${r.file}`, r.added, format);
+  }
+}
+
+// Runs every check and returns the findings, sorted by file and line.
+export function checkWiki({ root = DEFAULT_ROOT, scope } = {}) {
+  const { timestamps: { format } } = loadConfig(root);
+  const findings = [];
+  const add = (code, file, line, message) => findings.push({ code, file, line, message });
+  for (const name of scopesOf(root, scope)) {
+    const scopeRoot = path.join(root, 'scopes', name);
+    const pages = walk(path.join(scopeRoot, 'pages')).filter(isMarkdown);
+    for (const file of pages) checkPage(add, root, file, scopeRoot, format);
+    for (const file of ['index.md', 'log.md'].map((f) => path.join(scopeRoot, f)).filter((f) => fs.existsSync(f))) {
+      const rel = toPosix(path.relative(root, file));
+      checkLinks(add, rel, file, proseLines(readText(file)), 1);
+    }
+    checkSources(add, root, path.join(scopeRoot, 'sources'), format);
+  }
+  return findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.code.localeCompare(b.code));
+}
+
+function main() {
+  const argv = process.argv.slice(2);
+  let scope;
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--scope') scope = argv[++i];
+    else { console.error(`check: unknown argument ${argv[i]}\nusage: node scripts/check.mjs [--scope <name>]`); process.exit(1); }
+  }
+  let findings;
+  try {
+    findings = checkWiki({ scope });
+  } catch (e) {
+    console.error(`check: ${e.message}`);
+    process.exit(1);
+  }
+  for (const f of findings) console.log(`${f.code}  ${f.file}:${f.line}  ${f.message}`);
+  console.log(findings.length ? 'check: problems found' : 'check: clean');
+  process.exit(findings.length ? 1 : 0);
+}
+
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main();
