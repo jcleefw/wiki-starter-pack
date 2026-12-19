@@ -21,6 +21,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix } from './lib.mjs';
+import { timeZoneOf } from './profile.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -148,7 +149,7 @@ export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replac
   if (path.resolve(file) === path.resolve(target)) fail('the file is already in sources/: add it from outside the scope');
   if (fs.existsSync(target) && !replace) fail(`${rel} exists: pass --replace for a new version of it, or --name <new name> for a different file`);
 
-  const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const zone = timeZone || timeZoneOf(root);
   const added = formatTimestamp(now, config.timestamps.format, zone);
   const { text, hits } = redact(fs.readFileSync(file, 'utf8'));
   fs.mkdirSync(sources, { recursive: true });
