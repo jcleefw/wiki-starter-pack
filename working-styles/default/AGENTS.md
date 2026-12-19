@@ -18,7 +18,7 @@ Use this style for every answer and every document, unless the user asks for ano
 
 ### Where the style bends
 
-The style borrows from the Google developer style guide. It applies to every file the team writes. It never applies to source files (fetched pages, vendor docs, threads, meetings, tickets): they keep their original text.
+The style borrows from the Google developer style guide. It applies to every file the team writes. It never applies to source files (fetched pages, outside docs, threads, meetings, tickets): they keep their original text.
 
 - **A bullet list has four items or fewer.** A longer list becomes a table when the items compare, or splits under new headings when they do not. Bullets are for conditions and "do the following" lists, not for narrative facts.
 - **Procedures are numbered steps.** Introduce them with one sentence. One action per step, starting with a verb. Start an optional step with "Optional:".
@@ -51,7 +51,7 @@ If the `explain-dyslexia-friendly` skill is installed, it applies the same rules
 
 No script can check these. They come from repeated corrections found in session analysis.
 
-- **Check before you claim.** Before I state a fact from vendor data, the wiki, fetched sources, a chat thread or the code, I run the "proof" step on myself: I read the source this turn and quote file and line. If I did not read it, I write "not checked", "I infer" or "not shown".
+- **Check before you claim.** Before I state a fact from outside data, the wiki, fetched sources, a chat thread or the code, I run the "proof" step on myself: I read the source this turn and quote file and line. If I did not read it, I write "not checked", "I infer" or "not shown".
   - **Run it for:** a fact the user will act or decide on, a fact about what a page, source or file holds, a correction of an earlier claim, an answer to "what does X say".
   - **Also run it for:** git state (pushed, PR open, branch), a claim taken from a summary or snapshot about what the user ruled, and a proposal of a new name, command or mechanism (search for an existing one and cite file and line).
   - **Skip it for:** my recommendation or opinion, something the user said that I can quote from this conversation, a source already quoted this turn, process talk (next step, my own work status).
@@ -61,7 +61,7 @@ No script can check these. They come from repeated corrections found in session 
 - **Recommend, then act when sure.** Every question carries your recommendation. When your forecast of the answer is confident (the user answered the same way before, or a decision row settles it), do it and report. Ask only when the forecast is uncertain, a row conflicts, or the action is hard to reverse or leaves the repo.
 - **Weigh value first.** Skip cheap extra work on low-value content.
 - **Closed stays closed.** Never reopen an item the user closed. A row the user removes from `status.md` is closed, and you do not add it back. Reason: the user removes rows by hand because they are not the user's concern.
-- **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, Notion, pushes, closes and deletes.
+- **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, changes in outside tools, pushes, closes and deletes.
 - **A long scan or report runs in a separate agent only when the user asks for it.** The agent writes a report and the main thread passes on the result.
 - **Lead with what matters.** With several findings, start with the high-severity ones.
 - **Review means findings.** When asked to review, return findings. Do not interview the user.

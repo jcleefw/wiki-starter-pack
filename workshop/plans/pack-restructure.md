@@ -40,7 +40,7 @@ wiki-starter-pack/            workshop: the user's working style is loaded
 
 ## Branch approach
 
-A new `main` starts from `fce2abb`, the overview-only commit, which has no client names. `initial-pack` stays local as the source to copy from and is never pushed. Each part is copied in, checked for client names, and committed with its purpose.
+A new `main` starts from `fce2abb`, the overview-only commit, which has no client names. `initial-pack` stays local as the source to copy from and is never pushed. Phase 1 copied the workflow files, checked for client names. From phase 2 on, pack parts are written new.
 
 The workflow files the user relies on have no client names: the hooks, the pre-commit guard, the trim and plan checks, and the trim skills. Copying them first keeps the working style running from the first commit.
 
@@ -56,18 +56,19 @@ The workflow files the user relies on have no client names: the hooks, the pre-c
 6. Copy `/decision-trim`, `/status-trim` and `/what-are-you-suggesting` into `working-styles/default/`.
 7. Move the 2026-12-19 decision rows and this plan to `workshop/`, and run `/decision-trim`.
 
-### Phase 2: sort the rest of `initial-pack`
+### Phase 2: the frame
 
-1. Show one table: every remaining file, sorted into seed, catalog, working style or drop. The user corrects it once.
-2. Sort the rows of `wiki/content-decisions.md` and the held decision rows the same way. Both stay on `initial-pack`.
-3. Copy each seed and catalog part with its test. A part with client names is rewritten, not copied.
+The pack is designed fresh. `initial-pack` is reference only: its files are read for ideas and never copied, because their page types, rules and sources follow the benchmark wiki.
+
+1. List the generic concepts the pack needs: kinds of source, kinds of page, the run steps and the roles. Name each without a domain or a source tool. The user corrects the list.
+2. Rewrite `project-overview-from-scratch.md` as `pack/PATTERN.md` from that list: the stage model, scopes, catalogs and `evolve`.
+3. Read the rows of `wiki/content-decisions.md` and the held decision rows on `initial-pack`. Rewrite a row only if its idea is generic.
 
 ### Phase 3: the seed
 
-1. Rewrite `project-overview-from-scratch.md` as `pack/PATTERN.md`: the stage model, scopes, catalogs and `evolve`.
-2. Build the seed around one scope folder: fetch, ingest, query and lint, with the redaction gate.
-3. Rewrite `start-new-wiki.mjs` to copy `pack/` and write the `starter` pointer.
-4. Write `pack/README.md` for a teammate new to this.
+1. Build the seed from `PATTERN.md` around one scope folder: fetch, ingest, query and lint, with the redaction gate. Write each part and its test new.
+2. Rewrite `start-new-wiki.mjs` to copy `pack/` and write the `starter` pointer.
+3. Write `pack/README.md` for a teammate new to this.
 
 ### Phase 4: violation counting
 

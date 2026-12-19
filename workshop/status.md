@@ -33,6 +33,6 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Run `/decision-trim` on `workshop/decisions.md`: the guard warns that enough decisions were added to need a trim. | Agent |
-| Phase 2: sort every file on `initial-pack` into seed, catalog, working style or drop, including the wiki subagents in `.agents/agents/`. Show one table, and the user corrects it once. | Agent |
-| Rewrite `project-overview-from-scratch.md` as `pack/PATTERN.md`: the stage model, scopes, catalogs and `evolve`. | Agent |
+| Phase 2: list the pack's generic concepts (kinds of source, kinds of page, run steps, roles) with no domain or source tool, for the user to correct. Then write `pack/PATTERN.md` from it. | Agent |
+| Propose a check that warns when a pack file uses a benchmark-shaped word, such as vendor or Notion. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check` to status and decision files. Length stays a warning. | Agent |
