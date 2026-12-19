@@ -21,7 +21,9 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Design the migration from the seed to the questionnaire setup: the mess signals shown to the human, and how `evolve` runs. | Builder |
 | Scope details: owners and user levels per scope, whether a query searches all scopes, retiring a finished epic's scope, and when sources need a separate repo because git cannot hide a folder. | Builder |
 | Build the synthetic client project's test data, and pick the open-source project. | Builder |
-| The pack should offer several ingestion strategies. The guide plus allow-list approach is one of them. Review the held rows that assume it: the shared people guide, `gaps.md`, and `ingest.mjs start --rewrite` ("a vendor's pages"). | Builder |
+| The pack should offer several ingestion strategies. The guide plus allow-list approach is one of them. Review the held row that assumes it: `ingest.mjs start --rewrite` ("a vendor's pages"). | Builder |
+| Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
+| Does a gaps list ship? It holds what is not yet decided, and trimming it by hand cost too much time. Open: how to keep it useful without that trim. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
