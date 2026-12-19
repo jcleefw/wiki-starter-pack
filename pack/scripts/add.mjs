@@ -1,14 +1,17 @@
 #!/usr/bin/env node
 // The add step: a source enters a scope.
 //
-//   node scripts/add.mjs start <file> --scope <name> [--origin <where it came from>] [--replace]
-//     Copies the file into scopes/<name>/sources/, adds front matter and replaces
-//     known private formats with [removed: <kind>]. Nothing is committed yet.
+//   node scripts/add.mjs start <file> --scope <name> [--origin <where it came from>] [--replace | --name <new name>]
+//     Copies a text file into scopes/<name>/sources/ and replaces known private
+//     formats with [removed: <kind>]. A Markdown file gets its fields in front matter.
+//     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     Next, the redaction-checker agent reads the copy for names and context.
+//     A name already in sources/ is refused: --replace for a new version of that
+//     source, --name for a different file.
 //
 //   node scripts/add.mjs finish <path> --verdict clean
-//     The gate. Runs the patterns again and checks the front matter, then commits
-//     the source alone.
+//     The gate. Runs the patterns again and checks the fields, then commits the
+//     source alone, with ADDED.md when it has a row there.
 //
 //   node scripts/add.mjs finish <path> --verdict hold --reason "<why>"
 //     Moves the source to scopes/<name>/held/, which git ignores, so it cannot be
@@ -86,39 +89,94 @@ function withFrontMatter(text, fields) {
   return text.replace(/^---\r?\n/, `---\n${lines.join('\n')}\n`);
 }
 
+// ---------- ADDED.md: fields for sources that cannot hold front matter ----------
+
+export const ADDED_FILE = 'ADDED.md';
+const ADDED_HEAD = '# Added sources\n\nFields for sources that cannot hold front matter. Written by `scripts/add.mjs`.\n\n| File | Added | Origin |\n|---|---|---|\n';
+const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+
+// Reads the rows of a scope's ADDED.md: { file, added, origin } each.
+export function readAdded(sourcesDir) {
+  const file = path.join(sourcesDir, ADDED_FILE);
+  if (!fs.existsSync(file)) return [];
+  const rows = [];
+  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+    if (!line.startsWith('| ') || line.startsWith('| File |')) continue;
+    const cells = line.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
+    if (cells.length >= 3) rows.push({ file: cells[0], added: cells[1], origin: cells[2] });
+  }
+  return rows;
+}
+
+// Writes the rows back, one per file, sorted by file name.
+function writeAdded(sourcesDir, rows) {
+  const file = path.join(sourcesDir, ADDED_FILE);
+  if (!rows.length) { if (fs.existsSync(file)) fs.rmSync(file); return; }
+  const body = [...rows].sort((a, b) => a.file.localeCompare(b.file))
+    .map((r) => `| ${cell(r.file)} | ${cell(r.added)} | ${cell(r.origin)} |`).join('\n');
+  fs.writeFileSync(file, `${ADDED_HEAD}${body}\n`);
+}
+
 // ---------- start ----------
 
-export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replace = false, now = new Date(), timeZone }) {
+const isMarkdown = (name) => path.extname(name).toLowerCase() === '.md';
+
+// A file with a null byte in its first 8 KB is treated as binary.
+function isBinary(file) {
+  const fd = fs.openSync(file, 'r');
+  const buf = Buffer.alloc(8192);
+  const n = fs.readSync(fd, buf, 0, buf.length, 0);
+  fs.closeSync(fd);
+  return buf.subarray(0, n).includes(0);
+}
+
+export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replace = false, name, now = new Date(), timeZone }) {
   const config = loadConfig(root);
   const dir = scopeDir(root, scope);
   if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) fail(`no file at "${file}"`);
-  if (path.extname(file).toLowerCase() !== '.md') fail('the seed adds Markdown files only: convert the file to .md first');
+  if (isBinary(file)) fail('binary files are not supported yet: add a text version of it');
+  if (replace && name) fail('pass --replace or --name, not both');
 
-  const target = path.join(dir, 'sources', path.basename(file));
+  const base = name ?? path.basename(file);
+  if (!base || base !== path.basename(base) || base.startsWith('.') || /[|\\]/.test(base)) fail(`"${base}" is not a plain file name`);
+  if (base === ADDED_FILE) fail(`${ADDED_FILE} is the list add.mjs writes: give the file another --name`);
+
+  const sources = path.join(dir, 'sources');
+  const target = path.join(sources, base);
+  const rel = toPosix(path.relative(root, target));
   if (path.resolve(file) === path.resolve(target)) fail('the file is already in sources/: add it from outside the scope');
-  if (fs.existsSync(target) && !replace) fail(`${toPosix(path.relative(root, target))} exists: pass --replace to update it`);
+  if (fs.existsSync(target) && !replace) fail(`${rel} exists: pass --replace for a new version of it, or --name <new name> for a different file`);
 
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const added = formatTimestamp(now, config.timestamps.format, zone);
   const { text, hits } = redact(fs.readFileSync(file, 'utf8'));
-  const out = withFrontMatter(text, { added: formatTimestamp(now, config.timestamps.format, zone), origin });
-  // Front matter goes in at the top, so every hit moves down by the lines it added.
-  const shift = out.split('\n').length - text.split('\n').length;
+  fs.mkdirSync(sources, { recursive: true });
 
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  fs.writeFileSync(target, out);
-  return { path: toPosix(path.relative(root, target)), hits: hits.map((h) => ({ ...h, line: h.line + shift })) };
+  if (isMarkdown(base)) {
+    const out = withFrontMatter(text, { added, origin });
+    // Front matter goes in at the top, so every hit moves down by the lines it added.
+    const shift = out.split('\n').length - text.split('\n').length;
+    fs.writeFileSync(target, out);
+    return { path: rel, hits: hits.map((h) => ({ ...h, line: h.line + shift })) };
+  }
+  fs.writeFileSync(target, text);
+  writeAdded(sources, [...readAdded(sources).filter((r) => r.file !== base), { file: base, added, origin }]);
+  return { path: rel, hits, added: toPosix(path.relative(root, path.join(sources, ADDED_FILE))) };
 }
 
 // ---------- finish ----------
 
 export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' }) {
   const rel = toPosix(path.normalize(source || ''));
-  const m = rel.match(/^scopes\/([^/]+)\/sources\/([^/]+\.md)$/);
-  if (!m) fail('give the path add start printed: scopes/<scope>/sources/<file>.md');
+  const m = rel.match(/^scopes\/([^/]+)\/sources\/([^/]+)$/);
+  if (!m || m[2] === ADDED_FILE) fail('give the path add start printed: scopes/<scope>/sources/<file>');
   const [, scope, name] = m;
   const dir = scopeDir(root, scope);
+  const sources = path.join(dir, 'sources');
   const full = path.join(root, rel);
   if (!fs.existsSync(full)) fail(`no file at ${rel}`);
+  const addedRel = toPosix(path.join('scopes', scope, 'sources', ADDED_FILE));
+  const rows = readAdded(sources);
 
   if (verdict === 'hold') {
     if (!reason.trim()) fail('a hold needs --reason, so the person deciding knows why');
@@ -126,6 +184,7 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
     fs.mkdirSync(heldDir, { recursive: true });
     fs.renameSync(full, path.join(heldDir, name));
     fs.appendFileSync(path.join(heldDir, 'HELD.md'), `- ${name}: ${reason.trim()}\n`);
+    if (rows.some((r) => r.file === name)) writeAdded(sources, rows.filter((r) => r.file !== name));
     return { held: toPosix(path.join('scopes', scope, 'held', name)) };
   }
   if (verdict !== 'clean') fail('--verdict must be clean or hold');
@@ -133,11 +192,17 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
   const text = fs.readFileSync(full, 'utf8');
   const left = redact(text).hits;
   if (left.length) fail(`${rel} still has ${left.map((h) => `${h.kind} on line ${h.line}`).join(', ')}: run add start again`);
-  const { data, error } = parseFrontMatter(text);
-  if (error || !data?.added) fail(`${rel} has no "added" in its front matter: run add start again`);
+  const paths = [rel];
+  if (isMarkdown(name)) {
+    const { data, error } = parseFrontMatter(text);
+    if (error || !data?.added) fail(`${rel} has no "added" in its front matter: run add start again`);
+  } else {
+    if (!rows.some((r) => r.file === name && r.added)) fail(`${addedRel} has no row for ${name}: run add start again`);
+    paths.push(addedRel);
+  }
 
-  git(root, ['add', '--', rel]);
-  git(root, ['commit', '-m', `add: ${rel}`, '--', rel]);
+  git(root, ['add', '--', ...paths]);
+  git(root, ['commit', '-m', `add: ${rel}`, '--', ...paths]);
   return { committed: rel };
 }
 
@@ -160,8 +225,8 @@ function main() {
   const root = opts.root ? path.resolve(opts.root) : DEFAULT_ROOT;
   try {
     if (cmd === 'start') {
-      const r = addStart({ root, file: target, scope: opts.scope, origin: opts.origin, replace: opts.replace });
-      console.log(`Copied to ${r.path}`);
+      const r = addStart({ root, file: target, scope: opts.scope, origin: opts.origin, replace: opts.replace, name: opts.name });
+      console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
       if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} on line ${h.line}`);
       else console.log('  no known formats found');
       console.log(`Next: the redaction-checker agent reads ${r.path}, then run add finish with its verdict.`);
@@ -169,7 +234,7 @@ function main() {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });
       console.log(r.committed ? `Committed ${r.committed}` : `Held at ${r.held}: not committed. A person decides what happens to it.`);
     } else {
-      console.log('Usage: add.mjs start <file> --scope <name> [--origin <where>] [--replace]\n       add.mjs finish <path> --verdict clean|hold [--reason "<why>"]');
+      console.log('Usage: add.mjs start <file> --scope <name> [--origin <where>] [--replace | --name <new name>]\n       add.mjs finish <path> --verdict clean|hold [--reason "<why>"]');
       process.exitCode = cmd ? 1 : 0;
     }
   } catch (e) {

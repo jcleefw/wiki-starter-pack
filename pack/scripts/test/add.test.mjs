@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { redact, addStart, addFinish } from '../add.mjs';
+import { redact, addStart, addFinish, readAdded } from '../add.mjs';
 
 const NOW = new Date(Date.UTC(2026, 2, 2, 23, 5));
 
@@ -83,15 +83,47 @@ test('start: existing front matter is kept, and only missing keys are added', ()
     '---\nadded: "2026-03-02 23:05"\ntitle: Spec\norigin: wiki export\n---\nBody\n');
 });
 
-test('start: refuses a missing scope, a bad scope name, a non-Markdown file and an overwrite', () => {
+test('start: refuses a missing scope, a bad scope name and a binary file', () => {
   const { root, write } = makeWiki();
   const md = write('a.md', 'x\n');
   assert.throws(() => addStart({ root, file: md, scope: 'nope' }), /no scope "nope"/);
   assert.throws(() => addStart({ root, file: md, scope: '../demo' }), /lower case letters/);
-  assert.throws(() => addStart({ root, file: write('a.pdf', 'x'), scope: 'demo' }), /Markdown files only/);
+  assert.throws(() => addStart({ root, file: write('a.pdf', '%PDF-1.7\u0000\u0001'), scope: 'demo' }), /binary files are not supported yet/);
+});
+
+test('start: a name already in sources needs --replace or --name', () => {
+  const { root, write } = makeWiki();
+  const md = write('notes.md', 'first\n');
   addStart({ root, file: md, scope: 'demo', now: NOW });
-  assert.throws(() => addStart({ root, file: md, scope: 'demo' }), /exists: pass --replace/);
-  assert.doesNotThrow(() => addStart({ root, file: md, scope: 'demo', replace: true, now: NOW }));
+  assert.throws(() => addStart({ root, file: md, scope: 'demo' }), /exists: pass --replace for a new version of it, or --name <new name> for a different file/);
+  addStart({ root, file: write('notes.md', 'second\n'), scope: 'demo', replace: true, now: NOW });
+  assert.match(fs.readFileSync(path.join(root, 'scopes/demo/sources/notes.md'), 'utf8'), /second/);
+  const r = addStart({ root, file: write('notes.md', 'third\n'), scope: 'demo', name: 'notes-2026-03-02.md', now: NOW });
+  assert.equal(r.path, 'scopes/demo/sources/notes-2026-03-02.md');
+  assert.match(fs.readFileSync(path.join(root, 'scopes/demo/sources/notes.md'), 'utf8'), /second/);
+});
+
+test('start: --name must be a plain file name, and not both options at once', () => {
+  const { root, write } = makeWiki();
+  const md = write('a.md', 'x\n');
+  assert.throws(() => addStart({ root, file: md, scope: 'demo', name: '../b.md' }), /not a plain file name/);
+  assert.throws(() => addStart({ root, file: md, scope: 'demo', name: '.hidden' }), /not a plain file name/);
+  assert.throws(() => addStart({ root, file: md, scope: 'demo', name: 'ADDED.md' }), /another --name/);
+  assert.throws(() => addStart({ root, file: md, scope: 'demo', name: 'b.md', replace: true }), /not both/);
+});
+
+test('start: another text format keeps its text and gets a row in ADDED.md', () => {
+  const { root, write } = makeWiki();
+  const r = addStart({ root, file: write('usage.csv', 'site,owner\nnorth,ops@example.com\n'), scope: 'demo', origin: 'a | b', now: NOW, timeZone: 'UTC' });
+  assert.equal(r.path, 'scopes/demo/sources/usage.csv');
+  assert.equal(r.added, 'scopes/demo/sources/ADDED.md');
+  assert.equal(fs.readFileSync(path.join(root, r.path), 'utf8'), 'site,owner\nnorth,[removed: email]\n');
+  assert.deepEqual(r.hits, [{ kind: 'email', line: 2 }]);
+  const sources = path.join(root, 'scopes/demo/sources');
+  assert.deepEqual(readAdded(sources), [{ file: 'usage.csv', added: '2026-03-02 23:05', origin: 'a | b' }]);
+  addStart({ root, file: write('usage.csv', 'site\n'), scope: 'demo', replace: true, now: new Date(Date.UTC(2026, 3, 1)), timeZone: 'UTC' });
+  addStart({ root, file: write('app.log', 'ok\n'), scope: 'demo', now: NOW, timeZone: 'UTC' });
+  assert.deepEqual(readAdded(sources).map((x) => `${x.file} ${x.added}`), ['app.log 2026-03-02 23:05', 'usage.csv 2026-04-01 00:00']);
 });
 
 test('finish clean: commits the source alone', () => {
@@ -127,8 +159,27 @@ test('finish hold: moves the source where git cannot see it, with the reason', (
 test('finish: refuses a path outside a scope\'s sources and an unknown verdict', () => {
   const { root } = makeWiki();
   assert.throws(() => addFinish({ root, source: 'README.md', verdict: 'clean' }), /scopes\/<scope>\/sources/);
+  assert.throws(() => addFinish({ root, source: 'scopes/demo/sources/ADDED.md', verdict: 'clean' }), /scopes\/<scope>\/sources/);
   assert.throws(() => addFinish({ root, source: 'scopes/demo/sources/x.md', verdict: 'clean' }), /no file/);
   fs.mkdirSync(path.join(root, 'scopes/demo/sources'), { recursive: true });
   fs.writeFileSync(path.join(root, 'scopes/demo/sources/x.md'), 'x\n');
   assert.throws(() => addFinish({ root, source: 'scopes/demo/sources/x.md', verdict: 'maybe' }), /clean or hold/);
+});
+
+test('finish clean: another text format is committed with ADDED.md, and needs its row', () => {
+  const { root, write } = makeWiki();
+  const { path: rel } = addStart({ root, file: write('usage.csv', 'site\n'), scope: 'demo', now: NOW });
+  addFinish({ root, source: rel, verdict: 'clean' });
+  assert.deepEqual(git(root, 'show', '--name-only', '--format=', 'HEAD').trim().split('\n').sort(),
+    ['scopes/demo/sources/ADDED.md', rel]);
+  fs.writeFileSync(path.join(root, 'scopes/demo/sources/other.json'), '{}\n');
+  assert.throws(() => addFinish({ root, source: 'scopes/demo/sources/other.json', verdict: 'clean' }), /no row for other\.json/);
+});
+
+test('finish hold: another text format leaves ADDED.md with no row for it', () => {
+  const { root, write } = makeWiki();
+  const { path: rel } = addStart({ root, file: write('usage.csv', 'site\n'), scope: 'demo', now: NOW });
+  addStart({ root, file: write('app.log', 'ok\n'), scope: 'demo', now: NOW });
+  addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' });
+  assert.deepEqual(readAdded(path.join(root, 'scopes/demo/sources')).map((x) => x.file), ['app.log']);
 });

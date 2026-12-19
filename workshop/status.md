@@ -25,6 +25,8 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Name for a catalog entry: "fix", "extension" or another word. It is a change to the wiki's setup plus its decision, born in a scope and moved up when shared. | Builder |
 | What the starter repo's root `catalog/` folder is for, now that a wiki never fetches from it: a menu of ready-made extensions a new wiki copies in once, or nothing. | Builder |
 | The Pack design row on scope-only rules conflicts with scope catalogs. Decide which scope-only changes are decision rows and which are catalog entries. | Builder |
+| Binary sources (PDF, Word, images): whether a converter ships, and where the original goes. The redaction patterns cannot read binary files. | Builder |
+| The held-file mechanism in `add.mjs` was built without a discussion: a held source moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`. Keep it, or change it. | Builder |
 | Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
 | Does a gaps list ship? It holds what is not yet decided, and trimming it by hand cost too much time. Open: how to keep it useful without that trim. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
@@ -37,5 +39,5 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` and `.gitignore` are in, with tests. Next: `check.mjs`, then the redaction-checker agent that `add` calls between start and finish. | Agent |
+| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`) and `.gitignore` are in, with tests. Next: `check.mjs`, then the redaction-checker agent and the add skill. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
