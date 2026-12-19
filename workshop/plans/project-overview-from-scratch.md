@@ -1,3 +1,13 @@
+---
+title: Project overview, written as if built from scratch
+status: partly-superseded
+owner: Builder
+created: 2026-12-16
+updated: 2026-12-19
+partly_superseded_by: workshop/plans/pack-restructure.md
+note: The stage model, scopes, catalogs and evolve replace its starter-pack sections. It becomes pack/PATTERN.md in phase 3.
+---
+
 # Plan: a source-grounded wiki run by AI agents
 
 A project overview, written as if the setup were built from scratch. It is for people who want to learn the approach and adapt it to their own project, including product and business analysts who do not write code. It names no client and no vendor.

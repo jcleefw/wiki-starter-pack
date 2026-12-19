@@ -1,0 +1,28 @@
+# Decisions
+
+Decisions about how the starter pack is built and how this workshop works. A record, grouped by topic, newest first within each topic. The workshop rules are in [AGENTS.md](../AGENTS.md) and the working style in [working-styles/default/AGENTS.md](../working-styles/default/AGENTS.md): a row never repeats one. Open work is in [status.md](status.md).
+
+Topics: [Direction and scope](#direction-and-scope)
+
+## Direction and scope
+
+| Date | Decision |
+|---|---|
+| 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
+| 2026-12-19 | The workshop `AGENTS.md` has no ticket rules. |
+| 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |
+| 2026-12-19 | A wiki starts as a pattern plus a seed and migrates to a questionnaire-built setup when it grows messy. A human makes the "too messy" call, and the agent shows the signals. Reason: setup answers come from seeing the sources. |
+| 2026-12-19 | A wiki is built from scopes: a team, an epic, or the whole wiki. Each scope has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. The seed starts with one scope folder, so adding a scope is adding a folder. |
+| 2026-12-19 | Scope folders stay flat and name their parent in `scope.json`. Reason: an epic can move to another team without moving folders or breaking links. |
+| 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
+| 2026-12-19 | Known fixes for a messy wiki live in a catalog, each with its mess signal, its files and its test. The starter repo holds the shared catalog. Each wiki repo holds its own at the root: `installed.md` plus fixes it wrote. The Builder promotes a fix to shared once a second wiki needs it. |
+| 2026-12-19 | A scope-only rule goes in that scope's `decisions.md`, not a catalog. Reason: a fix changes the machinery every scope shares. |
+| 2026-12-19 | The repo root is the workshop for building the pack, with the working style loaded from `working-styles/default/`, named for no person. Reason: the user works with it while building, and a teammate must never receive workshop files. |
+| 2026-12-19 | Violations are counted from check hits and offline session analysis, never from the agent's own report, in a machine log per rule ID. People see only a count table at trim time. Reason: self-reported gates and prose rules failed in every session analysis. |
+| 2026-12-19 | A recurring behaviour graduates into a check that refuses. Knowledge graduates into `AGENTS.md`. Self-reported gates become independent ones, and key checks also run in the git pre-commit hook. |
+| 2026-12-19 | Length stays a warning: a decision row over 300 characters may need it. Diary style blocks: dated narration, "said/confirmed" history or several dates in one row or status line. Reason: length can carry facts, diary style never helps a reader. |
+| 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, user type, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
+| 2026-12-19 | `evolve` ships in `pack/`, runs inside the teammate's wiki, and reads the shared catalog from GitHub through the `starter` pointer in `wiki.config.json`. Reason: running it from the starter repo would load the workshop rules. |
+| 2026-12-19 | Two test projects besides the benchmark wiki: a synthetic client project as committed test data, and an open-source project as the messy real-world run. Reason: the first checks each part against known truth, the second checks the mess signals. |
+| 2026-12-19 | The benchmark wiki is the test bed: a real client wiki, run locally only. Its history shows a wiki that started small and matured. Reason: it proves the migration path, and its data is client data. |
+| 2026-12-19 | The pack's first user is an Everest teammate starting a client-project wiki. Reason: it sets how much the pack explains and which sources and team features it assumes. |
