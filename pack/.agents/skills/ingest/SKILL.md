@@ -1,6 +1,6 @@
 ---
 name: ingest
-description: "Turn the sources that changed since the last ingest into page changes, reviewed and committed in one run. Use when the user says \"ingest\" or \"ingest <scope>\"."
+description: "Turn the sources that changed since the last ingest into page changes, reviewed and committed in one run. Also fixes pages when no source changed. Use when the user says \"ingest\", \"ingest <scope>\" or \"fix <page>\"."
 ---
 
 # /ingest
@@ -27,6 +27,15 @@ Updates one scope's pages from its changed sources. The script takes the lock, l
    - **Check problems:** give the page writer the findings, then go back to step 6.
    - **Commit refused:** show the guard's message. Stop.
 8. Report to the user, as in "Report".
+
+## Fix run
+
+When pages need a fix and no source changed, such as a check finding or a changed writing rule:
+
+1. Branch off `main` or `master` as in step 1.
+2. Run `node scripts/ingest.mjs start --scope <scope> --fix`.
+3. Give the page writer the pages and what to fix: the check findings, or the rule.
+4. Continue from step 6, with a summary that names the fix.
 
 ## Report
 

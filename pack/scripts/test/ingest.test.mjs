@@ -157,8 +157,8 @@ test('an answer run takes the lock with no sources and commits only an answer pa
   const { root, scope, write, read } = makeWiki();
   ingestStart(opts(root));
   ingestFinish({ ...opts(root), summary: 'Read both sources' });
-  assert.equal(ingestStart({ ...opts(root), answer: true }).answer, true);
-  assert.throws(() => ingestFinish({ ...opts(root), summary: 'Rate limits' }), /no answer page/);
+  assert.equal(ingestStart({ ...opts(root), answer: true }).kind, 'answer');
+  assert.throws(() => ingestFinish({ ...opts(root), summary: 'Rate limits' }), /no page changed in this answer run/);
   write('pages/subjects/api.md', page('API', 'Text.'));
   write('pages/answers/rate-limits.md', page('Rate limits', 'The API has a rate limit.[^1]\n\n[^1]: sources/a.md'));
   ingestVerdict({ ...opts(root), verdict: 'agree' });
@@ -168,4 +168,16 @@ test('an answer run takes the lock with no sources and commits only an answer pa
   ingestFinish({ ...opts(root), summary: 'Rate limits' });
   assert.equal(git(root, 'log', '-1', '--format=%s').trim(), 'answer demo: Rate limits');
   assert.match(read('index.md'), /## answers\n\n- \[Rate limits\]\(pages\/answers\/rate-limits.md\)/);
+});
+
+test('a fix run takes the lock with no sources and commits any changed page', () => {
+  const { root, write } = makeWiki();
+  ingestStart(opts(root));
+  ingestFinish({ ...opts(root), summary: 'Read both sources' });
+  assert.throws(() => ingestStart({ ...opts(root), answer: true, fix: true }), /two kinds of run/);
+  assert.equal(ingestStart({ ...opts(root), fix: true }).kind, 'fix');
+  write('pages/subjects/api.md', page('API', 'The API has a rate limit.[^1]\n\n[^1]: sources/a.md'));
+  ingestVerdict({ ...opts(root), verdict: 'agree' });
+  ingestFinish({ ...opts(root), summary: 'Fix the API page' });
+  assert.equal(git(root, 'log', '-1', '--format=%s').trim(), 'fix demo: Fix the API page');
 });

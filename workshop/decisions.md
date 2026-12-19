@@ -20,6 +20,7 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 | Date | Decision |
 |---|---|
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
+| 2026-12-20 | A page fix with no changed source is a small ingest: `ingest.mjs start --fix` takes the lock with no sources, and the reviewer checks only the changed pages. Reason: the guard refuses a page commit outside a run. |
 | 2026-12-20 | Saving an answer is a small ingest: `ingest.mjs start --answer` takes the lock with no sources, only `pages/answers/` may change, and the reviewer checks only the answer page. Reason: a saved answer is a trusted page, and a full ingest is overkill. |
 | 2026-12-20 | Ingest reads each committed source whose content differs from the version in the scope's `ingested.json`, which holds content hashes, not commits. Reason: a squash or rebase would make a read source look unread, or the reverse. |
 | 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`, and the add report names it. Reason: holds are rare, and frequent ones mean the person adding sources needs help. |

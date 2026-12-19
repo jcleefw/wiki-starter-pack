@@ -13,6 +13,11 @@
 //     sources. Only pages under pages/answers/ may change, and the reviewer checks
 //     only the answer page, then finish works as in a full run.
 //
+//   node scripts/ingest.mjs start --scope <name> --fix
+//     The small run that fixes pages when no source changed, such as a check finding
+//     or a changed writing rule. Takes the lock with no sources. Any page may change,
+//     and the reviewer checks only the changed pages.
+//
 //   node scripts/ingest.mjs verdict agree|block --scope <name>
 //     The reviewer records its verdict on the changed pages exactly as they are now.
 //
@@ -150,7 +155,7 @@ const LOG_HEAD = '# Log\n\nWritten by `ingest.mjs finish`, newest last. Do not e
 
 // ---------- start ----------
 
-export function ingestStart({ root = DEFAULT_ROOT, scope, answer = false, now = new Date(), timeZone }) {
+export function ingestStart({ root = DEFAULT_ROOT, scope, answer = false, fix = false, now = new Date(), timeZone }) {
   const p = paths(root, scope);
   if (fs.existsSync(p.lock)) fail(`an ingest of "${scope}" started at ${readJson(p.lock, {}).started} is still running: finish it, or run ingest stop`);
   const dirty = uncommittedFiles(root, [`${p.rel}/pages`, `${p.rel}/${INDEX_FILE}`, `${p.rel}/${LOG_FILE}`, `${p.rel}/${STATE_FILE}`]);
@@ -158,9 +163,11 @@ export function ingestStart({ root = DEFAULT_ROOT, scope, answer = false, now = 
 
   const zone = timeZone || timeZoneOf(root);
   const started = formatTimestamp(now, loadConfig(root).timestamps.format, zone);
-  if (answer) {
-    writeJson(p.lock, { scope, started, answer: true, sources: {}, removed: [] });
-    return { answer: true, started };
+  if (answer && fix) fail('--answer and --fix are two kinds of run: give one');
+  if (answer || fix) {
+    const kind = answer ? 'answer' : 'fix';
+    writeJson(p.lock, { scope, started, kind, sources: {}, removed: [] });
+    return { kind, started };
   }
 
   const inScope = (file) => toPosix(path.relative(p.rel, file));
@@ -199,8 +206,8 @@ export function ingestFinish({ root = DEFAULT_ROOT, scope, summary, now = new Da
   if (!summary || summary.includes('\n')) fail('--summary must be one line that says what changed');
 
   const pages = pageHashes(root, p);
-  if (lock.answer) {
-    if (!Object.keys(pages).length) fail('no answer page was written: write it, or run ingest stop');
+  if (lock.kind && !Object.keys(pages).length) fail(`no page changed in this ${lock.kind} run: change one, or run ingest stop`);
+  if (lock.kind === 'answer') {
     const outside = Object.keys(pages).filter((f) => !f.startsWith(`${p.rel}/pages/answers/`));
     if (outside.length) fail(`saving an answer changes only pages/answers/: ${outside.join(', ')}. Undo those, or run a full ingest`);
   }
@@ -234,7 +241,7 @@ export function ingestFinish({ root = DEFAULT_ROOT, scope, summary, now = new Da
   const files = [...Object.keys(pages), ...[INDEX_FILE, LOG_FILE, STATE_FILE].map((f) => `${p.rel}/${f}`)];
   try {
     git(root, ['add', '--', ...files]);
-    git(root, ['commit', '-q', '-m', `${lock.answer ? 'answer' : 'ingest'} ${scope}: ${summary}`, '--', ...files]);
+    git(root, ['commit', '-q', '-m', `${lock.kind || 'ingest'} ${scope}: ${summary}`, '--', ...files]);
   } catch (e) {
     // A refused commit leaves no log entry and no read sources, so finish can run again.
     for (const [f, text] of saved) if (text === null) fs.rmSync(f, { force: true }); else fs.writeFileSync(f, text);
@@ -261,7 +268,7 @@ function parseArgs(argv) {
   const opts = { _: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--answer') opts.answer = true;
+    if (a === '--answer' || a === '--fix') opts[a.slice(2)] = true;
     else if (a.startsWith('--')) opts[a.slice(2)] = argv[++i];
     else opts._.push(a);
   }
@@ -269,7 +276,7 @@ function parseArgs(argv) {
 }
 
 const USAGE = [
-  'Usage: ingest.mjs start --scope <name> [--answer]',
+  'Usage: ingest.mjs start --scope <name> [--answer | --fix]',
   '       ingest.mjs verdict agree|block --scope <name>',
   '       ingest.mjs finish --scope <name> --summary "<one line>"',
   '       ingest.mjs stop --scope <name>',
@@ -288,8 +295,9 @@ function main() {
   const scope = opts.scope;
   try {
     if (cmd === 'start') {
-      const r = ingestStart({ root, scope, answer: opts.answer });
-      if (r.answer) console.log(`Answer run for "${scope}" started at ${r.started}. The lock is taken.\nNext: the page writer writes the answer page under pages/answers/.`);
+      const r = ingestStart({ root, scope, answer: opts.answer, fix: opts.fix });
+      if (r.kind === 'answer') console.log(`Answer run for "${scope}" started at ${r.started}. The lock is taken.\nNext: the page writer writes the answer page under pages/answers/.`);
+      else if (r.kind === 'fix') console.log(`Fix run for "${scope}" started at ${r.started}. The lock is taken.\nNext: the page writer fixes the named pages.`);
       else if (r.nothing) console.log(`Nothing changed in "${scope}" since the last ingest. No lock taken.`);
       else {
         console.log(`Ingest of "${scope}" started at ${r.started}. The lock is taken.`);
