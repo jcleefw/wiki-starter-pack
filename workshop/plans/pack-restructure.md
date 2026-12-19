@@ -90,6 +90,7 @@ pack/
 │  └─ agents/   redaction-checker, fact-finder, page-writer, reviewer, answerer
 ├─ rules/
 │  ├─ writing-rules.md    the seed page rules, footnote format
+│  ├─ redaction.md        what add removes and keeps, and when it holds
 │  └─ templates/          subject, concept, how-to, saved-answer
 ├─ scripts/
 │  ├─ lib.mjs       config, timestamps, front matter, footnotes
