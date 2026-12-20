@@ -59,6 +59,11 @@ test('redact: a private key block becomes one placeholder', () => {
   assert.equal(redact(text).text, 'before\n[removed: private key]\nafter');
 });
 
+test('redact: a secret placeholder is not matched again', () => {
+  const text = 'password: [removed: secret]\napi_key = "[removed: secret]"';
+  assert.deepEqual(redact(text), { text, hits: [] });
+});
+
 test('redact: dates, plain numbers and placeholders are left alone', () => {
   const text = 'On 2026-03-02 the limit was 5000 per site. Ticket 12345. [removed: email]';
   assert.deepEqual(redact(text), { text, hits: [] });

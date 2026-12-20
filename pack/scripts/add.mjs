@@ -34,7 +34,8 @@ export const PATTERNS = [
   { kind: 'key', re: /\b(?:ghp|gho|ghs|ghu|github_pat|xox[abpors])[_-][A-Za-z0-9_-]{16,}\b/g },
   { kind: 'key', re: /\bAKIA[0-9A-Z]{16}\b/g },
   { kind: 'password', re: /(?<=\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]+:)[^\s@/]+(?=@)/gi },
-  { kind: 'secret', re: /(?<=\b(?:api[_-]?key|secret|token|password|passwd)\b["']?\s*[:=]\s*["']?)[^\s"',;]{6,}/gi },
+  // The lookahead skips a placeholder, so a redacted line passes add finish.
+  { kind: 'secret', re: /(?<=\b(?:api[_-]?key|secret|token|password|passwd)\b["']?\s*[:=]\s*["']?)(?!\[removed: )[^\s"',;]{6,}/gi },
   { kind: 'email', re: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g },
   { kind: 'phone', re: /\+\d[\d ().-]{7,}\d/g },
 ];
