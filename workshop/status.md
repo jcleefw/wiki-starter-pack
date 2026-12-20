@@ -41,8 +41,9 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Review the open pull request and check the first run of the rule-breaks Action ([rule-breaks.yml](../.github/workflows/rule-breaks.yml)). Only the user merges it. | Builder |
-| On branch `phase-5-tests`: run the synthetic client project ([tests/synthetic-client/README.md](../tests/synthetic-client/README.md)) in `../wiki-tests/`, and write the run notes. | Builder |
-| Then run `nodejs/TSC` locally in `../wiki-tests/`. | Builder |
+| On branch `phase-5-tests`: read the Gaps tables in the run notes of [tests/synthetic-client/runs/](../tests/synthetic-client/runs/) and [tests/nodejs-tsc/runs/](../tests/nodejs-tsc/runs/), and pick which to fix first. | Builder |
+| Run `/ask` on the `nodejs/TSC` wiki. | Builder |
+| Commit the hand-copied `scripts/add.mjs` in `../wiki-tests/synthetic-client`, or leave it until pack versioning. | Builder |
 
 ## Watch
 
