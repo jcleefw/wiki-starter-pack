@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { checkWiki } from '../check.mjs';
+import { checkWiki, checkMap } from '../check.mjs';
 
 const CHECK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'check.mjs');
 
@@ -143,4 +143,20 @@ test('cli: prints findings and exits 1, exits 0 when clean', () => {
   r = spawnSync('node', [copy(clean)], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /check: clean/);
+});
+
+test('map: a path in AGENTS.md that does not exist, with <scope> tried for each scope', () => {
+  const root = makeWiki({ 'sources/notes.md': SOURCE });
+  fs.mkdirSync(path.join(root, 'rules'));
+  fs.writeFileSync(path.join(root, 'AGENTS.md'), [
+    '- Sources: `scopes/<scope>/sources/`. Pages: `scopes/<scope>/pages/`.',
+    '- Rules: `rules/`, `rules/gone.md`. Profile: `.agents/profile.local.env`. Flag: `--replace`. Name: `index.md`.',
+  ].join('\n'));
+  const found = checkMap(root);
+  assert.deepEqual(found.map((f) => [f.code, f.line, f.message.split(' ')[0]]), [
+    ['MAP_STALE', 1, 'scopes/demo/pages/'],
+    ['MAP_STALE', 2, 'rules/gone.md'],
+  ]);
+  assert.ok(codes(root).includes('MAP_STALE'));
+  assert.ok(!checkWiki({ root, scope: 'demo' }).some((f) => f.code === 'MAP_STALE'));
 });

@@ -57,6 +57,23 @@ test('check findings count only in staged files', () => {
   assert.deepEqual(codes(run(root, ['scopes/demo/sources/a.md'])), ['FRONT_MATTER_FIELD']);
 });
 
+test('a reader is refused every commit, and a missing profile does not block', () => {
+  const { root, write } = makeWiki();
+  assert.deepEqual(codes(run(root, [])), []);
+  write('.agents/profile.local.env', 'USER_TYPE=reader\n');
+  assert.deepEqual(codes(run(root, [])), ['READER_COMMIT']);
+  write('.agents/profile.local.env', 'USER_TYPE=maintainer\n');
+  assert.deepEqual(codes(run(root, [])), []);
+});
+
+test('a stale path in AGENTS.md is refused on any commit', () => {
+  const { root, write } = makeWiki();
+  write('AGENTS.md', 'Rules: `rules/writing-rules.md`.\n');
+  assert.deepEqual(codes(run(root, [])), ['MAP_STALE']);
+  write('rules/writing-rules.md', '# Writing rules\n');
+  assert.deepEqual(codes(run(root, [])), []);
+});
+
 test('the pre-commit hook blocks a bad commit and lets a good one through', () => {
   const { root, write } = makeWiki();
   fs.cpSync(SCRIPTS, path.join(root, 'scripts'), { recursive: true, filter: (src) => !src.includes(`${path.sep}test`) });

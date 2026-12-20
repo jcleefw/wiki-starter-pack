@@ -1,4 +1,4 @@
-// The check step: footnotes, placeholders, front matter, links and timestamps.
+// The check step: footnotes, placeholders, front matter, links, timestamps and the AGENTS.md map.
 // Reports only, never changes a file. Exits 1 when it finds anything.
 //   node scripts/check.mjs [--scope <name>]
 import fs from 'node:fs';
@@ -151,10 +151,35 @@ function checkSources(add, root, sourcesDir, format) {
   }
 }
 
+// ---------- The AGENTS.md map ----------
+
+export const MAP_FILE = 'AGENTS.md';
+
+// Every path in backticks in AGENTS.md must exist. A path is backticked text with a "/" and no spaces.
+// `<scope>` stands for each scope in turn. A private `.local.` file is skipped: it exists only on its owner's machine.
+export function checkMap(root = DEFAULT_ROOT) {
+  const file = path.join(root, MAP_FILE);
+  if (!fs.existsSync(file)) return [];
+  const scopes = scopesOf(root);
+  const out = [];
+  readText(file).split('\n').forEach((line, i) => {
+    for (const [, p] of line.matchAll(/`([^`\s]+)`/g)) {
+      if (!p.includes('/') || p.startsWith('-') || p.includes('.local.')) continue;
+      const targets = p.includes('<scope>') ? scopes.map((s) => p.replaceAll('<scope>', s)) : [p];
+      for (const t of targets) {
+        if (!fs.existsSync(path.join(root, t))) {
+          out.push({ code: 'MAP_STALE', file: MAP_FILE, line: i + 1, message: `${t} does not exist: fix the path in ${MAP_FILE}` });
+        }
+      }
+    }
+  });
+  return out;
+}
+
 // Runs every check and returns the findings, sorted by file and line.
 export function checkWiki({ root = DEFAULT_ROOT, scope } = {}) {
   const { timestamps: { format } } = loadConfig(root);
-  const findings = [];
+  const findings = scope ? [] : checkMap(root);
   const add = (code, file, line, message) => findings.push({ code, file, line, message });
   for (const name of scopesOf(root, scope)) {
     const scopeRoot = path.join(root, 'scopes', name);

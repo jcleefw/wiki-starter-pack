@@ -11,6 +11,8 @@
 //   PAGE_OUTSIDE_INGEST  a staged page, index.md, log.md or ingested.json while no ingest
 //                        of that scope runs. Only the running ingest writes pages.
 //   SOURCE_PATTERN       a staged source that still holds a format the add patterns remove.
+//   READER_COMMIT        any commit while USER_TYPE in the profile is reader. A missing profile does not block.
+//   MAP_STALE            a path in AGENTS.md that does not exist, on every commit.
 //   and any check.mjs finding in a staged file.
 //
 // It reads the files on disk. Stage the whole file, or it may check a different version.
@@ -20,7 +22,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, git, toPosix } from './lib.mjs';
 import { redact } from './add.mjs';
-import { checkWiki } from './check.mjs';
+import { checkWiki, checkMap } from './check.mjs';
+import { readProfile } from './profile.mjs';
 import { LOCK_FILE, STATE_FILE } from './ingest.mjs';
 
 export const HOOKS_DIR = '.githooks';
@@ -44,6 +47,8 @@ export function guardFindings({ root = DEFAULT_ROOT, staged, branch }) {
   const out = [];
   const add = (code, file, line, message) => out.push({ code, file, line, message });
   if (MAIN_BRANCHES.includes(branch)) add('BRANCH_MAIN', '', 0, `commits on ${branch} are refused: create a branch and open a pull request`);
+  if (readProfile(root).USER_TYPE === 'reader') add('READER_COMMIT', '', 0, 'a reader commits nothing: keep the change local, or ask a maintainer');
+  out.push(...checkMap(root));
 
   const scopes = new Set();
   for (const file of staged) {
