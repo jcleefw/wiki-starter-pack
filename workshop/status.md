@@ -43,7 +43,6 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Check whether the pack's and the workshop's `AGENTS.md` tell a person how to set up their personal settings in the profile. | Agent |
 | `check.mjs` warns when a knowledge area's git-ignored `held/` reaches `sources.heldWarnAt` in `wiki.config.json` (5 to start, watch it on the test project), telling the person to go through `HELD.md` or ask for help. A warning, never a block. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
 

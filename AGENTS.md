@@ -23,6 +23,7 @@ The pack starts a client-project wiki small: a pattern doc and a seed, ingest fi
 
 - **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo.
 - **No domain and no source tool in `pack/`, `catalog/` or `working-styles/`.** The benchmark's shapes stay in the test projects. The guard blocks any word from `workshop/benchmark-words.txt`.
+- **Your personal settings live in `.agents/profile.local.env`,** which Git ignores: time zone, user type, name and keywords. A prompt hook asks for a missing answer. To change one, run `node working-styles/default/scripts/profile.mjs set <KEY> <value>`. The guard refuses a commit that names your `USER_NAME`.
 - **Skills live in `working-styles/<user>/skills/` for now.** `.claude/skills` is a symlink to them.
 
 ## Records
