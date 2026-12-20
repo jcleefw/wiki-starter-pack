@@ -188,3 +188,11 @@ test('finish hold: another text format leaves ADDED.md with no row for it', () =
   addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' });
   assert.deepEqual(readAdded(path.join(root, 'knowledge-areas/demo/sources')).map((x) => x.file), ['app.log']);
 });
+
+test('redact: a role mailbox such as support@ stays, a personal address goes', () => {
+  const { text, hits } = redact('Write to support@example.com or info@example.com.\nPriya is priya.r@example.com.');
+  assert.match(text, /support@example\.com/);
+  assert.match(text, /info@example\.com/);
+  assert.doesNotMatch(text, /priya\.r@/);
+  assert.deepEqual(hits.map((h) => h.kind), ['email']);
+});
