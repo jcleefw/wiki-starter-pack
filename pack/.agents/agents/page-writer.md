@@ -31,7 +31,8 @@ One of these:
 6. Set the front matter of each page you change. Follow "Front matter": `updated` is the start time.
 7. Check each page you changed before you return. Read every sentence against these, and fix what fails:
    - A sentence that joins facts from different files cites each file.
-   - No sentence names a meeting by its position, such as "a later meeting". Give the date, or drop the phrase.
+   - No sentence names a meeting by its position, such as "a later meeting". Drop the phrase. Only a decision, commitment or question keeps a date.
+   - No line says an item was skipped, waited or had no update. The page holds the latest state, not each week.
    - An open question is one no source settles. A view that changed over time is a fact, not a question, and a question never repeats facts already on the page.
 
 ## Return

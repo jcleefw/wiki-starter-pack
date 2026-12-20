@@ -357,7 +357,7 @@ function main() {
       if (r.changed.length) printList('Footnotes renumbered:', r.changed);
       else console.log('Footnotes already in order.');
       if (r.positional.length) {
-        printList('DATES_ONLY_ON_DECISIONS: these name a meeting by its position. The page writer gives the date or drops the phrase, then run footnotes again:', r.positional);
+        printList('DATES_ONLY_ON_DECISIONS: these name a meeting by its position. The page writer drops the phrase. Only a decision, commitment or question keeps a date. Then run footnotes again:', r.positional);
         process.exitCode = 1;
       }
     } else if (cmd === 'pages') {
