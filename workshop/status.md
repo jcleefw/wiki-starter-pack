@@ -43,7 +43,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Open the first pull request to main. It is the first run of the rule-breaks Action ([rule-breaks.yml](../.github/workflows/rule-breaks.yml)). | Builder |
+| Review the open pull request and check the first run of the rule-breaks Action ([rule-breaks.yml](../.github/workflows/rule-breaks.yml)). Only the user merges it. | Builder |
 
 ## Watch
 
