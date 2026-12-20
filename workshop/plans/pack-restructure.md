@@ -112,7 +112,7 @@ pack/
 ```
 
 - The default ingest reads every source changed since the last ingest. Other strategies come later as catalog fixes.
-- Left out until their "To discuss" rows settle: `evolve`, standing context and a gaps list. The working-style hooks stay in the workshop.
+- Left out until their "To discuss" rows settle: `evolve`, standing context and a gaps list. The working-style hooks stay in the workshop, except the keyword hook, which ships as `scripts/keywords.mjs`.
 
 #### Seed page rules
 

@@ -19,6 +19,9 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The pack's `AGENTS.md` is a short map with pointers and copies no rule text. A line goes in only if `ls` or a name cannot tell it, and the map names structure, never pages or sources. Reason: every session reads it in full, and it returns after a compaction. |
+| 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. `clear?` is not a default. Reason: the rows still work where an editor runs no hooks. |
+| 2026-12-20 | Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: a user adds their own without touching the pack. |
 | 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
 | 2026-12-20 | A page fix with no changed source is a small ingest: `ingest.mjs start --fix` takes the lock with no sources, and the reviewer checks only the changed pages. Reason: the guard refuses a page commit outside a run. |
@@ -46,6 +49,8 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | `check.mjs` reports `MAP_STALE` for a path in `AGENTS.md` that does not exist. Reason: only a structural change can break the map, and the check catches it before the commit. |
+| 2026-12-20 | The guard refuses every commit while `USER_TYPE` is `reader`. A missing profile does not block. Reason: a git hook binds every harness and person, and prose binds only the agent. |
 | 2026-12-19 | Violations are counted from check hits and offline session analysis, never from the agent's own report, in a machine log per rule ID. People see only a count table at trim time. Reason: self-reported gates and prose rules failed in every session analysis. |
 | 2026-12-19 | A recurring behaviour graduates into a check that refuses. Knowledge graduates into `AGENTS.md`. Self-reported gates become independent ones, and key checks also run in the git pre-commit hook. |
 | 2026-12-19 | Length stays a warning: a decision row over 300 characters may need it. Diary style blocks: dated narration, "said/confirmed" history or several dates in one row or status line. Reason: length can carry facts, diary style never helps a reader. |

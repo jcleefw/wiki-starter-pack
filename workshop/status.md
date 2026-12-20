@@ -31,6 +31,8 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
+| A tutorial that triggers for a first-time user. | Builder |
+| Move the session-analysis skill into the starter pack. | Builder |
 
 ## Next: restructure, resume here
 
@@ -38,6 +40,6 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`), `check.mjs`, `.gitignore`, `rules/redaction.md`, the redaction-checker agent, the add skill and `profile.mjs` (add takes its time zone) `ingest.mjs` (start, verdict, finish, stop), `guard.mjs` with `.githooks/pre-commit`, and `.claude/settings.json` (guard hint at session start, profile questions on each prompt) are in. The ingest, ask and check skills, their agents, `rules/writing-rules.md` and the page templates are in. Next: `AGENTS.md` and `CLAUDE.md`. On the first test-project ingest, watch whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. The generator must copy the `.claude/` symlinks as links. | Agent |
+| Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`), `check.mjs`, `.gitignore`, `rules/redaction.md`, the redaction-checker agent, the add skill and `profile.mjs` (add takes its time zone) `ingest.mjs` (start, verdict, finish, stop), `guard.mjs` with `.githooks/pre-commit`, and `.claude/settings.json` (guard hint at session start, profile questions on each prompt) are in. The ingest, ask and check skills, their agents, `rules/writing-rules.md` and the page templates are in. The pack's `AGENTS.md` and `CLAUDE.md`, `MAP_STALE`, `READER_COMMIT` and `scripts/keywords.mjs` are in. Next: step 2, the generator. On the first test-project ingest, watch whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. The generator must copy the `.claude/` symlinks as links, and create each scope's `sources/` and `pages/` folders with a `.gitkeep`, or `MAP_STALE` fires on a fresh scope. | Agent |
 | After the ask skill is written, before `pack/README.md`: discuss the gaps list (the To discuss row), using the questions the wiki could not answer. | Builder |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
