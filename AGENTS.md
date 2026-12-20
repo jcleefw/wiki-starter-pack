@@ -15,7 +15,7 @@ The pack starts a client-project wiki small: a pattern doc and a seed, ingest fi
 | Folder | Holds |
 |---|---|
 | `workshop/` | Decisions, status and plans for building the pack |
-| `working-styles/<user>/` | One user's rules, hooks, skills and scripts |
+| `working-styles/<user>/` | One user's rules, hooks, skills and scripts. Only `default/` is committed: any other is git-ignored. |
 | `catalog/` | Shared fixes, each with its mess signal, files and test |
 | `tests/` | Synthetic client data and open-source run notes |
 | `scripts/` | The generator that starts a new wiki from `pack/` |

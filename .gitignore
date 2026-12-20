@@ -5,3 +5,6 @@
 *.jsonl
 .DS_Store
 .agents/discuss.flag
+# Only the default working style ships. A user's own working style stays on their machine.
+working-styles/*
+!working-styles/default/

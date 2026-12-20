@@ -10,7 +10,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 |---|---|
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
 | 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |
-| 2026-12-19 | The repo root is the workshop for building the pack. The working style loads from `working-styles/default/`. A working style, folder or file is named for what it does, never for a person. Reason: the repo is public, and nothing in it should be named for a specific user. |
+| 2026-12-19 | The repo root is the workshop for building the pack. Only `working-styles/default/` is committed. A user's own working style in `working-styles/<user>/` is git-ignored, and no committed folder or file is named for a person. Reason: the repo is public. |
 | 2026-12-19 | Two test projects besides the benchmark wiki: a synthetic client project as committed test data, and an open-source project as the messy real-world run. Reason: the first checks each part against known truth, the second checks the mess signals. |
 | 2026-12-19 | The benchmark wiki is the test bed: a real client wiki, run locally only. Its history shows a wiki that started small and matured. Reason: it proves the migration path, and its data is client data. |
 
