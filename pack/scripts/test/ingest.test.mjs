@@ -27,9 +27,10 @@ function makeWiki() {
     fs.writeFileSync(f, text);
   };
   fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }');
-  fs.writeFileSync(path.join(root, '.gitignore'), 'knowledge-areas/*/held/\nscopes/*/.ingest.json\n');
+  fs.writeFileSync(path.join(root, '.gitignore'), 'knowledge-areas/*/held/\nknowledge-areas/*/.ingest.json\n');
   write('knowledge-area.json', '{ "name": "demo", "parent": null }\n');
   write('sources/a.md', '---\nadded: "2026-03-01 10:00"\n---\nThe API has a rate limit.\n');
+  write('sources/.gitkeep', ''); // a new knowledge area's folder keeper: never a source
   write('sources/b.md', '---\nadded: "2026-03-01 10:00"\n---\nThe sandbox resets nightly.\n');
   git(root, 'init', '-q');
   git(root, 'config', 'user.email', 'test@example.invalid');

@@ -40,7 +40,7 @@ import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, parseFootnotes, toPosix, walk, fail, git, knowledgeAreaDir,
 } from './lib.mjs';
-import { ADDED_FILE } from './add.mjs';
+import { isSource } from './add.mjs';
 import { checkWiki } from './check.mjs';
 import { timeZoneOf } from './profile.mjs';
 
@@ -174,7 +174,7 @@ export function ingestStart({ root = DEFAULT_ROOT, knowledgeArea, answer = false
   const inKnowledgeArea = (file) => toPosix(path.relative(p.rel, file));
   const committed = {};
   for (const [file, blob] of Object.entries(committedFiles(root, `${p.rel}/sources`))) {
-    if (path.posix.basename(file) !== ADDED_FILE) committed[inKnowledgeArea(file)] = blob;
+    if (isSource(file)) committed[inKnowledgeArea(file)] = blob;
   }
   const read = readJson(p.state, {});
   const sources = Object.keys(committed).filter((f) => read[f] !== committed[f]).sort();

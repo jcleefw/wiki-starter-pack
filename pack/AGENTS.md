@@ -16,7 +16,8 @@ Every session in this wiki reads this file. It holds only what a folder listing 
 
 ## Rules
 
-- Before working in a knowledge area, read its `knowledge-areas/<knowledge-area>/decisions.md`. Its rules add to the defaults.
+- Before working in a knowledge area, read the Topics line of its `knowledge-areas/<knowledge-area>/decisions.md`, then only the topic you work in. Its rules add to the defaults.
+- File a new decision as a row at the top of its topic's table. When no topic fits, suggest a new topic to the user.
 - Your user type is `USER_TYPE` in `.agents/profile.local.env`. A reader commits nothing.
 - Never edit a file in `knowledge-areas/<knowledge-area>/sources/`. A new version goes through the add skill with `--replace`.
 - Never commit with `--no-verify`. When the guard refuses a commit, fix what it names.

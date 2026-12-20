@@ -51,3 +51,10 @@ test('config: a project adds keywords and the defaults stay, a bad keyword throw
   assert.throws(() => loadConfig(wikiWith('{ "keywords": { "tldr": "" } }')), /keywords must map/);
   assert.throws(() => loadConfig(wikiWith('{ "keywords": ["tldr"] }')), /keywords must map/);
 });
+
+test('config: decisions.rowLimit defaults to 100, a project sets its own, a bad one throws', () => {
+  assert.equal(loadConfig(wikiWith()).decisions.rowLimit, 100);
+  assert.equal(loadConfig(wikiWith('{ "decisions": { "rowLimit": 150 } }')).decisions.rowLimit, 150);
+  assert.throws(() => loadConfig(wikiWith('{ "decisions": { "rowLimit": 0 } }')), /decisions\.rowLimit/);
+  assert.throws(() => loadConfig(wikiWith('{ "decisions": { "rowLimit": "100" } }')), /decisions\.rowLimit/);
+});

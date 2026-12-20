@@ -60,6 +60,8 @@ export function knowledgeAreaDir(root, knowledgeArea) {
 export const DEFAULT_CONFIG = Object.freeze({
   timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
   subjectKind: 'subject',
+  // check.mjs warns when a knowledge area's decisions.md reaches this many rows.
+  decisions: Object.freeze({ rowLimit: 100 }),
   // Words a user starts a message with, and what the agent does. scripts/keywords.mjs acts on them.
   keywords: Object.freeze({
     discuss: 'Start a discussion. Approving an item only queues it. Change no file until the user says "go".',
@@ -89,6 +91,9 @@ export function configProblems(config) {
   if (typeof format !== 'string' || !format.trim()) problems.push('timestamps.format must be a non-empty string');
   else problems.push(...formatProblems(format).map((p) => `timestamps.format: ${p}`));
   if (typeof config.subjectKind !== 'string' || !config.subjectKind.trim()) problems.push('subjectKind must be a non-empty string');
+  if (!isPlainObject(config.decisions) || !Number.isInteger(config.decisions.rowLimit) || config.decisions.rowLimit < 1) {
+    problems.push('decisions.rowLimit must be a whole number above 0');
+  }
   if (!isPlainObject(config.keywords) || Object.values(config.keywords).some((v) => typeof v !== 'string' || !v.trim())) {
     problems.push('keywords must map each word to a non-empty string');
   }

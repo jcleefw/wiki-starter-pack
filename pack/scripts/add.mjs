@@ -71,6 +71,10 @@ function withFrontMatter(text, fields) {
 // ---------- ADDED.md: fields for sources that cannot hold front matter ----------
 
 export const ADDED_FILE = 'ADDED.md';
+// Keeps the empty sources/ folder of a new knowledge area in git.
+export const KEEP_FILE = '.gitkeep';
+// A file in sources/ is a source unless it is one of the two above.
+export const isSource = (file) => ![ADDED_FILE, KEEP_FILE].includes(path.posix.basename(toPosix(file)));
 const ADDED_HEAD = '# Added sources\n\nFields for sources that cannot hold front matter. Written by `scripts/add.mjs`.\n\n| File | Added | Origin |\n|---|---|---|\n';
 const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
@@ -119,6 +123,7 @@ export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = ''
   const base = name ?? path.basename(file);
   if (!base || base !== path.basename(base) || base.startsWith('.') || /[|\\]/.test(base)) fail(`"${base}" is not a plain file name`);
   if (base === ADDED_FILE) fail(`${ADDED_FILE} is the list add.mjs writes: give the file another --name`);
+  if (base === KEEP_FILE) fail(`${KEEP_FILE} keeps the folder in git: give the file another --name`);
 
   const sources = path.join(dir, 'sources');
   const target = path.join(sources, base);

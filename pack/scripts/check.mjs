@@ -1,5 +1,6 @@
-// The check step: footnotes, placeholders, front matter, links, timestamps and the AGENTS.md map.
-// Reports only, never changes a file. Exits 1 when it finds anything.
+// The check step: footnotes, placeholders, front matter, links, timestamps, each knowledge area's
+// decisions.md and the AGENTS.md map.
+// Reports only, never changes a file. Exits 1 when it finds a problem. A warning alone exits 0.
 //   node scripts/check.mjs [--knowledge-area <name>]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +9,7 @@ import {
   DEFAULT_ROOT, loadConfig, readText, toPosix, walk,
   parseFrontMatter, parseFootnotes, isPathTarget, isTimestamp,
 } from './lib.mjs';
-import { ADDED_FILE, readAdded } from './add.mjs';
+import { ADDED_FILE, readAdded, isSource } from './add.mjs';
 
 // The fields every page's front matter must hold. Templates may add more.
 export const PAGE_FIELDS = ['title', 'updated', 'summary'];
@@ -130,7 +131,7 @@ function checkPage(add, root, file, knowledgeAreaRoot, format) {
 
 // Sources keep their own text, so only the fields add wrote are checked.
 function checkSources(add, root, sourcesDir, format) {
-  const files = walk(sourcesDir).filter((f) => path.basename(f) !== ADDED_FILE);
+  const files = walk(sourcesDir).filter(isSource);
   for (const file of files.filter(isMarkdown)) {
     const rel = toPosix(path.relative(root, file));
     const fm = parseFrontMatter(readText(file));
@@ -148,6 +149,50 @@ function checkSources(add, root, sourcesDir, format) {
   for (const r of rows) {
     if (!fs.existsSync(path.join(sourcesDir, r.file))) add('ADDED_ROW_STALE', addedRel, 1, `row for ${r.file}, which does not exist`);
     checkTimestamp(add, addedRel, 1, `added for ${r.file}`, r.added, format);
+  }
+}
+
+// ---------- A knowledge area's decisions.md ----------
+
+export const DECISIONS_FILE = 'decisions.md';
+
+const isDecisionRow = (line) => /^\| \d{4}-\d{2}-\d{2} \|/.test(line);
+
+// The anchor a heading gets: "Adding sources" -> "adding-sources".
+export const anchorOf = (heading) => heading.trim().toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
+
+// Agents read the Topics line, then only their topic, so the line must name every "## " heading and no other.
+// Rows run newest first within each topic table. A row count at the limit is a warning: only a person can judge what to cut.
+//   DECISIONS_TOPICS  the Topics line and the headings disagree (refused)
+//   DECISIONS_ORDER   a row dated later than the row above it (refused)
+//   DECISIONS_ROWS    the row count reached decisions.rowLimit in wiki.config.json (warning)
+export function checkDecisions(add, rel, text, rowLimit) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const headings = [];
+  lines.forEach((l, i) => { if (/^## /.test(l)) headings.push({ name: l.slice(3).trim(), line: i + 1 }); });
+  const at = lines.findIndex((l) => /^Topics:/.test(l));
+  if (at < 0) {
+    add('DECISIONS_TOPICS', rel, 1, 'no "Topics:" line: add one under the lead-in that links each ## heading');
+  } else {
+    const listed = [...lines[at].matchAll(/\[([^\]]+)\]\(#([^)]*)\)/g)].map(([, name, anchor]) => ({ name, anchor }));
+    for (const h of headings) {
+      if (!listed.some((t) => t.name === h.name)) add('DECISIONS_TOPICS', rel, h.line, `topic "${h.name}" is missing from the Topics line: add [${h.name}](#${anchorOf(h.name)})`);
+    }
+    for (const t of listed) {
+      if (!headings.some((h) => h.name === t.name)) add('DECISIONS_TOPICS', rel, at + 1, `the Topics line names "${t.name}", which has no ## heading`);
+      else if (t.anchor !== anchorOf(t.name)) add('DECISIONS_TOPICS', rel, at + 1, `the link for "${t.name}" must be #${anchorOf(t.name)}`);
+    }
+  }
+  let above = null;
+  lines.forEach((line, i) => {
+    if (!isDecisionRow(line)) { above = null; return; }
+    const date = line.slice(2, 12);
+    if (above && date > above) add('DECISIONS_ORDER', rel, i + 1, `dated ${date}, later than the row above it (${above}): rows run newest first, so move it to the top of its table`);
+    above = date;
+  });
+  const rows = lines.filter(isDecisionRow).length;
+  if (rows >= rowLimit) {
+    add('DECISIONS_ROWS', rel, 1, `${rows} rows, at or past the limit of ${rowLimit} in wiki.config.json: tell the user, who may trim it or ask for evolve`, true);
   }
 }
 
@@ -178,9 +223,9 @@ export function checkMap(root = DEFAULT_ROOT) {
 
 // Runs every check and returns the findings, sorted by file and line.
 export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
-  const { timestamps: { format } } = loadConfig(root);
+  const { timestamps: { format }, decisions: { rowLimit } } = loadConfig(root);
   const findings = knowledgeArea ? [] : checkMap(root);
-  const add = (code, file, line, message) => findings.push({ code, file, line, message });
+  const add = (code, file, line, message, warn = false) => findings.push({ code, file, line, message, ...(warn && { warn }) });
   for (const name of knowledgeAreasOf(root, knowledgeArea)) {
     const knowledgeAreaRoot = path.join(root, 'knowledge-areas', name);
     const pages = walk(path.join(knowledgeAreaRoot, 'pages')).filter(isMarkdown);
@@ -190,6 +235,8 @@ export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
       checkLinks(add, rel, file, proseLines(readText(file)), 1);
     }
     checkSources(add, root, path.join(knowledgeAreaRoot, 'sources'), format);
+    const decisions = path.join(knowledgeAreaRoot, DECISIONS_FILE);
+    if (fs.existsSync(decisions)) checkDecisions(add, toPosix(path.relative(root, decisions)), readText(decisions), rowLimit);
   }
   return findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.code.localeCompare(b.code));
 }
@@ -208,9 +255,10 @@ function main() {
     console.error(`check: ${e.message}`);
     process.exit(1);
   }
-  for (const f of findings) console.log(`${f.code}  ${f.file}:${f.line}  ${f.message}`);
-  console.log(findings.length ? 'check: problems found' : 'check: clean');
-  process.exit(findings.length ? 1 : 0);
+  for (const f of findings) console.log(`${f.warn ? 'warning ' : ''}${f.code}  ${f.file}:${f.line}  ${f.message}`);
+  const problems = findings.filter((f) => !f.warn).length;
+  console.log(problems ? 'check: problems found' : findings.length ? 'check: clean, with warnings' : 'check: clean');
+  process.exit(problems ? 1 : 0);
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))) main();

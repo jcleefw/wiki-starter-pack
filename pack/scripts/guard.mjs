@@ -13,7 +13,7 @@
 //   SOURCE_PATTERN       a staged source that still holds a format the add patterns remove.
 //   READER_COMMIT        any commit while USER_TYPE in the profile is reader. A missing profile does not block.
 //   MAP_STALE            a path in AGENTS.md that does not exist, on every commit.
-//   and any check.mjs finding in a staged file.
+//   and any check.mjs problem in a staged file. A check.mjs warning is printed and does not refuse.
 //
 // It reads the files on disk. Stage the whole file, or it may check a different version.
 // `git commit --no-verify` skips it: a Builder's escape, never a routine step.
@@ -108,8 +108,8 @@ function main() {
       return;
     }
     const findings = guardFindings({ root, staged: stagedFiles(root), branch: currentBranch(root) });
-    for (const f of findings) console.error(`${f.code}  ${f.file}${f.line ? `:${f.line}` : ''}  ${f.message}`);
-    if (findings.length) {
+    for (const f of findings) console.error(`${f.warn ? 'warning ' : ''}${f.code}  ${f.file}${f.line ? `:${f.line}` : ''}  ${f.message}`);
+    if (findings.some((f) => !f.warn)) {
       console.error('guard: commit refused.');
       process.exitCode = 1;
     }

@@ -160,3 +160,65 @@ test('map: a path in AGENTS.md that does not exist, with <knowledge-area> tried 
   assert.ok(codes(root).includes('MAP_STALE'));
   assert.ok(!checkWiki({ root, knowledgeArea: 'demo' }).some((f) => f.code === 'MAP_STALE'));
 });
+
+// ---------- decisions.md ----------
+
+const decisions = (topics, body) => `# Decisions\n\nLead-in.\n\nTopics: ${topics}\n${body}`;
+const table = (name, ...dates) => `\n## ${name}\n\n| Date | Decision |\n|---|---|\n${dates.map((d) => `| ${d} | A rule. |`).join('\n')}\n`;
+const withCode = (root, code) => checkWiki({ root }).filter((f) => f.code === code);
+
+test('decisions.md: an empty Topics line with no topics is clean', () => {
+  assert.deepEqual(checkWiki({ root: makeWiki({ 'decisions.md': decisions('', '') }) }), []);
+});
+
+test('decisions.md: a Topics line that matches the headings is clean', () => {
+  const text = decisions('[Adding sources](#adding-sources), [Pages](#pages)', table('Adding sources', '2026-03-02') + table('Pages', '2026-03-02', '2026-03-01'));
+  assert.deepEqual(checkWiki({ root: makeWiki({ 'decisions.md': text }) }), []);
+});
+
+test('decisions.md: no Topics line is refused', () => {
+  const [f] = withCode(makeWiki({ 'decisions.md': '# Decisions\n' }), 'DECISIONS_TOPICS');
+  assert.match(f.message, /no "Topics:" line/);
+});
+
+test('decisions.md: a heading missing from the Topics line is refused at the heading', () => {
+  const text = decisions('[Pages](#pages)', table('Pages', '2026-03-02') + table('Adding sources', '2026-03-02'));
+  const [f, more] = withCode(makeWiki({ 'decisions.md': text }), 'DECISIONS_TOPICS');
+  assert.equal(more, undefined);
+  assert.match(f.message, /"Adding sources" is missing.*\(#adding-sources\)/);
+  assert.equal(f.line, 13);
+});
+
+test('decisions.md: a Topics entry with no heading, or a wrong link, is refused', () => {
+  const text = decisions('[Pages](#page), [Gone](#gone)', table('Pages', '2026-03-02'));
+  const found = withCode(makeWiki({ 'decisions.md': text }), 'DECISIONS_TOPICS').map((f) => f.message);
+  assert.equal(found.length, 2);
+  assert.ok(found.some((m) => /"Pages" must be #pages/.test(m)));
+  assert.ok(found.some((m) => /"Gone", which has no ## heading/.test(m)));
+});
+
+test('decisions.md: a row dated later than the row above it is refused, and each table stands alone', () => {
+  const text = decisions('[A](#a), [B](#b)', table('A', '2026-03-01', '2026-03-05') + table('B', '2026-03-09'));
+  const found = withCode(makeWiki({ 'decisions.md': text }), 'DECISIONS_ORDER');
+  assert.equal(found.length, 1);
+  assert.match(found[0].message, /dated 2026-03-05, later than the row above it \(2026-03-01\)/);
+});
+
+test('decisions.md: reaching the row limit is a warning, and check exits 0', () => {
+  const root = makeWiki({ 'decisions.md': decisions('[A](#a)', table('A', '2026-03-02', '2026-03-01')) });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "decisions": { "rowLimit": 2 } }');
+  const [f, more] = checkWiki({ root });
+  assert.equal(more, undefined);
+  assert.equal(f.code, 'DECISIONS_ROWS');
+  assert.equal(f.warn, true);
+  fs.mkdirSync(path.join(root, 'scripts'));
+  for (const s of ['check.mjs', 'lib.mjs', 'add.mjs', 'profile.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), s), path.join(root, 'scripts', s));
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'check.mjs')], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  assert.match(r.stdout, /warning DECISIONS_ROWS/);
+  assert.match(r.stdout, /clean, with warnings/);
+});
+
+test('sources: the .gitkeep of an empty folder is not a source', () => {
+  assert.deepEqual(checkWiki({ root: makeWiki({ 'sources/.gitkeep': '' }) }), []);
+});
