@@ -15,3 +15,4 @@ summary: <one line: what this page answers>
 ## Open questions
 
 - <a question no source answers yet>
+- <a conflict between sources, as "X says A[^n], Y says B[^m]">
