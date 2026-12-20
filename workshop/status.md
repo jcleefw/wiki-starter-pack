@@ -30,7 +30,6 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
-| `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
 | A tutorial that triggers for a first-time user. | Builder |
 | Graduation: keep a knowledge area's `decisions.md` short by moving rows up into `rules/` or a catalog. Settle where an archive of all decisions lives (evolve may fix in place or start again), where a row goes when the wiki has one knowledge area, and who approves. Evolve stays a human request. | Builder |
 | Fallback if the Topics line misses rows: a search script, `decisions.mjs find <words>`, that prints each matching row with its topic, read from the `## ` headings. | Builder |
