@@ -50,6 +50,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | No gaps list ships in v1: `/ask` shows what is not in the wiki in chat only. Reason: only a person can judge when an ingest closed a gap, and trimming a hand-kept gaps file cost too much time. |
 | 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
 | 2026-12-20 | A page fix (`ingest.mjs start --fix`) or a saved answer (`--answer`) is a small ingest: it takes the lock with no sources, and the reviewer checks only the changed pages. `--answer` may change only `pages/answers/`. Reason: the guard refuses a page commit outside a run, and a full ingest is overkill. |
 | 2026-12-20 | Ingest reads each committed source whose content differs from the version in the knowledge area's `ingested.json`, which holds content hashes, not commits. Reason: a squash or rebase would make a read source look unread, or the reverse. |

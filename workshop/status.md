@@ -27,7 +27,6 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | The Knowledge areas row on rules only one knowledge area needs conflicts with knowledge area catalogs. Decide which changes for one knowledge area are decision rows and which are catalog entries. | Builder |
 | Binary sources (PDF, Word, images): whether a converter ships, and where the original goes. The redaction patterns cannot read binary files. | Builder |
 | Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
-| Does a gaps list ship? It holds what is not yet decided, and trimming it by hand cost too much time. Open: how to keep it useful without that trim. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
@@ -44,11 +43,11 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Step | Owner |
 |---|---|
 | Phase 3, step 3: write `pack/README.md`. Step 2 is in: `scripts/start-new-wiki.mjs` copies the files git tracks in `pack/`, adds the first knowledge area and `installed.md`, commits on main, then turns on the guard. `check.mjs` checks each knowledge area's `decisions.md`. On the first test-project ingest, watch whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. | Agent |
-| After the ask skill is written, before `pack/README.md`: discuss the gaps list (the To discuss row), using the questions the wiki could not answer. | Builder |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
 
 ## Watch
 
 | Item | Owner |
 |---|---|
+| On the first test-project runs, whether the same "Not in the wiki" question from `/ask` comes back. If it does, design a gaps list from those cases. | Builder |
 | Whether the default row limit for the `decisions.md` warning (set in `wiki.config.json`) is right. Check it against the workshop's own `decisions.md` until the pack is finished. | Builder |
