@@ -26,7 +26,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | The Knowledge areas row on rules only one knowledge area needs conflicts with knowledge area catalogs. Decide which changes for one knowledge area are decision rows and which are catalog entries. | Builder |
 | Fetching: a generic fetch step that names no tool, so `add` can take a link (web fetch, a connected tool, else ask the user to export or paste), with tool-specific fetchers such as Notion as default extensions. Part of `add` or a separate `fetch` skill. Also fix `pack/PATTERN.md` line 60 ("seed", "catalog fix"). | Builder |
 | Binary sources (PDF, Word, images): whether a converter ships, and where the original goes. The redaction patterns cannot read binary files. | Builder |
-| Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. | Builder |
+| Design standing context in place of the people guide: background that every ingest reuses, such as who makes calls, which source wins, and which terms carry more weight. The project fills in the kind. Evidence for a people part: in the nodejs/TSC rerun the writer gave a handle's words to the wrong person and guessed pronouns, which a who's-who would prevent. | Builder |
 | Does `.agents/portability.md` ship? Its Pi section is gone. The held row "Harness support one level at a time" waits on it. | Builder |
 | Does `.agents/plans/rejected.md` ship? `asked-check.mjs` searches it, and the file does not exist yet. The held rejected options move there if it ships. | Builder |
 | A tutorial that triggers for a first-time user. | Builder |
