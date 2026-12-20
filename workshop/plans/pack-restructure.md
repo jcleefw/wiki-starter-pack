@@ -6,12 +6,12 @@ created: 2026-12-19
 updated: 2026-12-19
 partly_supersedes:
   - workshop/plans/project-overview-from-scratch.md
-decisions: workshop/decisions.md#direction-and-scope
+decisions: workshop/decisions.md#direction-and-test-beds
 ---
 
 # Plan: restructure the starter pack
 
-The first pack was made by removing one client's content from a copy of that client's wiki repo. This plan rebuilds it by adding parts on purpose, on a clean branch, so the public repo holds no client content in its files or its history. The decisions behind it are the 2026-12-19 rows in [decisions.md](../decisions.md), "Direction and scope". This plan does not repeat them.
+The first pack was made by removing one client's content from a copy of that client's wiki repo. This plan rebuilds it by adding parts on purpose, on a clean branch, so the public repo holds no client content in its files or its history. The decisions behind it are the 2026-12-19 rows in [decisions.md](../decisions.md), "Direction and test beds". This plan does not repeat them.
 
 ## Goal
 

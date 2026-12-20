@@ -2,9 +2,9 @@
 
 Decisions about how the starter pack is built and how this workshop works. A record, grouped by topic, newest first within each topic. The workshop rules are in [AGENTS.md](../AGENTS.md) and the working style in [working-styles/default/AGENTS.md](../working-styles/default/AGENTS.md): a row never repeats one. Open work is in [status.md](status.md).
 
-Topics: [Direction and scope](#direction-and-scope), [Wiki setup](#wiki-setup), [Scopes](#scopes), [Adding sources](#adding-sources), [Ingest and pages](#ingest-and-pages), [Agents and keywords](#agents-and-keywords), [Catalogs and evolve](#catalogs-and-evolve), [Checks](#checks)
+Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-setup), [Scopes](#scopes), [Adding sources](#adding-sources), [Ingest and pages](#ingest-and-pages), [Agents and keywords](#agents-and-keywords), [Catalogs and evolve](#catalogs-and-evolve), [Checks](#checks)
 
-## Direction and scope
+## Direction and test beds
 
 | Date | Decision |
 |---|---|
