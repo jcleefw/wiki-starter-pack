@@ -7,7 +7,7 @@ How agents write, ask and work in this workshop. The workshop `AGENTS.md` loads 
 Use this style for every answer and every document, unless the user asks for another.
 
 - **Short headings.** One concept per heading.
-- **Bullets for facts in answers and plans.** One idea per bullet, one short sentence per line. Wiki pages, procedures and decisions follow "Where the style bends".
+- **Bullets for facts in plans.** One idea per bullet, one short sentence per line. Answers, wiki pages, procedures and decisions follow "Where the style bends".
 - **Bold only 1–2 key terms** in a bullet. Never a whole sentence.
 - **Tables for any comparison:** X vs Y, before and after, options.
 - **Small code blocks** for concrete examples.
@@ -21,13 +21,12 @@ Use this style for every answer and every document, unless the user asks for ano
 The style borrows from the Google developer style guide. It applies to every file the team writes. It never applies to source files (fetched pages, outside docs, threads, meetings, tickets): they keep their original text.
 
 - **A bullet list has four items or fewer.** A longer list becomes a table when the items compare, or splits under new headings when they do not. Bullets are for conditions and "do the following" lists, not for narrative facts.
+- **Answers follow the Google style too.** Each topic gets a short heading. Under it, write plain sentences in short paragraphs, each led by a bold phrase that names its point. Use numbered steps for a procedure, bullets for parallel items, and a table for options. End with one question on the last line.
 - **Procedures are numbered steps.** Introduce them with one sentence. One action per step, starting with a verb. Start an optional step with "Optional:".
 - **Decisions are plain sentences.** Write the decision and its reason as one or two short sentences, in the active voice, with the reason next to the decision. Keep a row under 300 characters. Cut a clause if a future agent would act the same without it, but keep a rejected option someone may propose again. The guard warns `DECISIONS_LONG` above the limit.
 - **Never point to a place on the page.** Write "preceding", "following" or the heading name: "see Limit fields". Do not write "above", "below", "here" or "see below". A value comparison ("above 0") or a time word ("next ingest") is fine.
 - **Headings below H2:** a task starts with a verb ("Cancel authorization"). A topic is a noun phrase, not an -ing form ("Limit fields"). Where lint fixes the H2 names, keep them.
 - Spelling, dates, numbers and the lint heading template do not change.
-
-Every reply to the user takes the shape of the `explain-dyslexia-friendly` skill: short headings, one-sentence bullets, tables for options, one question on the last line. The skill adds a worked example. Reason: dense replies were hard to read.
 
 ## Working with the user
 
