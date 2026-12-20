@@ -19,6 +19,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The generator copies only the files git tracks in `pack/`, keeps symlinks as links, and makes the first commit on main before it turns on the guard. Reason: no local or private file reaches a new wiki, and the guard refuses commits on main. |
 | 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
 | 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
 | 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |

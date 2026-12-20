@@ -14,7 +14,11 @@ A knowledge area is a team, an epic or the whole wiki. Each knowledge area has i
 
 ## Status
 
-Work in progress. The pack is being rebuilt part by part. The generator script and `pack/` don't exist yet.
+Work in progress. The pack is being rebuilt part by part. `pack/` has the seed: add, ingest, ask and check. Start a wiki from it with:
+
+```
+node scripts/start-new-wiki.mjs <folder> --knowledge-area <name> [--owner <name>]
+```
 
 ## Folders
 
