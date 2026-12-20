@@ -3,6 +3,7 @@
   "subjectKind": "subject",
   "decisions": { "rowLimit": 100, "trimAfter": 30 },
   "sources": { "heldWarnAt": 5 },
+  "ingest": { "groupSize": 8 },
   "keywords": {
     "discuss": "Start a discussion. Approving an item only queues it. Change no file until the user says \"go\".",
     "proof": "Show the evidence: quote the file and line. Change no file this turn."

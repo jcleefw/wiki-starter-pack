@@ -6,7 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ingestStart, ingestVerdict, ingestFinish, ingestStop, buildIndex, LOCK_FILE, STATE_FILE } from '../ingest.mjs';
+import { ingestStart, ingestVerdict, ingestFinish, ingestStop, ingestFootnotes, ingestPages, buildIndex, LOCK_FILE, STATE_FILE } from '../ingest.mjs';
+import { renumberFootnotes } from '../lib.mjs';
 
 const NOW = new Date(Date.UTC(2026, 2, 2, 23, 5));
 const ZONE = 'UTC';
@@ -181,4 +182,37 @@ test('a fix run takes the lock with no sources and commits any changed page', ()
   ingestVerdict({ ...opts(root), verdict: 'agree' });
   ingestFinish({ ...opts(root), summary: 'Fix the API page' });
   assert.equal(git(root, 'log', '-1', '--format=%s').trim(), 'fix demo: Fix the API page');
+});
+
+test('start splits the changed sources into groups of ingest.groupSize, in name order', () => {
+  const { root, write, commit } = makeWiki();
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "ingest": { "groupSize": 1 } }');
+  write('sources/c.md', '---\nadded: "2026-03-01 10:00"\n---\nA third fact.\n');
+  commit('third source');
+  const r = ingestStart(opts(root));
+  assert.deepEqual(r.groups, [['sources/a.md'], ['sources/b.md'], ['sources/c.md']]);
+});
+
+test('pages lists only the pages changed since the last verdict', () => {
+  const { root, write } = makeWiki();
+  ingestStart(opts(root));
+  write('pages/subjects/api.md', page('API', 'The API has a rate limit.[^1]\n\n[^1]: sources/a.md'));
+  assert.deepEqual(ingestPages(opts(root)).pages, ['knowledge-areas/demo/pages/subjects/api.md']);
+  ingestVerdict({ ...opts(root), verdict: 'agree' });
+  assert.deepEqual(ingestPages(opts(root)).pages, []);
+  write('pages/subjects/sandbox.md', page('Sandbox', 'The sandbox resets nightly.[^1]\n\n[^1]: sources/b.md'));
+  assert.deepEqual(ingestPages(opts(root)).pages, ['knowledge-areas/demo/pages/subjects/sandbox.md']);
+});
+
+test('footnotes renumbers changed pages in citation order', () => {
+  const { root, write, read } = makeWiki();
+  ingestStart(opts(root));
+  write('pages/subjects/api.md', page('API', 'Resets.[^3]\n\nLimit.[^1]\n\n[^1]: sources/a.md\n[^3]: sources/b.md'));
+  assert.equal(ingestFootnotes(opts(root)).changed.length, 1);
+  assert.match(read('pages/subjects/api.md'), /Resets\.\[\^1\][\s\S]*Limit\.\[\^2\][\s\S]*\[\^1\]: sources\/b\.md\n\[\^2\]: sources\/a\.md\n$/);
+});
+
+test('renumberFootnotes merges a repeated target, drops an unused one, keeps a missing one', () => {
+  const text = 'A.[^x]\nB.[^y]\nC.[^gone]\n\n[^x]: sources/a.md\n[^y]: sources/a.md\n[^z]: sources/b.md\n';
+  assert.equal(renumberFootnotes(text), 'A.[^1]\nB.[^1]\nC.[^gone]\n\n[^1]: sources/a.md\n');
 });

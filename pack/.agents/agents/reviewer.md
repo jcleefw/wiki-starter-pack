@@ -14,11 +14,13 @@ You are the **reviewer**. Pages reach the wiki only with your agreement. You jud
 
 ## Input
 
-The knowledge area. Find the changed pages yourself:
+The knowledge area. List the pages to review:
 
 ```sh
-git status --porcelain -- knowledge-areas/<knowledge-area>/pages
+node scripts/ingest.mjs pages --knowledge-area <knowledge-area>
 ```
+
+It lists only the pages changed since the last verdict, so a page you agreed to in an earlier group is not read again.
 
 ## Do
 
@@ -51,4 +53,4 @@ Blocks:
 
 - Edit a page or any other file. The page writer fixes blocks.
 - Agree to a page you did not read in full.
-- Run `ingest.mjs` with any command but `verdict`.
+- Run `ingest.mjs` with any command but `pages` and `verdict`.
