@@ -12,6 +12,7 @@ import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { isPlanFile, planCheck } from './plan-check.mjs';
 import { decisionsCheck, orderErrors } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
+import { readProfile } from './profile.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -24,21 +25,27 @@ export function readWords(root, file) {
   } catch { return []; }
 }
 
+// The blocklist plus the USER_NAME from the private profile. Reason: the repo is public, and nothing in it is named for a person.
 export function readBlocklist(root) {
-  return readWords(root, BLOCKLIST_FILE);
+  const name = readProfile(root).USER_NAME;
+  return [...readWords(root, BLOCKLIST_FILE), ...(name ? [name] : [])];
 }
 
-// A staged file that holds a blocked word, as a whole word, any case. The message never repeats the word.
+// A staged file whose path or text holds a blocked word, as a whole word, any case. The message never repeats the word.
 export function blocklistHits(root, files, words = readBlocklist(root)) {
   if (!words.length) return [];
   const esc = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(`\\b(?:${words.map(esc).join('|')})\\b`, 'i');
   const out = [];
   for (const f of files) {
+    if (re.test(f)) {
+      out.push({ code: 'PRIVATE_WORD', file: f, line: 0, msg: `has a path with a word from ${BLOCKLIST_FILE} or the profile's USER_NAME. This repo is public: rename it.` });
+      continue;
+    }
     let text;
     try { text = fs.readFileSync(path.join(root, f), 'utf8'); } catch { continue; }
     const i = text.split('\n').findIndex((l) => re.test(l));
-    if (i !== -1) out.push({ code: 'PRIVATE_WORD', file: f, line: i + 1, msg: `holds a word from ${BLOCKLIST_FILE}. This repo is public: rename it.` });
+    if (i !== -1) out.push({ code: 'PRIVATE_WORD', file: f, line: i + 1, msg: `holds a word from ${BLOCKLIST_FILE} or the profile's USER_NAME. This repo is public: rename it.` });
   }
   return out;
 }

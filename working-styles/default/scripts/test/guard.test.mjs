@@ -45,6 +45,24 @@ test('guard: a staged file with a private word is blocked, without naming the wo
   assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
 });
 
+test('guard: the profile USER_NAME in a staged path or file is blocked, without naming it', () => {
+  const dir = repo('work');
+  fs.mkdirSync(path.join(dir, '.agents'), { recursive: true });
+  fs.writeFileSync(path.join(dir, '.agents/profile.local.env'), 'USER_NAME=Quilla Fenn\n');
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- Ask quilla fenn first.\n');
+  let { errors } = guard({ root: dir, files: ['workshop/status.md'] });
+  assert.equal(errors[0].code, 'PRIVATE_WORD');
+  assert.equal(errors[0].line, 3);
+  assert.doesNotMatch(errors[0].msg, /quilla/i);
+  fs.mkdirSync(path.join(dir, 'working-styles/quilla fenn'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'working-styles/quilla fenn/notes.md'), '# Notes\n');
+  ({ errors } = guard({ root: dir, files: ['working-styles/quilla fenn/notes.md'] }));
+  assert.equal(errors[0].code, 'PRIVATE_WORD');
+  assert.equal(errors[0].line, 0);
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- Ask the user first.\n');
+  assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
+});
+
 test('guard: a pack file with a benchmark word is blocked, naming the word', () => {
   const dir = repo('work');
   fs.writeFileSync(path.join(dir, 'workshop/benchmark-words.txt'), '# public\nqux tool\nwidget\n');
