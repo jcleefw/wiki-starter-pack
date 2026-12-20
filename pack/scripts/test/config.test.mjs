@@ -43,3 +43,11 @@ test('config: a bad format or subject kind throws and says why', () => {
   assert.throws(() => loadConfig(wikiWith('{ "timestamps": { "format": "YYYY-MM-DD hh:mm" } }')), /unknown letters "h"/);
   assert.throws(() => loadConfig(wikiWith('{ "subjectKind": "" }')), /subjectKind/);
 });
+
+test('config: a project adds keywords and the defaults stay, a bad keyword throws', () => {
+  const config = loadConfig(wikiWith('{ "keywords": { "tldr": "Answer in one line." } }'));
+  assert.equal(config.keywords.tldr, 'Answer in one line.');
+  assert.equal(config.keywords.discuss, DEFAULT_CONFIG.keywords.discuss);
+  assert.throws(() => loadConfig(wikiWith('{ "keywords": { "tldr": "" } }')), /keywords must map/);
+  assert.throws(() => loadConfig(wikiWith('{ "keywords": ["tldr"] }')), /keywords must map/);
+});

@@ -10,7 +10,16 @@
     "UserPromptSubmit": [
       {
         "hooks": [
-          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/profile.mjs\" hook --root \"$CLAUDE_PROJECT_DIR\"" }
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/profile.mjs\" hook --root \"$CLAUDE_PROJECT_DIR\"" },
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/keywords.mjs\"" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/keywords.mjs\"" }
         ]
       }
     ]

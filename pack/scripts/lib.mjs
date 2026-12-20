@@ -60,6 +60,11 @@ export function scopeDir(root, scope) {
 export const DEFAULT_CONFIG = Object.freeze({
   timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
   subjectKind: 'subject',
+  // Words a user starts a message with, and what the agent does. scripts/keywords.mjs acts on them.
+  keywords: Object.freeze({
+    discuss: 'Start a discussion. Approving an item only queues it. Change no file until the user says "go".',
+    proof: 'Show the evidence: quote the file and line. Change no file this turn.',
+  }),
 });
 
 function isPlainObject(v) {
@@ -84,6 +89,9 @@ export function configProblems(config) {
   if (typeof format !== 'string' || !format.trim()) problems.push('timestamps.format must be a non-empty string');
   else problems.push(...formatProblems(format).map((p) => `timestamps.format: ${p}`));
   if (typeof config.subjectKind !== 'string' || !config.subjectKind.trim()) problems.push('subjectKind must be a non-empty string');
+  if (!isPlainObject(config.keywords) || Object.values(config.keywords).some((v) => typeof v !== 'string' || !v.trim())) {
+    problems.push('keywords must map each word to a non-empty string');
+  }
   return problems;
 }
 
