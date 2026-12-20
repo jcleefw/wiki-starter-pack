@@ -9,6 +9,9 @@
 //   readings     2 or more bullets hold a clock time (12:05) or a timestamp, a raw reading
 // Sections named Open questions, Tickets (or "<tool> tickets") and Contradictions are skipped: they are lists by design.
 // The script only finds. The agent rewrites the flagged sections and keeps every fact.
+// Table rows of workshop/status.md and workshop/decisions.md are checked one by one, and the guard refuses a hit:
+//   DIARY_SAID   a row reports a conversation ("said", "replied", "confirmed", "told", "agreed"), outside quotes and code
+//   DIARY_DATES  a row holds two or more dates. A decision row's date column counts as one.
 // Exit code: 0 = nothing flagged, 1 = something flagged, 2 = bad arguments.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -68,6 +71,37 @@ export function checkSection(bullets) {
   const count = dated.filter(Boolean).length;
   if (reasons.length && count >= LIMITS.dated && count > bullets.length / 2) reasons.push(`dated: ${count} of ${bullets.length} bullets carry a date`);
   return reasons;
+}
+
+// ---------- Rows of the status and decision files ----------
+
+export const ROW_FILES = ['workshop/status.md', 'workshop/decisions.md'];
+const SAID_PAST = /\b(said|replied|confirmed|told|agreed)\b/i;
+const DATES = /\b\d{4}-\d{2}-\d{2}\b/g;
+
+// The reasons one table row reads as a diary. Quoted text and code are left out, so a row may name the words.
+export function rowReasons(row) {
+  const plain = row.replace(/`[^`]*`/g, '').replace(/"[^"]*"/g, '');
+  const out = [];
+  const said = SAID_PAST.exec(plain);
+  if (said) out.push({ code: 'DIARY_SAID', msg: `reports a conversation ("${said[1]}"). Write the outcome as it stands today.` });
+  const dates = plain.match(DATES) ?? [];
+  if (dates.length >= 2) out.push({ code: 'DIARY_DATES', msg: `holds ${dates.length} dates. Keep one date: the newest fact replaces the older one.` });
+  return out;
+}
+
+// Errors for the staged status and decision files: { code, file, line, msg }.
+export function diaryRows(files, root = DEFAULT_ROOT) {
+  const errors = [];
+  for (const rel of files.filter((f) => ROW_FILES.includes(f))) {
+    const file = path.resolve(root, rel);
+    if (!fs.existsSync(file)) continue;
+    readText(file).split('\n').forEach((text, i) => {
+      if (!/^\|/.test(text) || /^\|[\s|:-]+\|?\s*$/.test(text)) return;
+      for (const r of rowReasons(text)) errors.push({ ...r, file: rel, line: i + 1, msg: `Row ${r.msg}` });
+    });
+  }
+  return errors;
 }
 
 export function diaryCheck({ root = DEFAULT_ROOT, files = [] } = {}) {

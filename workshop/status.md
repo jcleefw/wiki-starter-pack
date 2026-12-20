@@ -43,7 +43,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
+| Give each rule an ID, and add the machine violation log, fed by check hits and offline session analysis. | Agent |
 
 ## Watch
 

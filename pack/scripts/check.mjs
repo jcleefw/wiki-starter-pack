@@ -159,6 +159,18 @@ export const DECISIONS_FILE = 'decisions.md';
 
 const isDecisionRow = (line) => /^\| \d{4}-\d{2}-\d{2} \|/.test(line);
 
+// A decision row states today's rule, not the talk that led to it. Quoted text and code are left out, so a row may name the words.
+const SAID_PAST = /\b(said|replied|confirmed|told|agreed)\b/i;
+export function diaryReasons(row) {
+  const plain = row.replace(/`[^`]*`/g, '').replace(/"[^"]*"/g, '');
+  const out = [];
+  const said = SAID_PAST.exec(plain);
+  if (said) out.push({ code: 'DIARY_SAID', message: `reports a conversation ("${said[1]}"): write the decision as it stands today` });
+  const dates = plain.match(/\b\d{4}-\d{2}-\d{2}\b/g) ?? [];
+  if (dates.length >= 2) out.push({ code: 'DIARY_DATES', message: `holds ${dates.length} dates: keep the row's own date, and replace an older decision instead of adding to it` });
+  return out;
+}
+
 // The anchor a heading gets: "Adding sources" -> "adding-sources".
 export const anchorOf = (heading) => heading.trim().toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-');
 
@@ -166,6 +178,8 @@ export const anchorOf = (heading) => heading.trim().toLowerCase().replace(/[^\w\
 // Rows run newest first within each topic table. A row count at the limit is a warning: only a person can judge what to cut.
 //   DECISIONS_TOPICS  the Topics line and the headings disagree (refused)
 //   DECISIONS_ORDER   a row dated later than the row above it (refused)
+//   DIARY_SAID        a row reports a conversation ("said", "confirmed" ...) outside quotes and code (refused)
+//   DIARY_DATES       a row holds two or more dates, its date column included (refused)
 //   DECISIONS_ROWS    the row count reached decisions.rowLimit in wiki.config.json (warning)
 //   DECISIONS_TRIM    decisions.trimAfter rows were added since the last trim (warning)
 export function checkDecisions(add, rel, text, rowLimit, trim = null) {
@@ -191,6 +205,7 @@ export function checkDecisions(add, rel, text, rowLimit, trim = null) {
     const date = line.slice(2, 12);
     if (above && date > above) add('DECISIONS_ORDER', rel, i + 1, `dated ${date}, later than the row above it (${above}): rows run newest first, so move it to the top of its table`);
     above = date;
+    for (const r of diaryReasons(line)) add(r.code, rel, i + 1, r.message);
   });
   const rows = lines.filter(isDecisionRow).length;
   if (rows >= rowLimit) {

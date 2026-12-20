@@ -204,6 +204,15 @@ test('decisions.md: a row dated later than the row above it is refused, and each
   assert.match(found[0].message, /dated 2026-03-05, later than the row above it \(2026-03-01\)/);
 });
 
+test('decisions.md: a row that reports a conversation or holds two dates is refused, quoted words pass', () => {
+  const body = '\n## A\n\n| Date | Decision |\n|---|---|\n'
+    + '| 2026-03-05 | The user confirmed the cut-off. |\n'
+    + '| 2026-03-04 | Moved from 2026-02-01 to the new date. |\n'
+    + '| 2026-03-03 | Refuse "said" history. `told/` stays. |\n';
+  const found = checkWiki({ root: makeWiki({ 'decisions.md': decisions('[A](#a)', body) }) });
+  assert.deepEqual(found.map((f) => [f.code, f.line]), [['DIARY_SAID', 11], ['DIARY_DATES', 12]]);
+});
+
 test('decisions.md: reaching the row limit is a warning, and check exits 0', () => {
   const root = makeWiki({ 'decisions.md': decisions('[A](#a)', table('A', '2026-03-02', '2026-03-01')) });
   fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "decisions": { "rowLimit": 2 } }');

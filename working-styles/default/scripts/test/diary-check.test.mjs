@@ -33,3 +33,28 @@ test('diary: many dates alone are a status list, not a diary', () => {
 test('diary: a clean state section has no flag', () => {
   assert.deepEqual(checkSection(bullets('`retries` is how many times a job reruns.', 'A value of 0 means a failed job stops.')), []);
 });
+
+test('diary rows: a row that reports a conversation or holds two dates is refused', async () => {
+  const { rowReasons } = await import('../diary-check.mjs');
+  assert.deepEqual(rowReasons('| 2026-12-19 | The user confirmed the cut-off. |').map((r) => r.code), ['DIARY_SAID']);
+  assert.deepEqual(rowReasons('| Fix the hook, moved on 2026-12-01 and 2026-12-10. | Agent |').map((r) => r.code), ['DIARY_DATES']);
+});
+
+test('diary rows: quoted words, code and one date pass', async () => {
+  const { rowReasons } = await import('../diary-check.mjs');
+  assert.deepEqual(rowReasons('| 2026-12-19 | Diary style is refused: "said/confirmed" history. `answers/` stays. |'), []);
+  assert.deepEqual(rowReasons('| Check the hook. | Agent |'), []);
+});
+
+test('diary rows: the guard reads only staged status and decision files', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { diaryRows } = await import('../diary-check.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'diary-'));
+  fs.mkdirSync(path.join(root, 'workshop'));
+  fs.writeFileSync(path.join(root, 'workshop/status.md'), '| Item | Owner |\n|---|---|\n| Acme said yes. | Builder |\n');
+  const hits = diaryRows(['workshop/status.md', 'README.md'], root);
+  assert.deepEqual(hits.map((h) => [h.code, h.line]), [['DIARY_SAID', 3]]);
+  assert.deepEqual(diaryRows(['README.md'], root), []);
+});

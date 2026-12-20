@@ -13,6 +13,7 @@ import { isPlanFile, planCheck } from './plan-check.mjs';
 import { decisionsCheck, orderErrors } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
 import { readProfile } from './profile.mjs';
+import { diaryRows } from './diary-check.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -85,7 +86,7 @@ export function stagedFiles(root) {
   return gitLines(root, ['diff', '--cached', '--name-only', '--diff-filter=ACMR']);
 }
 
-// The workshop checks: counts in plans and decision rows out of date order block, decision and status checks warn.
+// The workshop checks: counts in plans, decision rows out of date order and diary rows in status or decisions block, decision and status checks warn.
 export function guard({ root = DEFAULT_ROOT, files } = {}) {
   root = path.resolve(root);
   const staged = files ?? stagedFiles(root);
@@ -93,6 +94,7 @@ export function guard({ root = DEFAULT_ROOT, files } = {}) {
   const plans = staged.filter(isPlanFile);
   if (plans.length) errors.push(...planCheck(plans, root));
   errors.push(...orderErrors(staged, root));
+  errors.push(...diaryRows(staged, root));
   // Warnings print but never block the commit.
   const warnings = decisionsCheck(staged, root);
   try {
