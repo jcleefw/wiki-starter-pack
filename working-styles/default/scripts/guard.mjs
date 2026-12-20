@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { isPlanFile, planCheck } from './plan-check.mjs';
-import { decisionsCheck } from './decisions-check.mjs';
+import { decisionsCheck, orderErrors } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
 
 export const HOOKS_DIR = '.githooks';
@@ -78,13 +78,14 @@ export function stagedFiles(root) {
   return gitLines(root, ['diff', '--cached', '--name-only', '--diff-filter=ACMR']);
 }
 
-// The workshop checks: counts in plans block, decision and status checks warn.
+// The workshop checks: counts in plans and decision rows out of date order block, decision and status checks warn.
 export function guard({ root = DEFAULT_ROOT, files } = {}) {
   root = path.resolve(root);
   const staged = files ?? stagedFiles(root);
   const errors = [...blocklistHits(root, staged), ...benchmarkHits(root, staged)];
   const plans = staged.filter(isPlanFile);
   if (plans.length) errors.push(...planCheck(plans, root));
+  errors.push(...orderErrors(staged, root));
   // Warnings print but never block the commit.
   const warnings = decisionsCheck(staged, root);
   try {

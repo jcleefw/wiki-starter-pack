@@ -73,6 +73,7 @@ Topics: [Direction and scope](#direction-and-scope), [Wiki setup](#wiki-setup), 
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | A row dated later than the row above it in the same topic table refuses the commit: the workshop guard for `workshop/decisions.md`, `check.mjs` for a scope's `decisions.md`. Reason: an appended row reads as the oldest. |
 | 2026-12-20 | `check.mjs` warns when a scope's `decisions.md` reaches a row count set in `wiki.config.json`, 100 by default. The person then trims it or asks for evolve. Reason: every session reads the file, and only a person can judge what to cut. |
 | 2026-12-20 | `check.mjs` refuses a scope's `decisions.md` whose Topics line and `## ` headings disagree. Reason: agents read by the Topics line, so a topic missing from it is never read. |
 | 2026-12-20 | `check.mjs` reports `MAP_STALE` for a path in `AGENTS.md` that does not exist. Reason: only a structural change can break the map, and the check catches it before the commit. |

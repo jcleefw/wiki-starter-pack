@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Prints the length of each new or edited row in the decision file (DECISIONS-LEN), and warns DECISIONS-LONG over 300 characters.
+// Refuses a staged decision file whose rows are not newest first within a table (DECISIONS_ORDER, orderErrors).
 // Warns when a commit edits or removes a row that is already in workshop/decisions.md, or leaves a workshop/decisions.md row and a status.md line with shared wording.
 //   decisions-check.mjs    Compare the staged workshop/decisions.md with the last commit. Always exits 0: it warns, it never blocks.
 // The same decision in both files breaks "where a plan line goes". A script finds copied wording (a run of 8 words), not a paraphrase.
@@ -35,6 +36,35 @@ export function rowLengths(before, after) {
 
 export function longRows(before, after, max = LONG_ROW) {
   return rowLengths(before, after).filter((r) => r.len > max).map((r) => r.row);
+}
+
+// --- Row order: each topic table runs newest first. This one refuses the commit. ---
+
+// Rows dated later than the row above them in the same table: [{ line, row, above }]. A line that is not a row ends the table.
+export function rowOrder(text) {
+  const out = [];
+  let prev = null;
+  text.split('\n').forEach((line, i) => {
+    if (!isRow(line)) { prev = null; return; }
+    const date = line.slice(2, 12);
+    if (prev && date > prev.date) out.push({ line: i + 1, row: line, above: prev.date });
+    prev = { date };
+  });
+  return out;
+}
+
+// DECISIONS_ORDER errors for each staged decision file, read from the index.
+export function orderErrors(files, root = DEFAULT_ROOT) {
+  return DECISION_FILES.filter((f) => files.includes(f)).flatMap((f) => {
+    const text = show(root, `:${f}`);
+    if (text === null) return [];
+    return rowOrder(text).map((o) => ({
+      code: 'DECISIONS_ORDER',
+      file: f,
+      line: o.line,
+      msg: `dated later than the row above it (${o.above}). Each topic runs newest first: move the row to the top of its table.`,
+    }));
+  });
 }
 
 export const STATUS_FILE = 'workshop/status.md';

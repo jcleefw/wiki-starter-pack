@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { editedRows, rowsOf, copiedRuns, decisionsCheck, longRows, rowLengths, LONG_ROW, DECISIONS_FILE } from '../decisions-check.mjs';
+import { rowOrder, editedRows, rowsOf, copiedRuns, decisionsCheck, longRows, rowLengths, LONG_ROW, DECISIONS_FILE } from '../decisions-check.mjs';
 
 const A = '| 2026-11-26 | **Reviewer blocks only on facts.** |';
 const B = '| 2026-11-27 | **Reviewer blocks diary pages.** |';
@@ -183,4 +183,17 @@ test('missing row: an edited old script does not warn, and a decision row silenc
   fs.appendFileSync(path.join(dir, DECISIONS_FILE), `${rowN(5)}\n`);
   sh(dir, ['add', '.']);
   assert.deepEqual(missingRowWarnings(dir), []);
+});
+
+test('decisions-check: rows newest first pass the order check', () => {
+  assert.deepEqual(rowOrder(`| Date | Decision |\n|---|---|\n${B}\n${A}\n`), []);
+});
+
+test('decisions-check: a row dated later than the row above is out of order', () => {
+  const hits = rowOrder(`## T\n\n| Date | Decision |\n|---|---|\n${A}\n${B}\n`);
+  assert.deepEqual(hits.map((h) => [h.line, h.above]), [[6, '2026-11-26']]);
+});
+
+test('decisions-check: each table is checked on its own', () => {
+  assert.deepEqual(rowOrder(`## One\n\n|---|---|\n${A}\n\n## Two\n\n|---|---|\n${B}\n`), []);
 });
