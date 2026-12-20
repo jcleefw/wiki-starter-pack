@@ -49,6 +49,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Item | Owner |
 |---|---|
+| Trial of the dyslexia-friendly reply style. Then decide whether it is the default working style's, or only one user's own working style. | Builder |
 | On the first test-project ingest, whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. | Builder |
 | Whether a teammate can follow `pack/README.md` alone to set up, add, ingest and ask. Test it on the first test project. | Builder |
 | On the first test-project runs, whether the same "Not in the wiki" question from `/ask` comes back. If it does, design a gaps list from those cases. | Builder |
