@@ -263,6 +263,20 @@ export function parseFootnotes(text, firstLine = 1) {
   return { refs, defs };
 }
 
+// Finds sentences that name a meeting or source by its position, such as "a later meeting"
+// (DATES_ONLY_ON_DECISIONS). A page is read in any order, so a position has no meaning.
+const POSITIONAL = /\b(?:(?:a|the|one|two|three|several)\s+(?:later|earlier|previous|next|following|prior|subsequent|last)\s+(?:meetings?|sessions?|calls?|weeks?)|the\s+(?:meeting|session|call|week)\s+(?:before|after)|(?:a|one|two|three)\s+(?:weeks?|meetings?)\s+(?:later|earlier|before|after))\b/i;
+
+export function positionalPhrases(text) {
+  const found = [];
+  text.split('\n').forEach((raw, i) => {
+    if (/^\[\^[^\]]+\]:/.test(raw)) return;
+    const m = raw.match(POSITIONAL);
+    if (m) found.push({ line: i + 1, phrase: m[0] });
+  });
+  return found;
+}
+
 // Renumbers a page's footnotes 1, 2, 3 in the order the text first cites them. Two labels
 // with the same target become one. Definitions move to the end, in order, and an unused
 // one is dropped. A citation with no definition keeps its label, for check.mjs to name.

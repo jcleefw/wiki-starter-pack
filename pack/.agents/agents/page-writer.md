@@ -29,6 +29,10 @@ One of these:
 4. Remove an open question that a new fact answers.
 5. For a saved answer: look in `pages/answers/` for a page on the same topic first. Extend it if there is one. Write a new page only if there is not.
 6. Set the front matter of each page you change. Follow "Front matter": `updated` is the start time.
+7. Check each page you changed before you return. Read every sentence against these, and fix what fails:
+   - A sentence that joins facts from different files cites each file.
+   - No sentence names a meeting by its position, such as "a later meeting". Give the date, or drop the phrase.
+   - An open question is one no source settles. A view that changed over time is a fact, not a question, and a question never repeats facts already on the page.
 
 ## Return
 

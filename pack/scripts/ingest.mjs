@@ -23,7 +23,8 @@
 //     group at a time.
 //
 //   node scripts/ingest.mjs footnotes --knowledge-area <name>
-//     Renumbers the footnotes of each changed page in the order the text cites them.
+//     Renumbers the footnotes of each changed page in the order the text cites them, and
+//     names any phrase that places a meeting by position, such as "a later meeting".
 //
 //   node scripts/ingest.mjs pages --knowledge-area <name>
 //     Lists the pages the reviewer must read: changed since the last verdict, or all
@@ -49,7 +50,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
-  DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, parseFootnotes, renumberFootnotes, toPosix, walk, fail, git, knowledgeAreaDir,
+  DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, parseFootnotes, renumberFootnotes, positionalPhrases, toPosix, walk, fail, git, knowledgeAreaDir,
 } from './lib.mjs';
 import { isSource } from './add.mjs';
 import { checkWiki } from './check.mjs';
@@ -206,14 +207,16 @@ export function ingestFootnotes({ root = DEFAULT_ROOT, knowledgeArea }) {
   const p = paths(root, knowledgeArea);
   readLock(p, knowledgeArea);
   const changed = [];
+  const positional = [];
   for (const file of Object.keys(pageHashes(root, p))) {
     const abs = path.join(root, file);
     if (!fs.existsSync(abs) || !file.endsWith('.md')) continue;
     const before = fs.readFileSync(abs, 'utf8');
     const after = renumberFootnotes(before);
     if (after !== before) { fs.writeFileSync(abs, after); changed.push(file); }
+    for (const f of positionalPhrases(after)) positional.push(`${file}:${f.line} "${f.phrase}"`);
   }
-  return { changed };
+  return { changed, positional };
 }
 
 export function ingestPages({ root = DEFAULT_ROOT, knowledgeArea }) {
@@ -353,6 +356,10 @@ function main() {
       const r = ingestFootnotes({ root, knowledgeArea });
       if (r.changed.length) printList('Footnotes renumbered:', r.changed);
       else console.log('Footnotes already in order.');
+      if (r.positional.length) {
+        printList('DATES_ONLY_ON_DECISIONS: these name a meeting by its position. The page writer gives the date or drops the phrase, then run footnotes again:', r.positional);
+        process.exitCode = 1;
+      }
     } else if (cmd === 'pages') {
       const r = ingestPages({ root, knowledgeArea });
       if (!r.pages.length) console.log('No page changed since the last verdict.');

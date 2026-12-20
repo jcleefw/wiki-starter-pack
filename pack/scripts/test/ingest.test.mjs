@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { ingestStart, ingestVerdict, ingestFinish, ingestStop, ingestFootnotes, ingestPages, buildIndex, LOCK_FILE, STATE_FILE } from '../ingest.mjs';
-import { renumberFootnotes } from '../lib.mjs';
+import { renumberFootnotes, positionalPhrases } from '../lib.mjs';
 
 const NOW = new Date(Date.UTC(2026, 2, 2, 23, 5));
 const ZONE = 'UTC';
@@ -215,4 +215,9 @@ test('footnotes renumbers changed pages in citation order', () => {
 test('renumberFootnotes merges a repeated target, drops an unused one, keeps a missing one', () => {
   const text = 'A.[^x]\nB.[^y]\nC.[^gone]\n\n[^x]: sources/a.md\n[^y]: sources/a.md\n[^z]: sources/b.md\n';
   assert.equal(renumberFootnotes(text), 'A.[^1]\nB.[^1]\nC.[^gone]\n\n[^1]: sources/a.md\n');
+});
+
+test('positionalPhrases names a meeting placed by position, and skips footnote lines', () => {
+  const text = 'It was skipped at a later meeting.[^1]\nIt passed on 2025-06-25.[^2]\nThe meeting before agreed.\n\n[^1]: sources/a later meeting.md\n';
+  assert.deepEqual(positionalPhrases(text), [{ line: 1, phrase: 'a later meeting' }, { line: 3, phrase: 'The meeting before' }]);
 });
