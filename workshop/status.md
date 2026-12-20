@@ -43,7 +43,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Review the open pull request and check the first run of the rule-breaks Action ([rule-breaks.yml](../.github/workflows/rule-breaks.yml)). Only the user merges it. | Builder |
 | On branch `phase-5-tests`: read the Gaps tables in the run notes of [tests/synthetic-client/runs/](../tests/synthetic-client/runs/) and [tests/nodejs-tsc/runs/](../tests/nodejs-tsc/runs/), and pick which to fix first. | Builder |
 | Finish the nodejs/TSC rerun in `../wiki-tests/nodejs-tsc-2`, which holds the lock: group 2 stopped at three blocks and group 3 passed review. Group 4 waits on the user. Decide whether the three-block limit holds. Then pick fixes from the Gaps table of the [rerun notes](../tests/nodejs-tsc/runs/2026-12-20-rerun.md), and settle `ingest.groupSize`. | Builder |
-| Build [ingest follow-ups at the block limit](plans/ingest-follow-ups.md). Then finish the nodejs/TSC rerun with it: group 4 stopped on the #1113 sentence, and older pages still use "they" for a person. Add the writer self-check line on outcomes no source states. | Builder |
+| Build [ingest follow-ups at the block limit](plans/ingest-follow-ups.md). Then finish the nodejs/TSC rerun with it: group 4 stopped on a sentence that invents the outcome of a release proposal, and older pages still use "they" for a person. Add the writer self-check line on outcomes no source states. | Builder |
 | Commit the hand-copied `scripts/add.mjs` in `../wiki-tests/synthetic-client`, or leave it until pack versioning. | Builder |
 
 ## Watch
