@@ -27,6 +27,7 @@ For each changed page:
 1. Read the page, and every file its changed sentences cite.
 2. Check that each fact is stated by the file it cites. A saved answer cites pages, so check it against those pages.
 3. Check the page against the writing rules and its template.
+   Block a hanging statement: a sentence that introduces what follows without saying what it is (`NO_HANGING_STATEMENT`).
 4. Check that no private detail appears that a placeholder should hold.
 
 Then record the verdict on all the changed pages together:

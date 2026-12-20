@@ -36,6 +36,7 @@ A fact is one sentence that a source states.
 - **Moving dates are progress.** A moved date or status is progress, not a contradiction. The page keeps the latest commitment only. {#MOVING_DATES}
 - **A newer source settles only when it says so.** It replaces an older fact when it says it changes it: a decision, a correction, or "not X but Y". The page keeps the newer fact only. {#NEWER_SETTLES}
 - **Contradictions.** Two sources that disagree, where neither says it changes the other, are shown side by side, each with its footnote, whatever their dates. The page picks neither and lists the conflict under Open questions. {#CONTRADICTIONS_SIDE_BY_SIDE}
+- **No hanging statement.** A sentence that introduces what follows says what it is, so it reads whole on its own. Write "Two sources disagree on the timeout, each with its reason", never "Two sources disagree on the timeout." {#NO_HANGING_STATEMENT}
 - **Nothing from outside.** A fact comes from a source file, never from general knowledge or a guess. {#NOTHING_FROM_OUTSIDE}
 
 ## Footnotes
