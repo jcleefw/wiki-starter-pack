@@ -23,7 +23,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Build the synthetic client project's test data, and pick the open-source project. | Builder |
 | The pack should offer several ingestion strategies. The guide plus allow-list approach is one of them. Review the held row that assumes it: `ingest.mjs start --rewrite` ("a vendor's pages"). | Builder |
 | Name for a catalog entry: "fix", "extension" or another word. It is a change to the wiki's setup plus its decision, born in a knowledge area and moved up when shared. | Builder |
-| What the starter repo's root `catalog/` folder is for, now that a wiki never fetches from it: a menu of ready-made extensions a new wiki copies in once, or nothing. | Builder |
+| Versioning for the pack: how a wiki records the pack version it started from, and what that version lets it do later. | Builder |
 | The Knowledge areas row on rules only one knowledge area needs conflicts with knowledge area catalogs. Decide which changes for one knowledge area are decision rows and which are catalog entries. | Builder |
 | Fetching: a generic fetch step that names no tool, so `add` can take a link (web fetch, a connected tool, else ask the user to export or paste), with tool-specific fetchers such as Notion as default extensions. Part of `add` or a separate `fetch` skill. Also fix `pack/PATTERN.md` line 60 ("seed", "catalog fix"). | Builder |
 | Binary sources (PDF, Word, images): whether a converter ships, and where the original goes. The redaction patterns cannot read binary files. | Builder |

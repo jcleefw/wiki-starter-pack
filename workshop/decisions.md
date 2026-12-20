@@ -69,10 +69,10 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | Each repo has its own catalog and `evolve`. `pack/catalog/` holds wiki fixes and reaches a wiki when it is created. The root `catalog/` holds fixes for improving the starter pack. Reason: one evolve reading both would load the workshop rules into a wiki. |
 | 2026-12-19 | A wiki starts from the pack's defaults. Over time evolve spots what has grown blurry and brings each case to the user with a suggestion and a question on direction. The user decides. Reason: only the user knows the direction they want. |
 | 2026-12-19 | A wiki's catalogs live in its own repo: each knowledge area has its own, and a shared catalog sits over several knowledge areas, such as an organization's teams or one team's projects. A wiki never fetches from the starter repo, so `wiki.config.json` has no pointer to it. |
 | 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a knowledge area may opt out by a decision row with a reason, which check lists) or optional (only knowledge areas that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later knowledge areas. |
-| 2026-12-19 | `evolve` ships in `pack/` and runs inside the wiki, reading only that wiki's catalogs. Reason: running it from the starter repo would load the workshop rules. |
 
 ## Checks
 
