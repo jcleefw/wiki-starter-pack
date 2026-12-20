@@ -10,11 +10,12 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { isPlanFile, planCheck } from './plan-check.mjs';
-import { decisionsCheck, orderErrors } from './decisions-check.mjs';
+import { decisionsCheck, orderErrors, STATUS_FILE } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
 import { readProfile } from './profile.mjs';
 import { diaryRows } from './diary-check.mjs';
 import { stagedRuleIdErrors } from './rule-ids.mjs';
+import { countedBreaks, logBreaks } from './violations.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -103,7 +104,12 @@ export function guard({ root = DEFAULT_ROOT, files } = {}) {
     for (const f of statusTrim(root)) warnings.push({ code: 'STATUS_TRIM', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
     for (const f of statusLabels(root)) warnings.push({ code: 'STATUS_LABEL', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
   } catch { /* no status.md yet */ }
-  return { errors, warnings, checked: staged.length };
+  return { errors, warnings, checked: staged.length, files: staged };
+}
+
+// Adds the counted breaks to the local violation log. A log failure never blocks the commit.
+function logRun(root, errors, warnings, files) {
+  try { logBreaks(root, countedBreaks(root, errors, warnings), [...files, STATUS_FILE]); } catch { /* the log is a record, not a gate */ }
 }
 
 export function install(root = DEFAULT_ROOT) {
@@ -129,11 +135,13 @@ export function main(argv) {
   }
   const branch = currentBranch(path.resolve(root));
   if (PROTECTED_BRANCHES.includes(branch)) {
+    logRun(path.resolve(root), [{ code: 'MAIN_COMMIT', file: '' }], [], []);
     console.error(`ERROR MAIN_COMMIT  You are on ${branch}. Nobody commits there.`);
     console.error(`Make a branch and commit again: git switch -c <name>. Then open a pull request.`);
     return 1;
   }
-  const { errors, warnings } = guard({ root });
+  const { errors, warnings, files } = guard({ root });
+  logRun(path.resolve(root), errors, warnings, files);
   for (const w of warnings) console.error(`WARN ${w.code} ${w.file}  ${w.msg}`);
   if (!errors.length) return 0;
   for (const e of errors) console.error(`ERROR ${e.code} ${e.line ? `${e.file}:${e.line}` : e.file}  ${e.msg}`);
