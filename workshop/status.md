@@ -20,7 +20,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 |---|---|
 | Design evolve: which signs show a blurry area, and how its suggestions and direction questions are put to the user. Then fix `pack/PATTERN.md` line 35 to match. | Builder |
 | Knowledge area details: owners and user levels per knowledge area, whether a query searches all knowledge areas, retiring a finished epic's knowledge area, and when sources need a separate repo because git cannot hide a folder. | Builder |
-| Build the synthetic client project's test data, and pick the open-source project. | Builder |
+| Build the synthetic client project's test data. | Builder |
 | The pack should offer several ingestion strategies. The guide plus allow-list approach is one of them. Review the held row that assumes it: `ingest.mjs start --rewrite` ("a vendor's pages"). | Builder |
 | Name for a catalog entry: "fix", "extension" or another word. It is a change to the wiki's setup plus its decision, born in a knowledge area and moved up when shared. | Builder |
 | Versioning for the pack: how a wiki records the pack version it started from, and what that version lets it do later. | Builder |
