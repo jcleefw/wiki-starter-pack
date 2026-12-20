@@ -43,8 +43,10 @@ Agree only when every page passes. One problem on one page is a block.
 ```text
 Verdict: agree | block
 Blocks:
-- pages/<folder>/<name>.md: <the sentence or section>, <the rule or the cited file it breaks>
+- pages/<folder>/<name>.md: <the sentence or section>, <the rule or the cited file it breaks>, <the fix>
 ```
+
+The fix keeps the fact: reword it, move it or cite the right file. Ask to remove a fact only when no source states it. Reason: a page writer deleted a true fact to clear a block.
 
 ## Never
 
