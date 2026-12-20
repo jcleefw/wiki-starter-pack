@@ -43,7 +43,6 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Phase 3, step 3: write `pack/README.md`. Step 2 is in: `scripts/start-new-wiki.mjs` copies the files git tracks in `pack/`, adds the first knowledge area and `installed.md`, commits on main, then turns on the guard. `check.mjs` checks each knowledge area's `decisions.md`. On the first test-project ingest, watch whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. | Agent |
 | The guard refuses a staged path or file that holds the `USER_NAME` from `.agents/profile.local.env`, with a test. Ask the user first. | Agent |
 | Check whether the pack's and the workshop's `AGENTS.md` tell a person how to set up their personal settings in the profile. | Agent |
 | `check.mjs` warns when a knowledge area's git-ignored `held/` reaches `sources.heldWarnAt` in `wiki.config.json` (5 to start, watch it on the test project), telling the person to go through `HELD.md` or ask for help. A warning, never a block. | Agent |
@@ -53,5 +52,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Item | Owner |
 |---|---|
+| On the first test-project ingest, whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. | Builder |
+| Whether a teammate can follow `pack/README.md` alone to set up, add, ingest and ask. Test it on the first test project. | Builder |
 | On the first test-project runs, whether the same "Not in the wiki" question from `/ask` comes back. If it does, design a gaps list from those cases. | Builder |
 | Whether the defaults for the `decisions.md` warnings in `wiki.config.json`, `rowLimit` and `trimAfter`, are right. Check it against the workshop's own `decisions.md` until the pack is finished. | Builder |
