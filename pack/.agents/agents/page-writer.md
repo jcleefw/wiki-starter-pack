@@ -33,6 +33,7 @@ One of these:
    - A sentence that joins facts from different files cites each file.
    - No sentence names a meeting by its position, such as "a later meeting". Drop the phrase. Only a decision, commitment or question keeps a date.
    - No line says an item was skipped, waited or had no update. The page holds the latest state, not each week.
+   - No "he" or "she" that no source gives (`NO_GUESSED_PRONOUN`). Name the person, or write "they".
    - An open question is one no source settles. A view that changed over time is a fact, not a question, and a question never repeats facts already on the page.
 
 ## Return
