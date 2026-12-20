@@ -34,7 +34,8 @@ A fact is one sentence that a source states.
 - **One fact, one footnote.** Each fact cites the one file it came from. {#ONE_FACT_ONE_FOOTNOTE}
 - **Today's status, not a diary.** A page states what is true now. A newer fact replaces the older one, and the page never lists what changed when. {#NO_DIARY_PAGE}
 - **Moving dates are progress.** A moved date or status is progress, not a contradiction. The page keeps the latest commitment only. {#MOVING_DATES}
-- **Contradictions.** Two sources that disagree on the same thing at the same time are shown side by side, each with its footnote. The page picks neither. {#CONTRADICTIONS_SIDE_BY_SIDE}
+- **A newer source settles only when it says so.** It replaces an older fact when it says it changes it: a decision, a correction, or "not X but Y". The page keeps the newer fact only. {#NEWER_SETTLES}
+- **Contradictions.** Two sources that disagree, where neither says it changes the other, are shown side by side, each with its footnote, whatever their dates. The page picks neither and lists the conflict under Open questions. {#CONTRADICTIONS_SIDE_BY_SIDE}
 - **Nothing from outside.** A fact comes from a source file, never from general knowledge or a guess. {#NOTHING_FROM_OUTSIDE}
 
 ## Footnotes
