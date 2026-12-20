@@ -9,9 +9,8 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 | Date | Decision |
 |---|---|
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
-| 2026-12-19 | The workshop `AGENTS.md` has no ticket rules. |
 | 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |
-| 2026-12-19 | The repo root is the workshop for building the pack, with the working style loaded from `working-styles/default/`, named for no person. Reason: the user works with it while building, and a teammate must never receive workshop files. |
+| 2026-12-19 | The repo root is the workshop for building the pack. The working style loads from `working-styles/default/`. A working style, folder or file is named for what it does, never for a person. Reason: the repo is public, and nothing in it should be named for a specific user. |
 | 2026-12-19 | Two test projects besides the benchmark wiki: a synthetic client project as committed test data, and an open-source project as the messy real-world run. Reason: the first checks each part against known truth, the second checks the mess signals. |
 | 2026-12-19 | The benchmark wiki is the test bed: a real client wiki, run locally only. Its history shows a wiki that started small and matured. Reason: it proves the migration path, and its data is client data. |
 
@@ -21,9 +20,9 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 |---|---|
 | 2026-12-20 | The generator copies only the files git tracks in `pack/`, keeps symlinks as links, and makes the first commit on main before it turns on the guard. Reason: no local or private file reaches a new wiki, and the guard refuses commits on main. |
 | 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
-| 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
+| 2026-12-19 | `pack/` is copied as the root of each new wiki. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
 | 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
-| 2026-12-19 | The roles are Reader, Maintainer, Builder and Knowledge area owner. Maintainer merges the old Contributor and Power user. |
+| 2026-12-19 | The roles are Reader, Maintainer, Builder and Knowledge area owner. |
 
 ## Knowledge areas
 
@@ -34,15 +33,13 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 | 2026-12-20 | A knowledge area's `decisions.md` starts with a Topics line. An agent reads that line, then only the topic it works in, and files a new row the same way. When no topic fits, it suggests a new topic to the user. Reason: reading the whole file costs context every session. |
 | 2026-12-19 | A wiki is built from knowledge areas: a team, an epic, or the whole wiki. Each knowledge area has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. |
 | 2026-12-19 | Knowledge area folders stay flat and name their parent in `knowledge-area.json`. Reason: an epic can move to another team without moving folders or breaking links. |
-| 2026-12-19 | The seed ships one empty knowledge area folder, `knowledge-areas/<project>/`, named by the generator script, with its own index and log, so adding a knowledge area is adding a folder. Reason: "main" clashes with the git branch, and a knowledge area with its own index and log can move or retire alone. |
-| 2026-12-19 | A rule only one knowledge area needs goes in that knowledge area's `decisions.md`, not a catalog. Reason: a fix changes the machinery every knowledge area shares. |
+| 2026-12-19 | A rule only one knowledge area needs stays in that knowledge area's `decisions.md`. A catalog entry is a change made for sharing, such as a new check or fetcher, which other knowledge areas can take up. Reason: a rule for one knowledge area must never reach the others. |
 
 ## Adding sources
 
 | Date | Decision |
 |---|---|
-| 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `knowledge-areas/<knowledge-area>/held/` with its reason in `HELD.md`, and the add report names it. Reason: holds are rare, and frequent ones mean the person adding sources needs help. |
-| 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |
+| 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `knowledge-areas/<knowledge-area>/held/` with its reason in `HELD.md`, and the add report names it. Reason: an unsafe or useless source never reaches a commit, and the report shows when the person adding sources needs help. |
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its knowledge area's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
 | 2026-12-19 | A name already in a knowledge area's `sources/` is refused: `--replace` for a new version, `--name` for a different file. The add agent picks a `--name` itself, and asks before `--replace`. Reason: `--replace` overwrites, and `--name` loses nothing. |
 
@@ -68,7 +65,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
-| 2026-12-19 | A wiki starts as a pattern plus a seed and migrates to a questionnaire-built setup when it grows messy. A human makes the "too messy" call, and the agent shows the signals. Reason: setup answers come from seeing the sources. |
+| 2026-12-19 | A wiki starts from the pack's defaults. Over time evolve spots what has grown blurry and brings each case to the user with a suggestion and a question on direction. The user decides. Reason: only the user knows the direction they want. |
 | 2026-12-19 | A wiki's catalogs live in its own repo: each knowledge area has its own, and a shared catalog sits over several knowledge areas, such as an organization's teams or one team's projects. A wiki never fetches from the starter repo, so `wiki.config.json` has no pointer to it. |
 | 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a knowledge area may opt out by a decision row with a reason, which check lists) or optional (only knowledge areas that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later knowledge areas. |
 | 2026-12-19 | `evolve` ships in `pack/` and runs inside the wiki, reading only that wiki's catalogs. Reason: running it from the starter repo would load the workshop rules. |
@@ -84,5 +81,5 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 | 2026-12-20 | `check.mjs` reports `MAP_STALE` for a path in `AGENTS.md` that does not exist. Reason: only a structural change can break the map, and the check catches it before the commit. |
 | 2026-12-20 | The guard refuses every commit while `USER_TYPE` is `reader`. A missing profile does not block. Reason: a git hook binds every harness and person, and prose binds only the agent. |
 | 2026-12-19 | Violations are counted from check hits and offline session analysis, never from the agent's own report, in a machine log per rule ID. People see only a count table at trim time. Reason: self-reported gates and prose rules failed in every session analysis. |
-| 2026-12-19 | A recurring behaviour graduates into a check that refuses. Self-reported gates become independent ones, and key checks also run in the git pre-commit hook. |
-| 2026-12-19 | Length stays a warning: a decision row over 300 characters may need it. Diary style blocks: dated narration, "said/confirmed" history or several dates in one row or status line. Reason: length can carry facts, diary style never helps a reader. |
+| 2026-12-19 | A behaviour that keeps going wrong becomes a check that refuses. A check the agent reports on itself becomes one a script runs, and key checks also run in the git pre-commit hook. |
+| 2026-12-19 | Length stays a warning, because a decision row may need more than 300 characters. Diary style is refused: dated narration, "said/confirmed" history, or several dates in one row or status line. Reason: length can carry facts, but diary style never helps a reader. |
