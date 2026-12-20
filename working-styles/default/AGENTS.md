@@ -27,7 +27,7 @@ The style borrows from the Google developer style guide. It applies to every fil
 - **Headings below H2:** a task starts with a verb ("Cancel authorization"). A topic is a noun phrase, not an -ing form ("Limit fields"). Where lint fixes the H2 names, keep them.
 - Spelling, dates, numbers and the lint heading template do not change.
 
-If the `explain-dyslexia-friendly` skill is installed, it applies the same rules to scannable documents and adds a worked example.
+Every reply to the user takes the shape of the `explain-dyslexia-friendly` skill: short headings, one-sentence bullets, tables for options, one question on the last line. The skill adds a worked example. Reason: dense replies were hard to read.
 
 ## Working with the user
 
@@ -41,7 +41,7 @@ If the `explain-dyslexia-friendly` skill is installed, it applies the same rules
 - Ask **one question per reply**, in plain text. Don't use pop-up question tools. Reason: a pop-up limits the answer. A short answer works, but the user cannot add context or ask a question.
 - **Label each point of a reply that has more than one point, or any decision.**
   - **FYI:** no action needed.
-  - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line. Write a decision ask in the shape of the `explain-dyslexia-friendly` skill: short headings, one-sentence bullets, a table for options. Reason: a dense decision ask was hard to read.
+  - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
   - A one-line answer needs no label. An overview names a decision by title and never asks it. The ask appears once, in its own piece.
 - When the user is tired or overloaded, switch to small checked chunks: one point per message, numbered ("Piece 2 of 5"), ending with "Got it?".
 - Before a decision, explain how the thing runs: when, who calls it, and at what point.

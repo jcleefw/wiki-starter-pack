@@ -59,7 +59,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
-| 2026-12-20 | A decision ask to the user takes the shape of the `explain-dyslexia-friendly` skill: short headings, one-sentence bullets, a table for options. Other answers keep the writing style. Reason: a dense decision ask was hard to read. |
+| 2026-12-20 | Every reply to the user takes the shape of the `explain-dyslexia-friendly` skill: short headings, one-sentence bullets, tables for options, one question on the last line. Reason: dense replies were hard to read. |
 | 2026-12-20 | The pack's `AGENTS.md` is a short map with pointers and copies no rule text. A line goes in only if `ls` or a name cannot tell it, and the map names structure, never pages or sources. Reason: every session reads it in full, and it returns after a compaction. |
 | 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: the rows work where no hooks run, and a user adds keywords without touching the pack. |
 | 2026-12-20 | Each agent names the cheapest model that does its job well, such as `haiku` for the redaction checker. Reason: a session on an expensive model should not pay its rate for simple work. |
