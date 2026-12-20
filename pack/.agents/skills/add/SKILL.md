@@ -37,4 +37,4 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 
 - Commit by hand. `add.mjs finish` is the only commit.
 - Read or quote a removed value back to the user.
-- Edit a source after finish has committed it. A new version comes through add again.
+- Edit a source by hand after finish has committed it. A source that keeps changing, such as a live document, is updated in place: add it again with `--replace`.

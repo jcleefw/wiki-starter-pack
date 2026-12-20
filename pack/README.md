@@ -61,7 +61,7 @@ Every change reaches `main` by pull request. The guard refuses a commit on `main
 3. Tell the agent where the file came from, such as a link, if you know it.
 4. Read the report. It says what was removed, by kind, never the values.
 
-A source is never edited after it is added. For a new version, add it again. The agent asks before it replaces the old one.
+By default a source does not change after it is added. A source that keeps changing, such as a live document like a page in an online docs tool, is updated in place: add it again, and the agent replaces the old copy after asking you. The next ingest reads the change.
 
 ## Held sources
 
