@@ -59,6 +59,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The agent never asks to push after a commit. The user says when to push. Reason: a push ask after every commit was noise. |
 | 2026-12-20 | Replies to the user take the `explain-dyslexia-friendly` shape: sections under headings, one-sentence bullets, tables for options. A heading says what its section tells the user. Rejected: compact prose lines, and Google style, whose paragraphs hold too many words. |
 | 2026-12-20 | The pack's `AGENTS.md` is a short map with pointers and copies no rule text. A line goes in only if `ls` or a name cannot tell it, and the map names structure, never pages or sources. Reason: every session reads it in full, and it returns after a compaction. |
 | 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: the rows work where no hooks run, and a user adds keywords without touching the pack. |

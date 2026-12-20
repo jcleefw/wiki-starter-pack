@@ -60,7 +60,7 @@ No script can check these. They come from repeated corrections found in session 
 - **Recommend, then act when sure.** Every question carries your recommendation. When your forecast of the answer is confident (the user answered the same way before, or a decision row settles it), do it and report. Ask only when the forecast is uncertain, a row conflicts, or the action is hard to reverse or leaves the repo. {#RECOMMEND_THEN_ACT}
 - **Weigh value first.** Skip cheap extra work on low-value content. {#WEIGH_VALUE}
 - **Closed stays closed.** Never reopen an item the user closed. A row the user removes from `status.md` is closed, and you do not add it back. Reason: the user removes rows by hand because they are not the user's concern. {#CLOSED_STAYS_CLOSED}
-- **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, changes in outside tools, pushes, closes and deletes. {#NO_CHECKPOINT_GATE}
+- **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, changes in outside tools, pushes, closes and deletes. Never ask to push after a commit: push only when the user says so. {#NO_CHECKPOINT_GATE}
 - **A long scan or report runs in a separate agent only when the user asks for it.** The agent writes a report and the main thread passes on the result. {#SUBAGENT_ON_ASK}
 - **Lead with what matters.** With several findings, start with the high-severity ones. {#LEAD_WITH_SEVERE}
 - **Review means findings.** When asked to review, return findings. Do not interview the user. {#REVIEW_FINDINGS}
