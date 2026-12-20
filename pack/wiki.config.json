@@ -2,6 +2,7 @@
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
   "subjectKind": "subject",
   "decisions": { "rowLimit": 100, "trimAfter": 30 },
+  "sources": { "heldWarnAt": 5 },
   "keywords": {
     "discuss": "Start a discussion. Approving an item only queues it. Change no file until the user says \"go\".",
     "proof": "Show the evidence: quote the file and line. Change no file this turn."

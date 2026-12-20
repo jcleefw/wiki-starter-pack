@@ -62,6 +62,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   subjectKind: 'subject',
   // check.mjs warns when a knowledge area's decisions.md reaches rowLimit rows, or gains trimAfter rows since its last trim.
   decisions: Object.freeze({ rowLimit: 100, trimAfter: 30 }),
+  // check.mjs warns when a knowledge area's git-ignored held/ folder holds heldWarnAt sources or more.
+  sources: Object.freeze({ heldWarnAt: 5 }),
   // Words a user starts a message with, and what the agent does. scripts/keywords.mjs acts on them.
   keywords: Object.freeze({
     discuss: 'Start a discussion. Approving an item only queues it. Change no file until the user says "go".',
@@ -95,6 +97,8 @@ export function configProblems(config) {
     const v = isPlainObject(config.decisions) ? config.decisions[key] : undefined;
     if (!Number.isInteger(v) || v < 1) problems.push(`decisions.${key} must be a whole number above 0`);
   }
+  const held = isPlainObject(config.sources) ? config.sources.heldWarnAt : undefined;
+  if (!Number.isInteger(held) || held < 1) problems.push('sources.heldWarnAt must be a whole number above 0');
   if (!isPlainObject(config.keywords) || Object.values(config.keywords).some((v) => typeof v !== 'string' || !v.trim())) {
     problems.push('keywords must map each word to a non-empty string');
   }

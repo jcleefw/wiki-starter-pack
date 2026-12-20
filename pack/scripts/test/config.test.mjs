@@ -65,3 +65,9 @@ test('config: decisions.trimAfter defaults to 30, survives a project that sets o
   assert.equal(loadConfig(wikiWith('{ "decisions": { "trimAfter": 40 } }')).decisions.trimAfter, 40);
   assert.throws(() => loadConfig(wikiWith('{ "decisions": { "trimAfter": 0 } }')), /decisions\.trimAfter/);
 });
+
+test('config: sources.heldWarnAt defaults to 5, a bad one throws', () => {
+  assert.equal(loadConfig(wikiWith()).sources.heldWarnAt, 5);
+  assert.equal(loadConfig(wikiWith('{ "sources": { "heldWarnAt": 8 } }')).sources.heldWarnAt, 8);
+  assert.throws(() => loadConfig(wikiWith('{ "sources": { "heldWarnAt": 0 } }')), /sources\.heldWarnAt/);
+});

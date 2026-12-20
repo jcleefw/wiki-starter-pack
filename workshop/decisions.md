@@ -39,6 +39,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | `check.mjs` warns `HELD_GROWING` when a knowledge area's git-ignored `held/` holds `sources.heldWarnAt` sources (5 by default in `wiki.config.json`), telling the person to go through `HELD.md` or ask for help. Never a block. Reason: git cannot see `held/`, so nothing else notices it grow. |
 | 2026-12-20 | By default a source does not change after it is added. A source that keeps changing, such as a live document in an online docs tool, is updated in place with `add --replace`, never by hand. Reason: one file per source keeps ingest from rereading copies, and redaction runs on every version. |
 | 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `knowledge-areas/<knowledge-area>/held/` with its reason in `HELD.md`, and the add report names it. Reason: an unsafe or useless source never reaches a commit, and the report shows when the person adding sources needs help. |
 | 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its knowledge area's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |

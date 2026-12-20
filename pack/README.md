@@ -72,7 +72,7 @@ When the report says a file was held, choose one:
 - **Fix it:** edit your original file to remove what the reason names, then add it again.
 - **Leave it out:** delete the copy in `held/` and its line in `HELD.md`.
 
-If files are held often, ask the wiki's Builder for help. Holds should be rare.
+If files are held often, ask the wiki's Builder for help. Holds should be rare. `node scripts/check.mjs` warns `HELD_GROWING` when a knowledge area's `held/` reaches `sources.heldWarnAt` in `wiki.config.json`, 5 by default.
 
 ## Ask a question
 

@@ -249,8 +249,17 @@ export function checkMap(root = DEFAULT_ROOT) {
 }
 
 // Runs every check and returns the findings, sorted by file and line.
+// held/ is git-ignored, so only this check sees it grow. A warning, never a block.
+function checkHeld(add, root, heldDir, heldWarnAt) {
+  if (!fs.existsSync(heldDir)) return;
+  const held = walk(heldDir).filter((f) => path.basename(f) !== 'HELD.md' && path.basename(f) !== '.gitkeep');
+  if (held.length < heldWarnAt) return;
+  const rel = toPosix(path.relative(root, path.join(heldDir, 'HELD.md')));
+  add('HELD_GROWING', rel, 1, `${held.length} sources are held, the limit is sources.heldWarnAt (${heldWarnAt}). Go through HELD.md: fix and add each one again, or delete its copy and its line. Ask for help if you are unsure.`, true);
+}
+
 export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
-  const { timestamps: { format }, decisions: { rowLimit, trimAfter } } = loadConfig(root);
+  const { timestamps: { format }, decisions: { rowLimit, trimAfter }, sources: { heldWarnAt } } = loadConfig(root);
   const findings = knowledgeArea ? [] : checkMap(root);
   const add = (code, file, line, message, warn = false) => findings.push({ code, file, line, message, ...(warn && { warn }) });
   for (const name of knowledgeAreasOf(root, knowledgeArea)) {
@@ -262,6 +271,7 @@ export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
       checkLinks(add, rel, file, proseLines(readText(file)), 1);
     }
     checkSources(add, root, path.join(knowledgeAreaRoot, 'sources'), format);
+    checkHeld(add, root, path.join(knowledgeAreaRoot, 'held'), heldWarnAt);
     const decisions = path.join(knowledgeAreaRoot, DECISIONS_FILE);
     if (fs.existsSync(decisions)) {
       const rel = toPosix(path.relative(root, decisions));

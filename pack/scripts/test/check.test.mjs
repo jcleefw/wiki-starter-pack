@@ -246,3 +246,16 @@ test('decisions.md: outside git there is no trim count', () => {
   fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "decisions": { "rowLimit": 100, "trimAfter": 1 } }');
   assert.deepEqual(withCode(root, 'DECISIONS_TRIM'), []);
 });
+
+test('held: reaching sources.heldWarnAt is a warning, and HELD.md is not counted', () => {
+  const files = { 'held/HELD.md': '- a.md: a key\n' };
+  for (const n of ['a', 'b', 'c', 'd']) files[`held/${n}.md`] = 'x\n';
+  let root = makeWiki(files);
+  assert.deepEqual(codes(root), []);
+  root = makeWiki({ ...files, 'held/e.md': 'x\n' });
+  const f = checkWiki({ root });
+  assert.equal(f.length, 1);
+  assert.equal(f[0].code, 'HELD_GROWING');
+  assert.equal(f[0].warn, true);
+  assert.equal(f[0].file, 'knowledge-areas/demo/held/HELD.md');
+});
