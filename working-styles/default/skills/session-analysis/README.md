@@ -1,6 +1,6 @@
 # Session analysis
 
-Turn Claude Code conversations into evidence for how the agent works in this wiki: rule breaks, corrections and token use.
+Turn Claude Code conversations into evidence for working-style learnings.
 
 ## Parts
 
@@ -50,6 +50,8 @@ python3 -I export_sessions.py <out_dir> <file.jsonl> [<file.jsonl> ...]
 
 ## Model split
 
+First used in analysis 2 (2026-11-28).
+
 | Part of the task | Model | Why |
 |---|---|---|
 | Token table, export, ledger | None (scripts) | Mechanical |
@@ -62,6 +64,8 @@ python3 -I export_sessions.py <out_dir> <file.jsonl> [<file.jsonl> ...]
 - Not shown: whether Sonnet alone would find as many corrections as Opus.
 
 ## Finding corrections
+
+Learned in analysis 2 (2026-11-28). The keyword script was not built. Its test failed.
 
 | Method | Found, large session (43 corrections) |
 |---|---|

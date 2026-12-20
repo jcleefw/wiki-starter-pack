@@ -23,7 +23,7 @@ Sessions exported as markdown with `export_sessions.py` (user and assistant text
 
 ## Task
 
-Find out what to improve in how the agent works. Faults and corrections are evidence for improvements. They are not the result. Gaps the agent missed (an unrecorded decision, a missing rule) are one input among several. Name the rule ID of each rule that was broken.
+Find out what to improve in how the agent works. Faults and corrections are evidence for improvements. They are not the result. Gaps the agent missed (an unrecorded decision, a missing rule) are one input among several.
 
 1. **Timeline.** List the key decisions and direction changes, each with a date.
 2. **Corrections.** Find every place the user corrected or redirected the agent. Say what the agent did, what the user wanted, and the cause.
@@ -32,7 +32,10 @@ Find out what to improve in how the agent works. Faults and corrections are evid
 5. **Rule candidates.** Suggest rules that would have prevented each failure.
 6. **Audit examples.** Pick 10–20 turns that make good labelled examples of a bad step, with the expected behaviour.
 7. **Decision audit.** List every decision the user made in the session (a choice, with a reason). For each, say whether the repo's decision record (`decisions.md` or its equivalent) holds it, quoting the row. A decision not recorded is a finding. Say "not shown" when the export lacks the evidence.
-8. **Improvements.** Rank what to change in the setup, most valuable first. One row each: the change (rule, script, hook, template, skill or agent prompt), the failures it prevents (finding ids), whether it already exists or was proposed in an earlier analysis and not built, and the cost to build. Then read the repo's decision record (topic tables for checks, enforcement and working style) and add two columns: the past decision row that supports or blocks it (quote it), and a forecast of the user's answer (yes, no, wait) with the reason. Drop or merge a change that a past row already rejected, and say which row. Merge repeats across findings into one row. This is the main result: lead the summary with it.
+8. **Loop audit.** For each correction, say whether the agent ran all four steps afterwards: judge (new or repeat), fix, enforce (a check proposed for a repeat, a rule written for a new one), record (decision or follow-up). A skipped step is a finding, whatever step the user started at.
+9. **Improvements.** Rank what to change in the setup, most valuable first. One row each: the change (rule, script, hook, template, skill or agent prompt), the failures it prevents (finding ids), whether it already exists or was proposed in an earlier analysis and not built, and the cost to build. Then read the repo's decision record (topic tables for checks, enforcement and working style) and add two columns: the past decision row that supports or blocks it (quote it), and a forecast of the user's answer (yes, no, wait) with the reason. Drop or merge a change that a past row already rejected, and say which row. Merge repeats across findings into one row. This is the main result: lead the summary with it.
+
+10. **Repair count.** For each session, count the user turns that run `/what-are-you-suggesting` or ask what a term means ("what is X", "what does X mean"). Report the numbers. They show whether the Terms rule in the repo works.
 
 ## Output rules
 
