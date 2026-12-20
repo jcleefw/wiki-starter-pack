@@ -51,6 +51,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | At the block limit, an ingest can finish and write its open blocks to a follow-ups file, and a merge into main is refused while rows stay open. It is a pack extension behind a flag, off by default. Reason: nobody watches an ingest run. |
 | 2026-12-20 | A page names a person every time, never a pronoun, "they" included. Reason: test pages guessed pronouns the sources never gave, and a name stays clear when a sentence is read alone. |
 | 2026-12-20 | The writer's mistakes are caught before review: `ingest.mjs footnotes` names a meeting placed by position, and the page writer checks its own pages against a short list. Reason: in the test run the writer broke rules it had, and reviews missed them. |
 | 2026-12-20 | The fact finder tags each fact as a decision, commitment, question or statement, and only the first three keep their date on the page. Reason: in the test runs, writers could not tell a decision from a statement, and dates on statements caused most blocks. |
