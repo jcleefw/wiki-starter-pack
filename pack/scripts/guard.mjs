@@ -9,7 +9,7 @@
 // It refuses:
 //   BRANCH_MAIN          a commit on main or master. Changes reach main by pull request.
 //   PAGE_OUTSIDE_INGEST  a staged page, index.md, log.md or ingested.json while no ingest
-//                        of that scope runs. Only the running ingest writes pages.
+//                        of that knowledge area runs. Only the running ingest writes pages.
 //   SOURCE_PATTERN       a staged source that still holds a format the add patterns remove.
 //   READER_COMMIT        any commit while USER_TYPE in the profile is reader. A missing profile does not block.
 //   MAP_STALE            a path in AGENTS.md that does not exist, on every commit.
@@ -29,10 +29,10 @@ import { LOCK_FILE, STATE_FILE } from './ingest.mjs';
 export const HOOKS_DIR = '.githooks';
 const MAIN_BRANCHES = ['main', 'master'];
 
-// scopes/<scope>/<rest> -> { scope, rest }, or null for a file outside the scopes.
-function inScope(file) {
-  const m = file.match(/^scopes\/([^/]+)\/(.+)$/);
-  return m ? { scope: m[1], rest: m[2] } : null;
+// knowledge-areas/<knowledge-area>/<rest> -> { knowledgeArea, rest }, or null for a file outside the knowledge areas.
+function inKnowledgeArea(file) {
+  const m = file.match(/^knowledge-areas\/([^/]+)\/(.+)$/);
+  return m ? { knowledgeArea: m[1], rest: m[2] } : null;
 }
 
 const ingestOwned = (rest) => rest.startsWith('pages/') || ['index.md', 'log.md', STATE_FILE].includes(rest);
@@ -50,14 +50,14 @@ export function guardFindings({ root = DEFAULT_ROOT, staged, branch }) {
   if (readProfile(root).USER_TYPE === 'reader') add('READER_COMMIT', '', 0, 'a reader commits nothing: keep the change local, or ask a maintainer');
   out.push(...checkMap(root));
 
-  const scopes = new Set();
+  const knowledgeAreas = new Set();
   for (const file of staged) {
-    const where = inScope(file);
+    const where = inKnowledgeArea(file);
     if (!where) continue;
-    scopes.add(where.scope);
+    knowledgeAreas.add(where.knowledgeArea);
     const full = path.join(root, file);
-    if (ingestOwned(where.rest) && !fs.existsSync(path.join(root, 'scopes', where.scope, LOCK_FILE))) {
-      add('PAGE_OUTSIDE_INGEST', file, 0, `only a running ingest commits this file: run the ingest step for scope "${where.scope}"`);
+    if (ingestOwned(where.rest) && !fs.existsSync(path.join(root, 'knowledge-areas', where.knowledgeArea, LOCK_FILE))) {
+      add('PAGE_OUTSIDE_INGEST', file, 0, `only a running ingest commits this file: run the ingest step for knowledge area "${where.knowledgeArea}"`);
     }
     if (where.rest.startsWith('sources/') && fs.existsSync(full) && isText(full)) {
       for (const hit of redact(fs.readFileSync(full, 'utf8')).hits) {
@@ -67,8 +67,8 @@ export function guardFindings({ root = DEFAULT_ROOT, staged, branch }) {
   }
 
   const stagedSet = new Set(staged);
-  for (const scope of [...scopes].filter((s) => fs.existsSync(path.join(root, 'scopes', s, 'scope.json')))) {
-    for (const f of checkWiki({ root, scope })) if (stagedSet.has(f.file)) out.push(f);
+  for (const knowledgeArea of [...knowledgeAreas].filter((s) => fs.existsSync(path.join(root, 'knowledge-areas', s, 'knowledge-area.json')))) {
+    for (const f of checkWiki({ root, knowledgeArea })) if (stagedSet.has(f.file)) out.push(f);
   }
   return out;
 }

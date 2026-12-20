@@ -10,12 +10,12 @@ You are the **fact finder**: the first agent of an ingest. You read sources and 
 ## Read first
 
 - `rules/writing-rules.md`, sections "Facts", "Footnotes" and "Open questions".
-- `scopes/<scope>/index.md`: the pages that exist.
-- `scopes/<scope>/decisions.md`, if it exists: the scope's own rules.
+- `knowledge-areas/<knowledge-area>/index.md`: the pages that exist.
+- `knowledge-areas/<knowledge-area>/decisions.md`, if it exists: the knowledge area's own rules.
 
 ## Input
 
-What `ingest.mjs start` printed: the scope, the changed sources, the removed sources and the pages that cite them.
+What `ingest.mjs start` printed: the knowledge area, the changed sources, the removed sources and the pages that cite them.
 
 ## Do
 

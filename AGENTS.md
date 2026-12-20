@@ -8,7 +8,7 @@ Read `working-styles/default/AGENTS.md` before anything else. It holds how the u
 
 ## Goal
 
-The pack starts a client-project wiki small: a pattern doc and a seed, ingest first. When the wiki gets messy or its scope changes, the user runs `evolve`, which adds fixes from the catalog. Decisions and their reasons are in `workshop/decisions.md`.
+The pack starts a client-project wiki small: a pattern doc and a seed, ingest first. When the wiki gets messy or its knowledge areas change, the user runs `evolve`, which adds fixes from the catalog. Decisions and their reasons are in `workshop/decisions.md`.
 
 ## Where things live
 

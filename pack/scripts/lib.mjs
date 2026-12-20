@@ -1,4 +1,4 @@
-// Shared helpers for the wiki scripts: errors, git, scopes, config, timestamps, front matter and footnotes.
+// Shared helpers for the wiki scripts: errors, git, knowledge areas, config, timestamps, front matter and footnotes.
 // No dependencies: Node built-ins only.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,9 +28,9 @@ export function walk(dir, skip = new Set(['.git', 'node_modules'])) {
   return out.sort();
 }
 
-// ---------- Errors, git and scopes ----------
+// ---------- Errors, git and knowledge areas ----------
 
-export const SCOPE_NAME = /^[a-z0-9][a-z0-9-]*$/;
+export const KNOWLEDGE_AREA_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
 // An error a script prints as one line, without a stack trace.
 export function fail(message) {
@@ -46,11 +46,11 @@ export function git(root, args) {
   return r.stdout;
 }
 
-// The folder of a scope. Refuses a bad name or a scope without scope.json.
-export function scopeDir(root, scope) {
-  if (!SCOPE_NAME.test(scope || '')) fail(`scope name "${scope}" must be lower case letters, digits and dashes`);
-  const dir = path.join(root, 'scopes', scope);
-  if (!fs.existsSync(path.join(dir, 'scope.json'))) fail(`no scope "${scope}": scopes/${scope}/scope.json is missing`);
+// The folder of a knowledge area. Refuses a bad name or a knowledge area without knowledge-area.json.
+export function knowledgeAreaDir(root, knowledgeArea) {
+  if (!KNOWLEDGE_AREA_NAME.test(knowledgeArea || '')) fail(`knowledge area name "${knowledgeArea}" must be lower case letters, digits and dashes`);
+  const dir = path.join(root, 'knowledge-areas', knowledgeArea);
+  if (!fs.existsSync(path.join(dir, 'knowledge-area.json'))) fail(`no knowledge area "${knowledgeArea}": knowledge-areas/${knowledgeArea}/knowledge-area.json is missing`);
   return dir;
 }
 

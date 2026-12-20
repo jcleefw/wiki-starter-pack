@@ -9,7 +9,7 @@ The script finds the problems. You explain them. Run every command from the wiki
 
 ## Steps
 
-1. Run `node scripts/check.mjs`, or `node scripts/check.mjs --scope <scope>` when the user names one.
+1. Run `node scripts/check.mjs`, or `node scripts/check.mjs --knowledge-area <knowledge-area>` when the user names one.
 2. If it prints `check: clean`, say so. Stop.
 3. Group the findings by file. For each, say in plain words what is wrong and who fixes it:
    - **A page, `index.md` or `log.md`:** only an ingest run changes these. If no source changed, the ingest skill's fix run fixes them. Tell the user which page and which rule.

@@ -1,29 +1,29 @@
 ---
 name: ingest
-description: "Turn the sources that changed since the last ingest into page changes, reviewed and committed in one run. Also fixes pages when no source changed. Use when the user says \"ingest\", \"ingest <scope>\" or \"fix <page>\"."
+description: "Turn the sources that changed since the last ingest into page changes, reviewed and committed in one run. Also fixes pages when no source changed. Use when the user says \"ingest\", \"ingest <knowledge-area>\" or \"fix <page>\"."
 ---
 
 # /ingest
 
-Updates one scope's pages from its changed sources. The script takes the lock, lists the sources and commits. The agents find facts, write pages and review them. Run every command from the wiki root.
+Updates one knowledge area's pages from its changed sources. The script takes the lock, lists the sources and commits. The agents find facts, write pages and review them. Run every command from the wiki root.
 
 ## Input
 
-- **Scope:** the one the user names. With one scope in `scopes/`, use it. With several and none named, ask which.
+- **Knowledge area:** the one the user names. With one knowledge area in `knowledge-areas/`, use it. With several and none named, ask which.
 
 ## Steps
 
-1. If the current branch is `main` or `master`, create a branch: `git switch -c ingest/<scope>`. The guard refuses commits there.
-2. Run `node scripts/ingest.mjs start --scope <scope>`.
+1. If the current branch is `main` or `master`, create a branch: `git switch -c ingest/<knowledge-area>`. The guard refuses commits there.
+2. Run `node scripts/ingest.mjs start --knowledge-area <knowledge-area>`.
    - **Nothing changed:** tell the user. Stop.
    - **Refused:** show the message. Stop.
 3. Give the fact finder what start printed.
 4. If the fact finder found no facts and nothing to remove, go to step 7.
 5. Give the page writer the fact finder's report and the start time.
-6. Run the reviewer on the scope.
+6. Run the reviewer on the knowledge area.
    - **Block:** give the page writer the blocks, then run the reviewer again.
    - After three blocks in a row, stop and tell the user. The lock stays until finish or `ingest.mjs stop`.
-7. Run `node scripts/ingest.mjs finish --scope <scope> --summary "<one line: what the pages gained>"`.
+7. Run `node scripts/ingest.mjs finish --knowledge-area <knowledge-area> --summary "<one line: what the pages gained>"`.
    - **Check problems:** give the page writer the findings, then go back to step 6.
    - **Commit refused:** show the guard's message. Stop.
 8. Report to the user, as in "Report".
@@ -33,7 +33,7 @@ Updates one scope's pages from its changed sources. The script takes the lock, l
 When pages need a fix and no source changed, such as a check finding or a changed writing rule:
 
 1. Branch off `main` or `master` as in step 1.
-2. Run `node scripts/ingest.mjs start --scope <scope> --fix`.
+2. Run `node scripts/ingest.mjs start --knowledge-area <knowledge-area> --fix`.
 3. Give the page writer the pages and what to fix: the check findings, or the rule.
 4. Continue from step 6, with a summary that names the fix.
 

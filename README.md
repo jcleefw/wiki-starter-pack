@@ -6,11 +6,11 @@ A starter pack for a project wiki that AI agents keep up to date. Agents read th
 
 A new wiki starts small and grows its setup only when it needs to.
 
-1. **Start.** A script copies the pack into a new repo: a pattern doc, a seed setup and one scope folder.
+1. **Start.** A script copies the pack into a new repo: a pattern doc, a seed setup and one knowledge area folder.
 2. **Ingest.** Agents read the sources and write the pages. Every fact cites its source.
-3. **Evolve.** When the wiki gets messy or its scope changes, you run `evolve`. It shows what looks wrong and suggests tested fixes from a shared catalog. You choose which fixes to apply.
+3. **Evolve.** When the wiki gets messy or its knowledge areas change, you run `evolve`. It shows what looks wrong and suggests tested fixes from a shared catalog. You choose which fixes to apply.
 
-A scope is a team, an epic or the whole wiki. Each scope has its own sources, pages and decisions.
+A knowledge area is a team, an epic or the whole wiki. Each knowledge area has its own sources, pages and decisions.
 
 ## Status
 

@@ -4,9 +4,10 @@ Every session in this wiki reads this file. It holds only what a folder listing 
 
 ## Where things live
 
-- Each area of knowledge is a scope in `scopes/<scope>/`: raw files in `scopes/<scope>/sources/`, the wiki in `scopes/<scope>/pages/`.
+- Each knowledge area is a folder in `knowledge-areas/<knowledge-area>/`: raw files in `knowledge-areas/<knowledge-area>/sources/`, the wiki in `knowledge-areas/<knowledge-area>/pages/`.
+- The user may say "area" for a knowledge area. When it is unclear which they mean, ask.
 - How pages are written: `rules/writing-rules.md`. What the add step removes from a source: `rules/redaction.md`.
-- Scripts write each scope's `index.md`, `log.md` and `ingested.json`. Never edit them by hand.
+- Scripts write each knowledge area's `index.md`, `log.md` and `ingested.json`. Never edit them by hand.
 
 ## Skills
 
@@ -15,9 +16,9 @@ Every session in this wiki reads this file. It holds only what a folder listing 
 
 ## Rules
 
-- Before working in a scope, read its `scopes/<scope>/decisions.md`. Its rules add to the defaults.
+- Before working in a knowledge area, read its `knowledge-areas/<knowledge-area>/decisions.md`. Its rules add to the defaults.
 - Your user type is `USER_TYPE` in `.agents/profile.local.env`. A reader commits nothing.
-- Never edit a file in `scopes/<scope>/sources/`. A new version goes through the add skill with `--replace`.
+- Never edit a file in `knowledge-areas/<knowledge-area>/sources/`. A new version goes through the add skill with `--replace`.
 - Never commit with `--no-verify`. When the guard refuses a commit, fix what it names.
 - Stage files by name, never `git add -A`.
 - The guard refuses commits on main and page changes outside an ingest. Its message says what to do.

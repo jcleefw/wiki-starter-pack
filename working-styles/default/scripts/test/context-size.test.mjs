@@ -91,7 +91,7 @@ test('breakPointLine: a reader keeps the handoff uncommitted', () => {
     assert.match(breakPointLine('go', t), /status\.md.*stays uncommitted/);
     assert.doesNotMatch(breakPointLine('go', t), /workshop\/decisions/);
   }
-  for (const t of ['builder', 'maintainer', 'scope-owner', undefined]) assert.match(breakPointLine('go', t), /workshop\/decisions/);
+  for (const t of ['builder', 'maintainer', 'knowledge-area-owner', undefined]) assert.match(breakPointLine('go', t), /workshop\/decisions/);
 });
 
 test('safeFacts: a reader leaves out the status.md fact', () => {

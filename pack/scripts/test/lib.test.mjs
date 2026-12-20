@@ -90,7 +90,7 @@ test('footnotes: examples inside a code fence are skipped', () => {
 
 test('footnotes: a target is one relative path and nothing else', () => {
   assert.equal(isPathTarget('sources/meeting-notes-2026-03-02.md'), true);
-  assert.equal(isPathTarget('../other-scope/sources/a.md'), false);
+  assert.equal(isPathTarget('../other-knowledge-area/sources/a.md'), false);
   assert.equal(isPathTarget('sources/a.md, 2026-03-02'), false);
   assert.equal(isPathTarget('[notes](sources/a.md)'), false);
   assert.equal(isPathTarget('https://example.com/a.md'), false);

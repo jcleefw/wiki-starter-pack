@@ -23,7 +23,7 @@ test('set: saves a valid answer, refuses a bad one, and "skip" counts as answere
   assert.equal(setAnswer(root, 'TIMEZONE', 'Asia/Singapore').ok, true);
   const bad = setAnswer(root, 'USER_TYPE', 'admin');
   assert.equal(bad.ok, false);
-  assert.match(bad.error, /reader, maintainer, builder, scope-owner/);
+  assert.match(bad.error, /reader, maintainer, builder, knowledge-area-owner/);
   assert.equal(setAnswer(root, 'USER_NAME', 'skip').ok, true);
   assert.deepEqual(readProfile(root), { TIMEZONE: 'Asia/Singapore', USER_NAME: 'skipped' });
   assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE']);
@@ -48,12 +48,12 @@ test('timeZoneOf: the profile first, else the machine', () => {
 test('add start writes the added time in the profile time zone', () => {
   const root = tmp();
   fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }');
-  fs.mkdirSync(path.join(root, 'scopes', 'demo'), { recursive: true });
-  fs.writeFileSync(path.join(root, 'scopes', 'demo', 'scope.json'), '{ "name": "demo" }\n');
+  fs.mkdirSync(path.join(root, 'knowledge-areas', 'demo'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'knowledge-areas', 'demo', 'knowledge-area.json'), '{ "name": "demo" }\n');
   setAnswer(root, 'TIMEZONE', 'Pacific/Auckland');
   const file = path.join(tmp(), 'notes.md');
   fs.writeFileSync(file, 'Notes.\n');
-  const r = addStart({ root, file, scope: 'demo', now: new Date(Date.UTC(2026, 2, 2, 23, 5)) });
+  const r = addStart({ root, file, knowledgeArea: 'demo', now: new Date(Date.UTC(2026, 2, 2, 23, 5)) });
   assert.match(fs.readFileSync(path.join(root, r.path), 'utf8'), /^added: "?2026-03-03 12:05"?$/m);
 });
 

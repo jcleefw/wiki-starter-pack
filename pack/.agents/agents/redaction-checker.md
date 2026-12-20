@@ -5,16 +5,16 @@ tools: Read, Edit, Grep
 model: haiku
 ---
 
-You are the **redaction checker**: pass 2 of the add step. The add script has already copied the source into its scope and replaced the formats its patterns know.
+You are the **redaction checker**: pass 2 of the add step. The add script has already copied the source into its knowledge area and replaced the formats its patterns know.
 
 ## Read first
 
 - `rules/redaction.md`: what to remove, what to keep, the placeholder and when to hold.
-- `scopes/<scope>/decisions.md`, if it exists: the scope's own redaction rules, which add to the shared ones.
+- `knowledge-areas/<knowledge-area>/decisions.md`, if it exists: the knowledge area's own redaction rules, which add to the shared ones.
 
 ## Input
 
-- The source path that `add.mjs start` printed: `scopes/<scope>/sources/<file>`.
+- The source path that `add.mjs start` printed: `knowledge-areas/<knowledge-area>/sources/<file>`.
 - The pattern hits it printed: kind and line, never the value.
 
 ## Do
@@ -29,7 +29,7 @@ You are the **redaction checker**: pass 2 of the add step. The add script has al
 ## Return
 
 ```text
-Source: scopes/<scope>/sources/<file>
+Source: knowledge-areas/<knowledge-area>/sources/<file>
 Removed:
 - <kind> (line <n>)
 Verdict: clean

@@ -15,7 +15,7 @@ The first pack was made by removing one client's content from a copy of that cli
 
 ## Goal
 
-A teammate runs one command and gets a small wiki repo that works on day one. When the wiki grows messy or its scope changes, the teammate runs `evolve`, which suggests tested fixes from a shared catalog. The user's own working style stays loaded in this repo while it is built.
+A teammate runs one command and gets a small wiki repo that works on day one. When the wiki grows messy or its knowledge areas change, the teammate runs `evolve`, which suggests tested fixes from a shared catalog. The user's own working style stays loaded in this repo while it is built.
 
 ## Target layout
 
@@ -32,8 +32,8 @@ wiki-starter-pack/            workshop: the user's working style is loaded
     ├── wiki.config.json      settings
     ├── decisions.md          blank
     ├── catalog/installed.md  blank
-    ├── scopes/<scope>/       raw, guides, pages, decisions, scope.json
-    ├── shared/               knowledge used across scopes
+    ├── knowledge-areas/<knowledge-area>/       raw, guides, pages, decisions, knowledge-area.json
+    ├── shared/               knowledge used across knowledge areas
     ├── scripts/
     └── .agents/              skills incl. evolve, subagents, per-user settings
 ```
@@ -61,13 +61,13 @@ The workflow files the user relies on have no client names: the hooks, the pre-c
 The pack is designed fresh. `initial-pack` is reference only: its files are read for ideas and never copied, because their page types, rules and sources follow the benchmark wiki.
 
 1. List the generic concepts the pack needs: kinds of source, kinds of page, the run steps and the roles. Name each without a domain or a source tool. The user corrects the list.
-2. Rewrite `project-overview-from-scratch.md` as `pack/PATTERN.md` from that list: the stage model, scopes, catalogs and `evolve`.
+2. Rewrite `project-overview-from-scratch.md` as `pack/PATTERN.md` from that list: the stage model, knowledge areas, catalogs and `evolve`.
 3. Read the rows of `wiki/content-decisions.md` and the held decision rows on `initial-pack`. Rewrite a row only if its idea is generic.
 
 ### Phase 3: the seed
 
-1. Build the seed from `PATTERN.md` around one scope folder: add, ingest, ask and check, with the redaction gate. Write each part and its test new.
-2. Rewrite `start-new-wiki.mjs` to copy `pack/` and name the first scope.
+1. Build the seed from `PATTERN.md` around one knowledge area folder: add, ingest, ask and check, with the redaction gate. Write each part and its test new.
+2. Rewrite `start-new-wiki.mjs` to copy `pack/` and name the first knowledge area.
 3. Write `pack/README.md` for a teammate new to this. It explains what a held source is and what to do with one.
 
 #### Seed file tree
@@ -100,9 +100,9 @@ pack/
 │  ├─ guard.mjs     the pre-commit checks
 │  ├─ profile.mjs   private start-up answers
 │  └─ test/
-└─ scopes/
+└─ knowledge-areas/
    └─ <project>/      named by the generator script, empty at the start
-      ├─ scope.json     name, parent, owner
+      ├─ knowledge-area.json     name, parent, owner
       ├─ decisions.md
       ├─ sources/
       ├─ pages/         subjects/, concepts/, how-to/, answers/
@@ -148,7 +148,7 @@ The seed's writing-rules file starts with these rules. The page writer and the r
 
 ## Open questions
 
-These are in [status.md](status.md), "To discuss": the mess signals and how `evolve` runs, the scope details, and the open-source project.
+These are in [status.md](status.md), "To discuss": the mess signals and how `evolve` runs, the knowledge area details, and the open-source project.
 
 ## Done when
 

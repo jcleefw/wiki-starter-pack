@@ -4,7 +4,7 @@
 //   profile.mjs missing              print the keys not answered yet (a "skipped" key counts as answered)
 //   profile.mjs set <KEY> <value>    validate and save one answer ("skip" saves "skipped")
 //   profile.mjs --root <workspace>   works with every command, for tests
-// Keys: TIMEZONE (an IANA name), USER_TYPE (reader | maintainer | builder | scope-owner), USER_NAME (free text),
+// Keys: TIMEZONE (an IANA name), USER_TYPE (reader | maintainer | builder | knowledge-area-owner), USER_NAME (free text),
 // KEYWORDS (the keyword table: the user acknowledges it, saved as "seen"). Every user type is asked it, a reader too.
 // Exit code: 0 = ok, 1 = refused, 2 = bad arguments.
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ const keywordTable = DEFAULT_KEYWORDS.map((k) => `${k.word} = ${k.meaning}`).joi
 export const PROFILE_FILE = '.agents/profile.local.env';
 export const KEYS = {
   TIMEZONE: { check: (v) => isZone(v), hint: 'an IANA time zone name, for example Australia/Sydney or Asia/Kuala_Lumpur' },
-  USER_TYPE: { check: (v) => ['reader', 'maintainer', 'builder', 'scope-owner'].includes(v), hint: 'reader, maintainer, builder or scope-owner' },
+  USER_TYPE: { check: (v) => ['reader', 'maintainer', 'builder', 'knowledge-area-owner'].includes(v), hint: 'reader, maintainer, builder or knowledge-area-owner' },
   USER_NAME: { check: (v) => v.length > 0 && v.length < 60 && !/[\n=]/.test(v), hint: 'ask "How shall I call you?"; write the name as the user gives it' },
   KEYWORDS: {
     check: (v) => v.toLowerCase() === 'seen',

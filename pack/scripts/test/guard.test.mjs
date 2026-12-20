@@ -18,7 +18,7 @@ function makeWiki() {
     fs.writeFileSync(f, text);
   };
   write('wiki.config.json', '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }');
-  write('scopes/demo/scope.json', '{ "name": "demo" }\n');
+  write('knowledge-areas/demo/knowledge-area.json', '{ "name": "demo" }\n');
   return { root, write };
 }
 
@@ -32,29 +32,29 @@ test('a commit on main or master is refused', () => {
   assert.deepEqual(codes(run(root, [], 'work')), []);
 });
 
-test('pages, index, log and ingested.json commit only while an ingest of their scope runs', () => {
+test('pages, index, log and ingested.json commit only while an ingest of their knowledgeArea runs', () => {
   const { root, write } = makeWiki();
-  write('scopes/demo/pages/subjects/a.md', '---\ntitle: A\nupdated: "2026-03-02 10:00"\nsummary: A\n---\nText.\n');
-  write('scopes/demo/log.md', '# Log\n');
-  const staged = ['scopes/demo/pages/subjects/a.md', 'scopes/demo/log.md'];
+  write('knowledge-areas/demo/pages/subjects/a.md', '---\ntitle: A\nupdated: "2026-03-02 10:00"\nsummary: A\n---\nText.\n');
+  write('knowledge-areas/demo/log.md', '# Log\n');
+  const staged = ['knowledge-areas/demo/pages/subjects/a.md', 'knowledge-areas/demo/log.md'];
   assert.deepEqual(codes(run(root, staged)), ['PAGE_OUTSIDE_INGEST', 'PAGE_OUTSIDE_INGEST']);
-  write('scopes/demo/.ingest.json', '{}');
+  write('knowledge-areas/demo/.ingest.json', '{}');
   assert.deepEqual(codes(run(root, staged)), []);
 });
 
 test('a staged source that still holds a pattern is refused, with its line', () => {
   const { root, write } = makeWiki();
-  write('scopes/demo/sources/notes.md', '---\nadded: "2026-03-02 10:00"\n---\nMail ops@example.com\n');
-  const f = run(root, ['scopes/demo/sources/notes.md']);
+  write('knowledge-areas/demo/sources/notes.md', '---\nadded: "2026-03-02 10:00"\n---\nMail ops@example.com\n');
+  const f = run(root, ['knowledge-areas/demo/sources/notes.md']);
   assert.deepEqual(f.map((x) => `${x.code} ${x.line}`), ['SOURCE_PATTERN 4']);
 });
 
 test('check findings count only in staged files', () => {
   const { root, write } = makeWiki();
-  write('scopes/demo/sources/a.md', 'No front matter.\n');
-  write('scopes/demo/sources/b.md', '---\nadded: "2026-03-02 10:00"\n---\nFine.\n');
-  assert.deepEqual(codes(run(root, ['scopes/demo/sources/b.md'])), []);
-  assert.deepEqual(codes(run(root, ['scopes/demo/sources/a.md'])), ['FRONT_MATTER_FIELD']);
+  write('knowledge-areas/demo/sources/a.md', 'No front matter.\n');
+  write('knowledge-areas/demo/sources/b.md', '---\nadded: "2026-03-02 10:00"\n---\nFine.\n');
+  assert.deepEqual(codes(run(root, ['knowledge-areas/demo/sources/b.md'])), []);
+  assert.deepEqual(codes(run(root, ['knowledge-areas/demo/sources/a.md'])), ['FRONT_MATTER_FIELD']);
 });
 
 test('a reader is refused every commit, and a missing profile does not block', () => {
@@ -86,8 +86,8 @@ test('the pre-commit hook blocks a bad commit and lets a good one through', () =
   assert.equal(spawnSync('node', ['scripts/guard.mjs', 'install'], { cwd: root }).status, 0);
   git('add', '.');
   assert.equal(git('commit', '-q', '-m', 'seed').status, 0);
-  write('scopes/demo/sources/bad.md', '---\nadded: "2026-03-02 10:00"\n---\nKey AKIAABCDEFGHIJKLMNOP\n');
-  git('add', 'scopes/demo/sources/bad.md');
+  write('knowledge-areas/demo/sources/bad.md', '---\nadded: "2026-03-02 10:00"\n---\nKey AKIAABCDEFGHIJKLMNOP\n');
+  git('add', 'knowledge-areas/demo/sources/bad.md');
   const r = git('commit', '-q', '-m', 'bad');
   assert.notEqual(r.status, 0);
   assert.match(r.stderr, /SOURCE_PATTERN/);

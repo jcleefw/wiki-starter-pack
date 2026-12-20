@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// The add step: a source enters a scope.
+// The add step: a source enters a knowledge area.
 //
-//   node scripts/add.mjs start <file> --scope <name> [--origin <where it came from>] [--replace | --name <new name>]
-//     Copies a text file into scopes/<name>/sources/ and replaces known private
+//   node scripts/add.mjs start <file> --knowledge-area <name> [--origin <where it came from>] [--replace | --name <new name>]
+//     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
 //     formats with [removed: <kind>]. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     Next, the redaction-checker agent reads the copy for names and context.
@@ -14,13 +14,13 @@
 //     source alone, with ADDED.md when it has a row there.
 //
 //   node scripts/add.mjs finish <path> --verdict hold --reason "<why>"
-//     Moves the source to scopes/<name>/held/, which git ignores, so it cannot be
+//     Moves the source to knowledge-areas/<name>/held/, which git ignores, so it cannot be
 //     committed by accident. A person decides what happens to it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, scopeDir } from './lib.mjs';
-export { SCOPE_NAME } from './lib.mjs';
+import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
+export { KNOWLEDGE_AREA_NAME } from './lib.mjs';
 import { timeZoneOf } from './profile.mjs';
 
 // ---------- Redaction patterns ----------
@@ -74,7 +74,7 @@ export const ADDED_FILE = 'ADDED.md';
 const ADDED_HEAD = '# Added sources\n\nFields for sources that cannot hold front matter. Written by `scripts/add.mjs`.\n\n| File | Added | Origin |\n|---|---|---|\n';
 const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
-// Reads the rows of a scope's ADDED.md: { file, added, origin } each.
+// Reads the rows of a knowledge area's ADDED.md: { file, added, origin } each.
 export function readAdded(sourcesDir) {
   const file = path.join(sourcesDir, ADDED_FILE);
   if (!fs.existsSync(file)) return [];
@@ -109,9 +109,9 @@ function isBinary(file) {
   return buf.subarray(0, n).includes(0);
 }
 
-export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replace = false, name, now = new Date(), timeZone }) {
+export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = '', replace = false, name, now = new Date(), timeZone }) {
   const config = loadConfig(root);
-  const dir = scopeDir(root, scope);
+  const dir = knowledgeAreaDir(root, knowledgeArea);
   if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) fail(`no file at "${file}"`);
   if (isBinary(file)) fail('binary files are not supported yet: add a text version of it');
   if (replace && name) fail('pass --replace or --name, not both');
@@ -123,7 +123,7 @@ export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replac
   const sources = path.join(dir, 'sources');
   const target = path.join(sources, base);
   const rel = toPosix(path.relative(root, target));
-  if (path.resolve(file) === path.resolve(target)) fail('the file is already in sources/: add it from outside the scope');
+  if (path.resolve(file) === path.resolve(target)) fail('the file is already in sources/: add it from outside the knowledge area');
   if (fs.existsSync(target) && !replace) fail(`${rel} exists: pass --replace for a new version of it, or --name <new name> for a different file`);
 
   const zone = timeZone || timeZoneOf(root);
@@ -147,14 +147,14 @@ export function addStart({ root = DEFAULT_ROOT, file, scope, origin = '', replac
 
 export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' }) {
   const rel = toPosix(path.normalize(source || ''));
-  const m = rel.match(/^scopes\/([^/]+)\/sources\/([^/]+)$/);
-  if (!m || m[2] === ADDED_FILE) fail('give the path add start printed: scopes/<scope>/sources/<file>');
-  const [, scope, name] = m;
-  const dir = scopeDir(root, scope);
+  const m = rel.match(/^knowledge-areas\/([^/]+)\/sources\/([^/]+)$/);
+  if (!m || m[2] === ADDED_FILE) fail('give the path add start printed: knowledge-areas/<knowledge-area>/sources/<file>');
+  const [, knowledgeArea, name] = m;
+  const dir = knowledgeAreaDir(root, knowledgeArea);
   const sources = path.join(dir, 'sources');
   const full = path.join(root, rel);
   if (!fs.existsSync(full)) fail(`no file at ${rel}`);
-  const addedRel = toPosix(path.join('scopes', scope, 'sources', ADDED_FILE));
+  const addedRel = toPosix(path.join('knowledge-areas', knowledgeArea, 'sources', ADDED_FILE));
   const rows = readAdded(sources);
 
   if (verdict === 'hold') {
@@ -164,7 +164,7 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
     fs.renameSync(full, path.join(heldDir, name));
     fs.appendFileSync(path.join(heldDir, 'HELD.md'), `- ${name}: ${reason.trim()}\n`);
     if (rows.some((r) => r.file === name)) writeAdded(sources, rows.filter((r) => r.file !== name));
-    return { held: toPosix(path.join('scopes', scope, 'held', name)) };
+    return { held: toPosix(path.join('knowledge-areas', knowledgeArea, 'held', name)) };
   }
   if (verdict !== 'clean') fail('--verdict must be clean or hold');
 
@@ -192,7 +192,7 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--replace') opts.replace = true;
-    else if (a.startsWith('--')) opts[a.slice(2)] = argv[++i];
+    else if (a.startsWith('--')) opts[a.slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())] = argv[++i];
     else opts._.push(a);
   }
   return opts;
@@ -204,7 +204,7 @@ function main() {
   const root = opts.root ? path.resolve(opts.root) : DEFAULT_ROOT;
   try {
     if (cmd === 'start') {
-      const r = addStart({ root, file: target, scope: opts.scope, origin: opts.origin, replace: opts.replace, name: opts.name });
+      const r = addStart({ root, file: target, knowledgeArea: opts.knowledgeArea, origin: opts.origin, replace: opts.replace, name: opts.name });
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
       if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} on line ${h.line}`);
       else console.log('  no known formats found');
@@ -213,7 +213,7 @@ function main() {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });
       console.log(r.committed ? `Committed ${r.committed}` : `Held at ${r.held}: not committed. A person decides what happens to it.`);
     } else {
-      console.log('Usage: add.mjs start <file> --scope <name> [--origin <where>] [--replace | --name <new name>]\n       add.mjs finish <path> --verdict clean|hold [--reason "<why>"]');
+      console.log('Usage: add.mjs start <file> --knowledge-area <name> [--origin <where>] [--replace | --name <new name>]\n       add.mjs finish <path> --verdict clean|hold [--reason "<why>"]');
       process.exitCode = cmd ? 1 : 0;
     }
   } catch (e) {

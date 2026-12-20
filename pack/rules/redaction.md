@@ -1,6 +1,6 @@
 # Redaction rules
 
-What the add step takes out of a source before it is committed, and what it keeps. The redaction checker reads this file. A scope's own redaction rules sit in its `decisions.md` and add to these.
+What the add step takes out of a source before it is committed, and what it keeps. The redaction checker reads this file. A knowledge area's own redaction rules sit in its `decisions.md` and add to these.
 
 ## Two passes
 
@@ -30,7 +30,7 @@ A removed value becomes `[removed: <kind>]`. The kind is a few lowercase words, 
 
 ## Hold
 
-A source is held when redaction cannot make it fit for the wiki. A held source moves to its scope's Git-ignored `held/` folder, with the reason in `held/HELD.md`.
+A source is held when redaction cannot make it fit for the wiki. A held source moves to its knowledge area's Git-ignored `held/` folder, with the reason in `held/HELD.md`.
 
 - **Sensitive as a whole:** the source is about a private matter, such as a complaint or a person's pay.
 - **Nothing left:** after redaction the source says nothing useful.

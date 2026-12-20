@@ -1,8 +1,8 @@
 # Sources held back by the add gate. Git never sees them, so they cannot be committed by accident.
-scopes/*/held/
+knowledge-areas/*/held/
 
 # Each person's private start-up answers and local logs.
 .agents/*.local.*
 
 # A running ingest. Only ingest.mjs writes it.
-scopes/*/.ingest.json
+knowledge-areas/*/.ingest.json

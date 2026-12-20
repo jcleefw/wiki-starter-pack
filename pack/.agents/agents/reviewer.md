@@ -10,14 +10,14 @@ You are the **reviewer**. Pages reach the wiki only with your agreement. You jud
 ## Read first
 
 - `rules/writing-rules.md`, in full.
-- `scopes/<scope>/decisions.md`, if it exists.
+- `knowledge-areas/<knowledge-area>/decisions.md`, if it exists.
 
 ## Input
 
-The scope. Find the changed pages yourself:
+The knowledge area. Find the changed pages yourself:
 
 ```sh
-git status --porcelain -- scopes/<scope>/pages
+git status --porcelain -- knowledge-areas/<knowledge-area>/pages
 ```
 
 ## Do
@@ -32,8 +32,8 @@ For each changed page:
 Then record the verdict on all the changed pages together:
 
 ```sh
-node scripts/ingest.mjs verdict agree --scope <scope>
-node scripts/ingest.mjs verdict block --scope <scope>
+node scripts/ingest.mjs verdict agree --knowledge-area <knowledge-area>
+node scripts/ingest.mjs verdict block --knowledge-area <knowledge-area>
 ```
 
 Agree only when every page passes. One problem on one page is a block.

@@ -34,19 +34,19 @@ A wiki starts as the **seed**: the smallest setup that adds, ingests, answers an
 - **Person decides:** the agent shows the signals. A person makes the "too messy" call.
 - **Evolve:** reads the signals, matches catalog fixes, and shows two options: fix in place, or start again with a setup built from questions about the sources. It applies only what the person approves.
 
-## Scopes
+## Knowledge areas
 
-A wiki is built from scopes. A scope is a team, an epic, or the whole wiki. Each scope has its own sources, pages, decisions and owner. Knowledge shared by several scopes sits above them.
+A wiki is built from knowledge areas. A knowledge area is a team, an epic, or the whole wiki. Each knowledge area has its own sources, pages, decisions and owner. Knowledge shared by several knowledge areas sits above them.
 
-- The seed starts with one scope, so adding a scope is adding a folder.
-- Scope folders stay flat. Each one names its parent in `scope.json`, so a scope can move without moving folders or breaking links.
-- A rule that only one scope needs goes in that scope's `decisions.md`.
+- The seed starts with one knowledge area, so adding a knowledge area is adding a folder.
+- Knowledge area folders stay flat. Each one names its parent in `knowledge-area.json`, so a knowledge area can move without moving folders or breaking links.
+- A rule that only one knowledge area needs goes in that knowledge area's `decisions.md`.
 
-Open: owners and user levels per scope, whether a question searches all scopes, and how a finished scope retires.
+Open: owners and user levels per knowledge area, whether a question searches all knowledge areas, and how a finished knowledge area retires.
 
 ## Sources
 
-A **source** is any file the wiki is built from. It sits in a scope's `sources/` folder, and the wiki never edits it.
+A **source** is any file the wiki is built from. It sits in a knowledge area's `sources/` folder, and the wiki never edits it.
 
 | Kind | What it is | In the seed |
 |---|---|---|
@@ -55,8 +55,8 @@ A **source** is any file the wiki is built from. It sits in a scope's `sources/`
 | Conversation | Timestamped messages: a chat export or meeting notes | No, a catalog fix |
 | Outside repo | Another Git repo, cloned read-only | No, a catalog fix |
 
-- **Fields:** a Markdown source carries its fields, such as when it was added and where it came from, in front matter. Any other text file gets a row in its scope's `sources/ADDED.md`. Binary files are not supported yet.
-- **Held:** when the add agent judges a source unsafe or of no value, the source moves to its scope's `held/` folder, which Git ignores, with the reason in `held/HELD.md`. A hold should be rare. Frequent holds mean the person adding sources needs help.
+- **Fields:** a Markdown source carries its fields, such as when it was added and where it came from, in front matter. Any other text file gets a row in its knowledge area's `sources/ADDED.md`. Binary files are not supported yet.
+- **Held:** when the add agent judges a source unsafe or of no value, the source moves to its knowledge area's `held/` folder, which Git ignores, with the reason in `held/HELD.md`. A hold should be rare. Frequent holds mean the person adding sources needs help.
 - **Fetcher:** brings in one item from one tool. The seed ships none. Each tool's fetcher is a catalog fix.
 - **Original home:** the place a source's content is kept up to date, if there is one. It is a setting, off by default. With one set, a reader fixes a fact there, and the next add and ingest bring the fix in.
 
@@ -105,7 +105,7 @@ Sources, pages and logs carry timestamps in one format. The project sets the for
 
 | Step | What it does | Who runs it | Agents |
 |---|---|---|---|
-| Add | A source enters a scope. Patterns redact known formats, an agent reads for names and context, then a gate commits the file or holds it back. | Maintainer | Redaction checker |
+| Add | A source enters a knowledge area. Patterns redact known formats, an agent reads for names and context, then a gate commits the file or holds it back. | Maintainer | Redaction checker |
 | Ingest | The sources that changed since the last ingest become page changes. Only the running ingest may write pages. | Maintainer | Fact finder, page writer, reviewer |
 | Ask | Answers a question from the pages with citations, and says when the wiki does not know. A good answer can be saved as a page. | Anyone | Answerer |
 | Check | Footnotes, placeholders, front matter, links and timestamps | Script | None |
@@ -128,7 +128,7 @@ Open: the pack will offer more than one ingest strategy. Which sources an ingest
 | Reader | Reads and asks | Nothing |
 | Maintainer | Adds sources and runs ingest | Sources and pages, by pull request |
 | Builder | Changes the rules, scripts, skills and agents, and runs evolve | Anything, by pull request |
-| Scope owner | Owns one scope's sources and decisions | As a Maintainer |
+| Knowledge area owner | Owns one knowledge area's sources and decisions | As a Maintainer |
 
 Each person's answers to the start-up questions (role, time zone, name) stay in a private, Git-ignored profile.
 
@@ -138,20 +138,20 @@ A catalog holds known fixes. Each fix has its mess signal, its files and its tes
 
 Every catalog lives in the wiki's own repo. A wiki never fetches from the starter pack.
 
-- **Scope catalog:** each scope's own. It lists the fixes that scope uses, and holds any fix only that scope needs.
-- **Shared catalog:** sits over several scopes, such as an organization's teams or one team's projects. A fix moves up into it when a second scope needs it.
+- **Knowledge area catalog:** each knowledge area's own. It lists the fixes that knowledge area uses, and holds any fix only that knowledge area needs.
+- **Shared catalog:** sits over several knowledge areas, such as an organization's teams or one team's projects. A fix moves up into it when a second knowledge area needs it.
 
 A fix in the shared catalog has one of three levels:
 
 | Level | Applies to | Who sets it |
 |---|---|---|
-| Governing | every scope, no opt-out | the owner only |
-| Default | every scope, unless a scope opts out with a decision row and a reason. The check lists every opt-out. | evolve suggests it when a fix moves up |
-| Optional | only the scopes that list it | evolve or the owner |
+| Governing | every knowledge area, no opt-out | the owner only |
+| Default | every knowledge area, unless a knowledge area opts out with a decision row and a reason. The check lists every opt-out. | evolve suggests it when a fix moves up |
+| Optional | only the knowledge areas that list it | evolve or the owner |
 
 ## What the pack never assumes
 
 - **A domain.** The project names its subject kind and its page types.
 - **A source tool.** Every tool comes in as a catalog fetcher.
 - **A time format.** The project sets it.
-- **One team.** A wiki can grow to many scopes.
+- **One team.** A wiki can grow to many knowledge areas.

@@ -40,7 +40,7 @@ test('KEYWORDS is an acknowledgement saved as seen, and every user type is asked
   assert.equal(setAnswer(root, 'KEYWORDS', 'proof').ok, false);
   assert.equal(setAnswer(root, 'KEYWORDS', 'Seen').ok, true);
   assert.equal(readProfile(root).KEYWORDS, 'seen');
-  for (const type of ['reader', 'scope-owner']) {
+  for (const type of ['reader', 'knowledge-area-owner']) {
     const r = tmp();
     assert.equal(setAnswer(r, 'USER_TYPE', type).ok, true);
     assert.equal(missingKeys(readProfile(r)).includes('KEYWORDS'), true);

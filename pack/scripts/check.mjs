@@ -1,6 +1,6 @@
 // The check step: footnotes, placeholders, front matter, links, timestamps and the AGENTS.md map.
 // Reports only, never changes a file. Exits 1 when it finds anything.
-//   node scripts/check.mjs [--scope <name>]
+//   node scripts/check.mjs [--knowledge-area <name>]
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,15 +21,15 @@ const HTML_TAGS = new Set([
 
 const isMarkdown = (file) => path.extname(file).toLowerCase() === '.md';
 
-// The scopes to check: every folder under scopes/ with a scope.json, or only the one named.
-export function scopesOf(root, only) {
-  const dir = path.join(root, 'scopes');
+// The knowledge areas to check: every folder under knowledge-areas/ with a knowledge-area.json, or only the one named.
+export function knowledgeAreasOf(root, only) {
+  const dir = path.join(root, 'knowledge-areas');
   if (!fs.existsSync(dir)) return [];
   const names = fs.readdirSync(dir, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'scope.json')))
+    .filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'knowledge-area.json')))
     .map((e) => e.name)
     .sort();
-  if (only && !names.includes(only)) throw new Error(`no scope "${only}" (a scope is a folder in scopes/ with a scope.json)`);
+  if (only && !names.includes(only)) throw new Error(`no knowledge area "${only}" (a knowledge area is a folder in knowledge-areas/ with a knowledge-area.json)`);
   return only ? [only] : names;
 }
 
@@ -44,7 +44,7 @@ function proseLines(body) {
   });
 }
 
-function checkFootnotes(add, rel, body, firstLine, scopeRoot) {
+function checkFootnotes(add, rel, body, firstLine, knowledgeAreaRoot) {
   const { refs, defs } = parseFootnotes(body, firstLine);
   const defined = new Map();
   for (const d of defs) {
@@ -52,8 +52,8 @@ function checkFootnotes(add, rel, body, firstLine, scopeRoot) {
     defined.set(d.label, d);
     if (!isPathTarget(d.target)) {
       add('FOOTNOTE_NOT_PATH', rel, d.line, `[^${d.label}] must be one source path, such as sources/notes.md`);
-    } else if (!fs.existsSync(path.join(scopeRoot, d.target))) {
-      add('FOOTNOTE_BROKEN', rel, d.line, `[^${d.label}] points to ${d.target}, which does not exist in this scope`);
+    } else if (!fs.existsSync(path.join(knowledgeAreaRoot, d.target))) {
+      add('FOOTNOTE_BROKEN', rel, d.line, `[^${d.label}] points to ${d.target}, which does not exist in this knowledge area`);
     }
   }
   const used = new Set();
@@ -103,7 +103,7 @@ function checkTimestamp(add, rel, line, field, value, format) {
   }
 }
 
-function checkPage(add, root, file, scopeRoot, format) {
+function checkPage(add, root, file, knowledgeAreaRoot, format) {
   const rel = toPosix(path.relative(root, file));
   const text = readText(file);
   const fm = parseFrontMatter(text);
@@ -123,7 +123,7 @@ function checkPage(add, root, file, scopeRoot, format) {
     checkTimestamp(add, rel, 1, 'updated', fm.data.updated, format);
   }
   const lines = proseLines(fm.body);
-  checkFootnotes(add, rel, fm.body, fm.bodyStartLine, scopeRoot);
+  checkFootnotes(add, rel, fm.body, fm.bodyStartLine, knowledgeAreaRoot);
   checkPlaceholders(add, rel, lines, fm.bodyStartLine);
   checkLinks(add, rel, file, lines, fm.bodyStartLine);
 }
@@ -156,16 +156,16 @@ function checkSources(add, root, sourcesDir, format) {
 export const MAP_FILE = 'AGENTS.md';
 
 // Every path in backticks in AGENTS.md must exist. A path is backticked text with a "/" and no spaces.
-// `<scope>` stands for each scope in turn. A private `.local.` file is skipped: it exists only on its owner's machine.
+// `<knowledge-area>` stands for each knowledge area in turn. A private `.local.` file is skipped: it exists only on its owner's machine.
 export function checkMap(root = DEFAULT_ROOT) {
   const file = path.join(root, MAP_FILE);
   if (!fs.existsSync(file)) return [];
-  const scopes = scopesOf(root);
+  const knowledgeAreas = knowledgeAreasOf(root);
   const out = [];
   readText(file).split('\n').forEach((line, i) => {
     for (const [, p] of line.matchAll(/`([^`\s]+)`/g)) {
       if (!p.includes('/') || p.startsWith('-') || p.includes('.local.')) continue;
-      const targets = p.includes('<scope>') ? scopes.map((s) => p.replaceAll('<scope>', s)) : [p];
+      const targets = p.includes('<knowledge-area>') ? knowledgeAreas.map((s) => p.replaceAll('<knowledge-area>', s)) : [p];
       for (const t of targets) {
         if (!fs.existsSync(path.join(root, t))) {
           out.push({ code: 'MAP_STALE', file: MAP_FILE, line: i + 1, message: `${t} does not exist: fix the path in ${MAP_FILE}` });
@@ -177,33 +177,33 @@ export function checkMap(root = DEFAULT_ROOT) {
 }
 
 // Runs every check and returns the findings, sorted by file and line.
-export function checkWiki({ root = DEFAULT_ROOT, scope } = {}) {
+export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
   const { timestamps: { format } } = loadConfig(root);
-  const findings = scope ? [] : checkMap(root);
+  const findings = knowledgeArea ? [] : checkMap(root);
   const add = (code, file, line, message) => findings.push({ code, file, line, message });
-  for (const name of scopesOf(root, scope)) {
-    const scopeRoot = path.join(root, 'scopes', name);
-    const pages = walk(path.join(scopeRoot, 'pages')).filter(isMarkdown);
-    for (const file of pages) checkPage(add, root, file, scopeRoot, format);
-    for (const file of ['index.md', 'log.md'].map((f) => path.join(scopeRoot, f)).filter((f) => fs.existsSync(f))) {
+  for (const name of knowledgeAreasOf(root, knowledgeArea)) {
+    const knowledgeAreaRoot = path.join(root, 'knowledge-areas', name);
+    const pages = walk(path.join(knowledgeAreaRoot, 'pages')).filter(isMarkdown);
+    for (const file of pages) checkPage(add, root, file, knowledgeAreaRoot, format);
+    for (const file of ['index.md', 'log.md'].map((f) => path.join(knowledgeAreaRoot, f)).filter((f) => fs.existsSync(f))) {
       const rel = toPosix(path.relative(root, file));
       checkLinks(add, rel, file, proseLines(readText(file)), 1);
     }
-    checkSources(add, root, path.join(scopeRoot, 'sources'), format);
+    checkSources(add, root, path.join(knowledgeAreaRoot, 'sources'), format);
   }
   return findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.code.localeCompare(b.code));
 }
 
 function main() {
   const argv = process.argv.slice(2);
-  let scope;
+  let knowledgeArea;
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === '--scope') scope = argv[++i];
-    else { console.error(`check: unknown argument ${argv[i]}\nusage: node scripts/check.mjs [--scope <name>]`); process.exit(1); }
+    if (argv[i] === '--knowledge-area') knowledgeArea = argv[++i];
+    else { console.error(`check: unknown argument ${argv[i]}\nusage: node scripts/check.mjs [--knowledge-area <name>]`); process.exit(1); }
   }
   let findings;
   try {
-    findings = checkWiki({ scope });
+    findings = checkWiki({ knowledgeArea });
   } catch (e) {
     console.error(`check: ${e.message}`);
     process.exit(1);

@@ -1,6 +1,6 @@
 # Writing rules
 
-How pages are written. The page writer follows these rules and the reviewer checks them. They are the only copy: agents and templates point to a section here and never repeat its text. A scope's own writing rules sit in its `decisions.md` and add to these.
+How pages are written. The page writer follows these rules and the reviewer checks them. They are the only copy: agents and templates point to a section here and never repeat its text. A knowledge area's own writing rules sit in its `decisions.md` and add to these.
 
 ## Page kinds and templates
 
@@ -39,7 +39,7 @@ A fact is one sentence that a source states.
 
 ## Footnotes
 
-A footnote is the cited file's path from the scope folder, and nothing else: no title, date or link.
+A footnote is the cited file's path from the knowledge area folder, and nothing else: no title, date or link.
 
 ```
 The limit applies per site.[^1]

@@ -11,15 +11,15 @@ import { checkWiki, checkMap } from '../check.mjs';
 
 const CHECK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'check.mjs');
 
-// A wiki with one scope, "demo", holding the files given as { 'pages/x.md': text }.
+// A wiki with one knowledge area, "demo", holding the files given as { 'pages/x.md': text }.
 function makeWiki(files = {}) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-check-'));
   fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }');
-  const scope = path.join(root, 'scopes', 'demo');
-  fs.mkdirSync(scope, { recursive: true });
-  fs.writeFileSync(path.join(scope, 'scope.json'), '{ "name": "demo", "parent": null }\n');
+  const knowledgeArea = path.join(root, 'knowledge-areas', 'demo');
+  fs.mkdirSync(knowledgeArea, { recursive: true });
+  fs.writeFileSync(path.join(knowledgeArea, 'knowledge-area.json'), '{ "name": "demo", "parent": null }\n');
   for (const [rel, text] of Object.entries(files)) {
-    const file = path.join(scope, rel);
+    const file = path.join(knowledgeArea, rel);
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, text);
   }
@@ -65,7 +65,7 @@ test('footnotes: a line number points into the file, front matter counted', () =
   const [f] = checkWiki({ root });
   assert.equal(f.code, 'FOOTNOTE_MISSING');
   assert.equal(f.line, 6);
-  assert.equal(f.file, 'scopes/demo/pages/concepts/a.md');
+  assert.equal(f.file, 'knowledge-areas/demo/pages/concepts/a.md');
 });
 
 test('placeholders: a bad redaction mark and a template field left in', () => {
@@ -124,9 +124,9 @@ test('sources: Markdown needs added, other files need an ADDED.md row', () => {
   assert.deepEqual(codes(root).sort(), ['ADDED_ROW_MISSING', 'ADDED_ROW_STALE', 'FRONT_MATTER_FIELD']);
 });
 
-test('--scope: an unknown scope is refused', () => {
+test('--knowledge-area: an unknown knowledgeArea is refused', () => {
   const root = makeWiki();
-  assert.throws(() => checkWiki({ root, scope: 'other' }), /no scope "other"/);
+  assert.throws(() => checkWiki({ root, knowledgeArea: 'other' }), /no knowledge area "other"/);
 });
 
 test('cli: prints findings and exits 1, exits 0 when clean', () => {
@@ -138,25 +138,25 @@ test('cli: prints findings and exits 1, exits 0 when clean', () => {
   };
   let r = spawnSync('node', [copy(dirty)], { encoding: 'utf8' });
   assert.equal(r.status, 1);
-  assert.match(r.stdout, /FRONT_MATTER_MISSING {2}scopes\/demo\/pages\/concepts\/a\.md:1/);
+  assert.match(r.stdout, /FRONT_MATTER_MISSING {2}knowledge-areas\/demo\/pages\/concepts\/a\.md:1/);
   const clean = makeWiki();
   r = spawnSync('node', [copy(clean)], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /check: clean/);
 });
 
-test('map: a path in AGENTS.md that does not exist, with <scope> tried for each scope', () => {
+test('map: a path in AGENTS.md that does not exist, with <knowledge-area> tried for each knowledge area', () => {
   const root = makeWiki({ 'sources/notes.md': SOURCE });
   fs.mkdirSync(path.join(root, 'rules'));
   fs.writeFileSync(path.join(root, 'AGENTS.md'), [
-    '- Sources: `scopes/<scope>/sources/`. Pages: `scopes/<scope>/pages/`.',
+    '- Sources: `knowledge-areas/<knowledge-area>/sources/`. Pages: `knowledge-areas/<knowledge-area>/pages/`.',
     '- Rules: `rules/`, `rules/gone.md`. Profile: `.agents/profile.local.env`. Flag: `--replace`. Name: `index.md`.',
   ].join('\n'));
   const found = checkMap(root);
   assert.deepEqual(found.map((f) => [f.code, f.line, f.message.split(' ')[0]]), [
-    ['MAP_STALE', 1, 'scopes/demo/pages/'],
+    ['MAP_STALE', 1, 'knowledge-areas/demo/pages/'],
     ['MAP_STALE', 2, 'rules/gone.md'],
   ]);
   assert.ok(codes(root).includes('MAP_STALE'));
-  assert.ok(!checkWiki({ root, scope: 'demo' }).some((f) => f.code === 'MAP_STALE'));
+  assert.ok(!checkWiki({ root, knowledgeArea: 'demo' }).some((f) => f.code === 'MAP_STALE'));
 });
