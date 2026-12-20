@@ -1,5 +1,5 @@
 // The check step: footnotes, placeholders, front matter, links, timestamps, each knowledge area's
-// decisions.md and the AGENTS.md map.
+// decisions.md, the AGENTS.md map and the rule IDs.
 // Reports only, never changes a file. Exits 1 when it finds a problem. A warning alone exits 0.
 //   node scripts/check.mjs [--knowledge-area <name>]
 import fs from 'node:fs';
@@ -238,6 +238,32 @@ export function trimCount(root, rel, text) {
   return { added, since };
 }
 
+// ---------- Rule IDs ----------
+
+// A rule with no check ends with its ID, such as {#ONE_QUESTION}. A rule with a check is named by the code its check prints.
+//   RULE_ID_BAD   an ID that is not upper case letters, digits and _ (refused)
+//   RULE_ID_DUP   an ID used by two rules in AGENTS.md and rules/*.md (refused)
+export const ID_FORM = /^[A-Z][A-Z0-9_]*$/;
+
+export function checkRuleIds(root = DEFAULT_ROOT) {
+  const files = ['AGENTS.md'];
+  const rules = path.join(root, 'rules');
+  if (fs.existsSync(rules)) files.push(...fs.readdirSync(rules).filter((f) => f.endsWith('.md')).sort().map((f) => `rules/${f}`));
+  const findings = [];
+  const seen = new Map();
+  for (const file of files.filter((f) => fs.existsSync(path.join(root, f)))) {
+    readText(path.join(root, file)).split('\n').forEach((text, i) => {
+      for (const [, id] of text.replace(/`[^`]*`/g, "").matchAll(/\{#([^}]*)\}/g)) {
+        const at = `${file}:${i + 1}`;
+        if (!ID_FORM.test(id)) findings.push({ code: 'RULE_ID_BAD', file, line: i + 1, message: `"${id}" is not an ID: use upper case letters, digits and _` });
+        else if (seen.has(id)) findings.push({ code: 'RULE_ID_DUP', file, line: i + 1, message: `${id} is already the ID of ${seen.get(id)}: give this rule its own ID` });
+        else seen.set(id, at);
+      }
+    });
+  }
+  return findings;
+}
+
 // ---------- The AGENTS.md map ----------
 
 export const MAP_FILE = 'AGENTS.md';
@@ -275,7 +301,7 @@ function checkHeld(add, root, heldDir, heldWarnAt) {
 
 export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
   const { timestamps: { format }, decisions: { rowLimit, trimAfter }, sources: { heldWarnAt } } = loadConfig(root);
-  const findings = knowledgeArea ? [] : checkMap(root);
+  const findings = knowledgeArea ? [] : [...checkMap(root), ...checkRuleIds(root)];
   const add = (code, file, line, message, warn = false) => findings.push({ code, file, line, message, ...(warn && { warn }) });
   for (const name of knowledgeAreasOf(root, knowledgeArea)) {
     const knowledgeAreaRoot = path.join(root, 'knowledge-areas', name);

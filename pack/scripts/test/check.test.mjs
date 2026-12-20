@@ -268,3 +268,17 @@ test('held: reaching sources.heldWarnAt is a warning, and HELD.md is not counted
   assert.equal(f[0].warn, true);
   assert.equal(f[0].file, 'knowledge-areas/demo/held/HELD.md');
 });
+
+// ---------- rule IDs ----------
+
+test('rule ids: a bad ID or one used twice across AGENTS.md and rules/ is refused', async () => {
+  const { checkRuleIds } = await import('../check.mjs');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rule-ids-'));
+  fs.mkdirSync(path.join(root, 'rules'));
+  fs.writeFileSync(path.join(root, 'AGENTS.md'), '- Ask once. {#ONE_QUESTION}\n- Bad. {#bad-id}\n');
+  fs.writeFileSync(path.join(root, 'rules/writing-rules.md'), '- Again. {#ONE_QUESTION}\n- Fine. {#SHORT_SENTENCES}\n');
+  assert.deepEqual(checkRuleIds(root).map((f) => [f.code, f.file, f.line]), [
+    ['RULE_ID_BAD', 'AGENTS.md', 2],
+    ['RULE_ID_DUP', 'rules/writing-rules.md', 1],
+  ]);
+});

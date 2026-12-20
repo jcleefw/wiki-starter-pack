@@ -14,6 +14,7 @@ import { decisionsCheck, orderErrors } from './decisions-check.mjs';
 import { statusTrim, statusLabels } from './status-trim.mjs';
 import { readProfile } from './profile.mjs';
 import { diaryRows } from './diary-check.mjs';
+import { stagedRuleIdErrors } from './rule-ids.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -95,6 +96,7 @@ export function guard({ root = DEFAULT_ROOT, files } = {}) {
   if (plans.length) errors.push(...planCheck(plans, root));
   errors.push(...orderErrors(staged, root));
   errors.push(...diaryRows(staged, root));
+  errors.push(...stagedRuleIdErrors(staged, root));
   // Warnings print but never block the commit.
   const warnings = decisionsCheck(staged, root);
   try {

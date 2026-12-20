@@ -59,7 +59,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
-| 2026-12-20 | Replies to the user take the `explain-dyslexia-friendly` shape: short headings, one-sentence bullets, tables for options. Rejected: Google style for replies, because its paragraphs hold too many words. |
+| 2026-12-20 | Replies to the user take the `explain-dyslexia-friendly` shape: sections under headings, one-sentence bullets, tables for options. Rejected: compact prose lines, and Google style, whose paragraphs hold too many words. |
 | 2026-12-20 | The pack's `AGENTS.md` is a short map with pointers and copies no rule text. A line goes in only if `ls` or a name cannot tell it, and the map names structure, never pages or sources. Reason: every session reads it in full, and it returns after a compaction. |
 | 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: the rows work where no hooks run, and a user adds keywords without touching the pack. |
 | 2026-12-20 | Each agent names the cheapest model that does its job well, such as `haiku` for the redaction checker. Reason: a session on an expensive model should not pay its rate for simple work. |
@@ -77,6 +77,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | A rule with no check ends with its ID as a brace tag, `{#ONE_QUESTION}`. The guard and `check.mjs` refuse an ID used twice or not in upper case with `_`. Rejected: a "Rule: ID." sentence, longer on every line. |
 | 2026-12-20 | A rule's ID is the code its check prints, written with `_`. A rule with no check gets a code in the same form, next to the rule. Rejected: numbered IDs mapped to codes. Reason: one name per rule, and no map to keep current. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. The pack guard does not. Reason: the workshop is public, and a wiki's sources and pages may rightly name people. |
 | 2026-12-20 | `decisions.trimAfter` in `wiki.config.json`, 30 by default, sets when `check.mjs` warns that rows added since the last `decisions trim:` commit need a review. The workshop guard reads the same field from `pack/wiki.config.json`. Reason: the workshop's file tests the pack default. |

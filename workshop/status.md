@@ -43,7 +43,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Give each rule with no check a code next to the rule, and add the machine violation log, fed by check hits and offline session analysis. | Agent |
+| Add the machine violation log, fed by check hits and offline session analysis, keyed by rule ID. | Agent |
 
 ## Watch
 
