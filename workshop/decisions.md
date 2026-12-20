@@ -51,7 +51,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
-| 2026-12-20 | A page never guesses a pronoun: it names the person or writes "they", unless a source or the people background gives one. Reason: test pages guessed pronouns the sources never gave. |
+| 2026-12-20 | A page names a person every time, never a pronoun, "they" included. Reason: test pages guessed pronouns the sources never gave, and a name stays clear when a sentence is read alone. |
 | 2026-12-20 | The writer's mistakes are caught before review: `ingest.mjs footnotes` names a meeting placed by position, and the page writer checks its own pages against a short list. Reason: in the test run the writer broke rules it had, and reviews missed them. |
 | 2026-12-20 | The fact finder tags each fact as a decision, commitment, question or statement, and only the first three keep their date on the page. Reason: in the test runs, writers could not tell a decision from a statement, and dates on statements caused most blocks. |
 | 2026-12-20 | Grouped ingest is a pack default: `ingest.mjs start` splits changed sources into groups, oldest first, and the agents run once per group before one commit. Reason: a backlog's first ingest overloads one writer on day one, before evolve could add a catalog fix. |
