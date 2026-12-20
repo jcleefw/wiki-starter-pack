@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import {
   DEFAULT_ROOT, loadConfig, readText, toPosix, walk,
   parseFrontMatter, parseFootnotes, isPathTarget, isTimestamp,
@@ -166,7 +167,8 @@ export const anchorOf = (heading) => heading.trim().toLowerCase().replace(/[^\w\
 //   DECISIONS_TOPICS  the Topics line and the headings disagree (refused)
 //   DECISIONS_ORDER   a row dated later than the row above it (refused)
 //   DECISIONS_ROWS    the row count reached decisions.rowLimit in wiki.config.json (warning)
-export function checkDecisions(add, rel, text, rowLimit) {
+//   DECISIONS_TRIM    decisions.trimAfter rows were added since the last trim (warning)
+export function checkDecisions(add, rel, text, rowLimit, trim = null) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const headings = [];
   lines.forEach((l, i) => { if (/^## /.test(l)) headings.push({ name: l.slice(3).trim(), line: i + 1 }); });
@@ -194,6 +196,31 @@ export function checkDecisions(add, rel, text, rowLimit) {
   if (rows >= rowLimit) {
     add('DECISIONS_ROWS', rel, 1, `${rows} rows, at or past the limit of ${rowLimit} in wiki.config.json: tell the user, who may trim it or ask for evolve`, true);
   }
+  if (trim && trim.added >= trim.trimAfter) {
+    add('DECISIONS_TRIM', rel, 1, `${trim.added} rows added since ${trim.since}, at or past decisions.trimAfter (${trim.trimAfter}) in wiki.config.json: tell the user, who reviews the rows together and commits the trim with a subject starting "${TRIM_SUBJECT}"`, true);
+  }
+}
+
+// The last trim of a decisions.md is the latest commit touching it whose subject starts "decisions trim:".
+// With none, the count starts at the commit that added the file. Nothing is stored, so the count cannot go stale.
+export const TRIM_SUBJECT = 'decisions trim:';
+
+function gitOut(root, args) {
+  const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  return r.status === 0 ? r.stdout : null;
+}
+
+// { added, since } for one decisions.md: rows in the working file that the base commit did not have. null outside git.
+export function trimCount(root, rel, text) {
+  if (gitOut(root, ['rev-parse', '--git-dir']) === null) return null;
+  const lastLine = (out) => (out ?? '').trim().split('\n').filter(Boolean).at(-1) ?? null;
+  const base = (gitOut(root, ['log', '-1', '--format=%H', `--grep=^${TRIM_SUBJECT}`, '--', rel]) ?? '').trim()
+    || lastLine(gitOut(root, ['log', '--diff-filter=A', '--format=%H', '--', rel]));
+  const before = base ? gitOut(root, ['show', `${base}:${rel}`]) ?? '' : '';
+  const had = new Set(before.replace(/\r\n/g, '\n').split('\n').filter(isDecisionRow));
+  const added = text.replace(/\r\n/g, '\n').split('\n').filter((l) => isDecisionRow(l) && !had.has(l)).length;
+  const since = base ? (gitOut(root, ['log', '-1', '--format=%ad', '--date=short', base]) ?? '').trim() : 'the start';
+  return { added, since };
 }
 
 // ---------- The AGENTS.md map ----------
@@ -223,7 +250,7 @@ export function checkMap(root = DEFAULT_ROOT) {
 
 // Runs every check and returns the findings, sorted by file and line.
 export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
-  const { timestamps: { format }, decisions: { rowLimit } } = loadConfig(root);
+  const { timestamps: { format }, decisions: { rowLimit, trimAfter } } = loadConfig(root);
   const findings = knowledgeArea ? [] : checkMap(root);
   const add = (code, file, line, message, warn = false) => findings.push({ code, file, line, message, ...(warn && { warn }) });
   for (const name of knowledgeAreasOf(root, knowledgeArea)) {
@@ -236,7 +263,12 @@ export function checkWiki({ root = DEFAULT_ROOT, knowledgeArea } = {}) {
     }
     checkSources(add, root, path.join(knowledgeAreaRoot, 'sources'), format);
     const decisions = path.join(knowledgeAreaRoot, DECISIONS_FILE);
-    if (fs.existsSync(decisions)) checkDecisions(add, toPosix(path.relative(root, decisions)), readText(decisions), rowLimit);
+    if (fs.existsSync(decisions)) {
+      const rel = toPosix(path.relative(root, decisions));
+      const text = readText(decisions);
+      const count = trimCount(root, rel, text);
+      checkDecisions(add, rel, text, rowLimit, count && { ...count, trimAfter });
+    }
   }
   return findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.code.localeCompare(b.code));
 }

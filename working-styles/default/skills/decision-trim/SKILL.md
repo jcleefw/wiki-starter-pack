@@ -10,7 +10,7 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
 
 ## When
 
-- The guard prints `DECISIONS-TRIM`: 15 or more decisions were added to a file since the last trim.
+- The guard prints `DECISIONS-TRIM`: `decisions.trimAfter` (in `pack/wiki.config.json`) or more decisions were added to a file since the last trim.
 - The user asks. Do not trim earlier on your own: grouping needs enough rows to show patterns.
 
 ## Steps

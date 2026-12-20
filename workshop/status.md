@@ -50,4 +50,4 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 | Item | Owner |
 |---|---|
 | On the first test-project runs, whether the same "Not in the wiki" question from `/ask` comes back. If it does, design a gaps list from those cases. | Builder |
-| Whether the default row limit for the `decisions.md` warning (set in `wiki.config.json`) is right. Check it against the workshop's own `decisions.md` until the pack is finished. | Builder |
+| Whether the defaults for the `decisions.md` warnings in `wiki.config.json`, `rowLimit` and `trimAfter`, are right. Check it against the workshop's own `decisions.md` until the pack is finished. | Builder |

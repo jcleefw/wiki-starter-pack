@@ -222,3 +222,27 @@ test('decisions.md: reaching the row limit is a warning, and check exits 0', () 
 test('sources: the .gitkeep of an empty folder is not a source', () => {
   assert.deepEqual(checkWiki({ root: makeWiki({ 'sources/.gitkeep': '' }) }), []);
 });
+
+test('decisions.md: rows added since the last "decisions trim:" commit warn at decisions.trimAfter', () => {
+  const rows = (...dates) => decisions('[A](#a)', table('A', ...dates));
+  const root = makeWiki({ 'decisions.md': rows('2026-03-01') });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "decisions": { "rowLimit": 100, "trimAfter": 2 } }');
+  const env = { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' };
+  const git = (...args) => spawnSync('git', args, { cwd: root, env, encoding: 'utf8' });
+  const file = path.join(root, 'knowledge-areas', 'demo', 'decisions.md');
+  git('init', '-q', '-b', 'main');
+  git('add', '-A');
+  git('commit', '-q', '-m', 'start');
+  fs.writeFileSync(file, rows('2026-03-03', '2026-03-02', '2026-03-01'));
+  const [f] = withCode(root, 'DECISIONS_TRIM');
+  assert.equal(f.warn, true);
+  assert.match(f.message, /^2 rows added since \d{4}-\d{2}-\d{2}, at or past decisions\.trimAfter \(2\)/);
+  git('commit', '-q', '-am', 'decisions trim: merged rows');
+  assert.deepEqual(withCode(root, 'DECISIONS_TRIM'), [], 'a trim commit resets the count');
+});
+
+test('decisions.md: outside git there is no trim count', () => {
+  const root = makeWiki({ 'decisions.md': decisions('[A](#a)', table('A', '2026-03-02', '2026-03-01')) });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "decisions": { "rowLimit": 100, "trimAfter": 1 } }');
+  assert.deepEqual(withCode(root, 'DECISIONS_TRIM'), []);
+});

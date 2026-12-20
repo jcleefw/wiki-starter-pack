@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, git, readText } from './lib.mjs';
-import { DECISIONS_FILE, DECISION_FILES, LONG_ROW, decisionCounts, TRIM_AT } from './decisions-check.mjs';
+import { DECISIONS_FILE, DECISION_FILES, LONG_ROW, decisionCounts, trimAt } from './decisions-check.mjs';
 
 const OVERLAP = 0.4;
 const isRow = (line) => /^\| \d{4}-\d{2}-\d{2} \|/.test(line);
@@ -60,7 +60,7 @@ export function main(argv, root = DEFAULT_ROOT) {
   const files = argv[0] ? [argv[0]] : DECISION_FILES;
   for (const f of files) {
     const c = decisionCounts(root, f);
-    if (c) console.log(`# ${f}: ${c.added} decisions added since ${c.since} (trim at ${TRIM_AT}), ${c.long} long rows`);
+    if (c) console.log(`# ${f}: ${c.added} decisions added since ${c.since} (trim at ${trimAt()}), ${c.long} long rows`);
     let flags;
     try { flags = decisionsTrim(root, f); } catch { continue; }
     for (const x of flags) console.log(`${x.topic}\t${x.line}\t${x.reason}\t${x.text.slice(0, 110)}`);

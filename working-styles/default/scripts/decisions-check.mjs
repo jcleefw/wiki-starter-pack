@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, git } from './lib.mjs';
+import { loadConfig } from '../../../pack/scripts/lib.mjs';
 
 export const DECISIONS_FILE = 'workshop/decisions.md';
 
@@ -119,7 +120,8 @@ function longWarnings(files, root) {
 // --- Decision counter: rows added since the last trim, per decision file ---
 // The last trim is the latest commit whose subject starts "decisions trim:". With none yet, the count starts at the commit
 // that added this counter. Nothing is stored in a file, so a count cannot go stale. Warns only.
-export const TRIM_AT = 15;
+// The threshold is decisions.trimAfter in pack/wiki.config.json, so the workshop's own file tests the pack default.
+export const trimAt = (root = DEFAULT_ROOT) => loadConfig(path.join(root, 'pack')).decisions.trimAfter;
 export const TRIM_SUBJECT = 'decisions trim:';
 const COUNTER_MARK = 'DECISIONS-COUNT';
 
@@ -141,7 +143,7 @@ export function decisionCounts(root, file, base = trimBase(root)) {
   return { added: rowsOf(after).filter((r) => !had.has(r)).length, long: rowsOf(after).filter((r) => r.length > LONG_ROW).length, since };
 }
 
-export function counterWarnings(files, root = DEFAULT_ROOT, threshold = TRIM_AT) {
+export function counterWarnings(files, root = DEFAULT_ROOT, threshold = trimAt(root)) {
   const base = trimBase(root);
   const out = [];
   for (const f of DECISION_FILES) {

@@ -111,7 +111,7 @@ test('decisions-check: each new or reworded row reports its length', () => {
   assert.deepEqual(rowLengths(HEAD, HEAD), []);
 });
 
-import { counterWarnings, decisionCounts, missingRowWarnings, TRIM_SUBJECT } from '../decisions-check.mjs';
+import { counterWarnings, decisionCounts, missingRowWarnings, TRIM_SUBJECT, trimAt } from '../decisions-check.mjs';
 
 const rowN = (n) => `| 2026-12-1${n % 10} | **Rule ${n}.** |`;
 
@@ -140,6 +140,14 @@ test('decision counter: warns "run decision trim" at the threshold, even when th
   const w = counterWarnings(['AGENTS.md'], dir, 2);
   assert.equal(w[0].code, 'DECISIONS-TRIM');
   assert.match(w[0].msg, /run decision trim/);
+});
+
+test('decision counter: the threshold is decisions.trimAfter in pack/wiki.config.json, 30 when unset', () => {
+  const { dir } = repo();
+  assert.equal(trimAt(dir), 30);
+  fs.mkdirSync(path.join(dir, 'pack'));
+  fs.writeFileSync(path.join(dir, 'pack', 'wiki.config.json'), '{ "decisions": { "trimAfter": 40 } }');
+  assert.equal(trimAt(dir), 40);
 });
 
 test('decision counter: no trim commit and no counter commit yet means no count', () => {

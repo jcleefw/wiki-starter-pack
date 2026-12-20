@@ -58,3 +58,10 @@ test('config: decisions.rowLimit defaults to 100, a project sets its own, a bad 
   assert.throws(() => loadConfig(wikiWith('{ "decisions": { "rowLimit": 0 } }')), /decisions\.rowLimit/);
   assert.throws(() => loadConfig(wikiWith('{ "decisions": { "rowLimit": "100" } }')), /decisions\.rowLimit/);
 });
+
+test('config: decisions.trimAfter defaults to 30, survives a project that sets only rowLimit, a bad one throws', () => {
+  assert.equal(loadConfig(wikiWith()).decisions.trimAfter, 30);
+  assert.equal(loadConfig(wikiWith('{ "decisions": { "rowLimit": 150 } }')).decisions.trimAfter, 30);
+  assert.equal(loadConfig(wikiWith('{ "decisions": { "trimAfter": 40 } }')).decisions.trimAfter, 40);
+  assert.throws(() => loadConfig(wikiWith('{ "decisions": { "trimAfter": 0 } }')), /decisions\.trimAfter/);
+});
