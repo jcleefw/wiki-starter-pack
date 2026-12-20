@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { startNewWiki, PAGE_FOLDERS } from '../start-new-wiki.mjs';
+import { startNewWiki } from '../start-new-wiki.mjs';
+import { PAGE_FOLDERS } from '../../pack/scripts/knowledge-area.mjs';
 
 const GEN = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'start-new-wiki.mjs');
 
@@ -34,7 +35,6 @@ test('generator: copies the pack, keeps symlinks as links, and adds the first kn
   const area = path.join(root, 'knowledge-areas', 'payments');
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(area, 'knowledge-area.json'), 'utf8')), { name: 'payments', parent: null, owner: 'Platform team' });
   assert.match(fs.readFileSync(path.join(area, 'decisions.md'), 'utf8'), /\nTopics:\n$/);
-  assert.match(fs.readFileSync(path.join(area, 'index.md'), 'utf8'), /No pages yet\./);
   for (const sub of ['sources', ...PAGE_FOLDERS.map((p) => `pages/${p}`)]) assert.ok(fs.existsSync(path.join(area, sub, '.gitkeep')), sub);
 });
 

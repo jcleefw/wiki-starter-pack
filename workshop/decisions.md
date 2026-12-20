@@ -29,6 +29,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | `scripts/knowledge-area.mjs new <name>` adds a knowledge area, and the generator uses the same writer. Adding one by hand also works: the guard allows a `.gitkeep` under `pages/` outside an ingest. Reason: one command misses no piece. |
 | 2026-12-20 | The pack calls a team's, epic's or whole wiki's folder a "knowledge area", in full in prose, folders, files and flags. An agent reads "area" as the same thing when it is obvious, and asks when it is not. Rejected: "scope" (clashes with "scope of work" in sources) and "wing". |
 | 2026-12-20 | A knowledge area's `decisions.md` starts with a Topics line. An agent reads that line, then only the topic it works in, and files a new row the same way. When no topic fits, it suggests a new topic to the user. Reason: reading the whole file costs context every session. |
 | 2026-12-19 | A wiki is built from knowledge areas: a team, an epic, or the whole wiki. Each knowledge area has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. |

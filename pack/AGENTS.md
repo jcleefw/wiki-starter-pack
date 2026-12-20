@@ -6,6 +6,7 @@ Every session in this wiki reads this file. It holds only what a folder listing 
 
 - Each knowledge area is a folder in `knowledge-areas/<knowledge-area>/`: raw files in `knowledge-areas/<knowledge-area>/sources/`, the wiki in `knowledge-areas/<knowledge-area>/pages/`.
 - The user may say "area" for a knowledge area. When it is unclear which they mean, ask.
+- Add a knowledge area with `node scripts/knowledge-area.mjs new <name>`.
 - How pages are written: `rules/writing-rules.md`. What the add step removes from a source: `rules/redaction.md`.
 - Scripts write each knowledge area's `index.md`, `log.md` and `ingested.json`. Never edit them by hand.
 

@@ -11,21 +11,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { KNOWLEDGE_AREA_NAME } from '../pack/scripts/lib.mjs';
-import { buildIndex } from '../pack/scripts/ingest.mjs';
+import { writeKnowledgeArea } from '../pack/scripts/knowledge-area.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PACK = path.join(REPO, 'pack');
-
-// The page folders a knowledge area starts with. Each holds a .gitkeep, so git keeps it
-// and the AGENTS.md map check finds it.
-export const PAGE_FOLDERS = ['subjects', 'concepts', 'how-to', 'answers'];
-
-const DECISIONS = `# Decisions
-
-Rules this knowledge area adds to the pack's defaults. Each topic is a \`## \` heading over a \`| Date | Decision |\` table, newest first. Read the Topics line, then only the topic you work in. A new row goes at the top of its topic's table. When no topic fits, suggest a new topic to the user, then add its heading and list it on the Topics line.
-
-Topics:
-`;
 
 const INSTALLED = `# Installed
 
@@ -66,18 +55,6 @@ function isLink(file) {
   try { return fs.lstatSync(file).isSymbolicLink(); } catch { return false; }
 }
 
-// Writes the first knowledge area's folder.
-export function writeKnowledgeArea(root, name, owner = '') {
-  const dir = path.join(root, 'knowledge-areas', name);
-  for (const sub of ['sources', ...PAGE_FOLDERS.map((p) => `pages/${p}`)]) {
-    fs.mkdirSync(path.join(dir, sub), { recursive: true });
-    fs.writeFileSync(path.join(dir, sub, '.gitkeep'), '');
-  }
-  fs.writeFileSync(path.join(dir, 'knowledge-area.json'), `${JSON.stringify({ name, parent: null, owner }, null, 2)}\n`);
-  fs.writeFileSync(path.join(dir, 'decisions.md'), DECISIONS);
-  fs.writeFileSync(path.join(dir, 'index.md'), buildIndex(dir));
-}
-
 export function startNewWiki({ target, knowledgeArea, owner = '' }) {
   if (!target) throw new UserError('name the folder for the new wiki');
   if (!KNOWLEDGE_AREA_NAME.test(knowledgeArea || '')) {
@@ -115,7 +92,7 @@ function main() {
     console.log('The commit guard is on. It refuses commits on main, so create a branch before your first change:');
     console.log('  git switch -c setup');
   } catch (e) {
-    if (!(e instanceof UserError)) throw e;
+    if (!(e instanceof UserError) && !e.userFacing) throw e;
     console.error(`start-new-wiki: ${e.message}`);
     console.error('usage: node scripts/start-new-wiki.mjs <folder> --knowledge-area <name> [--owner <name>]');
     process.exitCode = 1;
