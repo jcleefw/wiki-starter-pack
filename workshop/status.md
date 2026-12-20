@@ -33,6 +33,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
 | A tutorial that triggers for a first-time user. | Builder |
 | Move the session-analysis skill into the starter pack. | Builder |
+| Feature flags for default extensions, such as each kind of check and restriction (the reader block, the stale-path check, the keyword hook): which can be turned off, where the flag lives, and how it fits the governing, default and optional extension levels. | Builder |
 
 ## Next: restructure, resume here
 
