@@ -10,6 +10,7 @@
 //   BRANCH_MAIN          a commit on main or master. Changes reach main by pull request.
 //   PAGE_OUTSIDE_INGEST  a staged page, index.md, log.md or ingested.json while no ingest
 //                        of that knowledge area runs. Only the running ingest writes pages.
+//                        A .gitkeep under pages/ is allowed, so a knowledge area added by hand keeps its folders.
 //   SOURCE_PATTERN       a staged source that still holds a format the add patterns remove.
 //   READER_COMMIT        any commit while USER_TYPE in the profile is reader. A missing profile does not block.
 //   MAP_STALE            a path in AGENTS.md that does not exist, on every commit.
@@ -21,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, git, toPosix } from './lib.mjs';
-import { redact } from './add.mjs';
+import { redact, KEEP_FILE } from './add.mjs';
 import { checkWiki, checkMap } from './check.mjs';
 import { readProfile } from './profile.mjs';
 import { LOCK_FILE, STATE_FILE } from './ingest.mjs';
@@ -35,7 +36,7 @@ function inKnowledgeArea(file) {
   return m ? { knowledgeArea: m[1], rest: m[2] } : null;
 }
 
-const ingestOwned = (rest) => rest.startsWith('pages/') || ['index.md', 'log.md', STATE_FILE].includes(rest);
+const ingestOwned = (rest) => (rest.startsWith('pages/') && path.posix.basename(rest) !== KEEP_FILE) || ['index.md', 'log.md', STATE_FILE].includes(rest);
 
 function isText(file) {
   const buf = fs.readFileSync(file);

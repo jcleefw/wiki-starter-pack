@@ -42,6 +42,12 @@ test('pages, index, log and ingested.json commit only while an ingest of their k
   assert.deepEqual(codes(run(root, staged)), []);
 });
 
+test('a .gitkeep under pages/ commits without an ingest, so a knowledge area added by hand keeps its folders', () => {
+  const { root, write } = makeWiki();
+  write('knowledge-areas/demo/pages/how-to/.gitkeep', '');
+  assert.deepEqual(codes(run(root, ['knowledge-areas/demo/pages/how-to/.gitkeep'])), []);
+});
+
 test('a staged source that still holds a pattern is refused, with its line', () => {
   const { root, write } = makeWiki();
   write('knowledge-areas/demo/sources/notes.md', '---\nadded: "2026-03-02 10:00"\n---\nMail ops@example.com\n');
