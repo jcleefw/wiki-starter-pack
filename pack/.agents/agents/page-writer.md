@@ -24,7 +24,7 @@ One of these:
 ## Do
 
 1. For each page named, read it if it exists. A new page starts from its kind's template.
-2. Write each fact where the template puts it, with its footnote. Follow "Facts" and "Footnotes".
+2. Write each fact where the template puts it, with its footnote. Follow "Facts" and "Footnotes". The fact's kind says whether its date stays: only a decision, commitment or question keeps it. A fact that replaces an earlier one takes its place.
 3. Remove each fact listed under "Facts to remove", and its footnote if nothing else uses it.
 4. Remove an open question that a new fact answers.
 5. For a saved answer: look in `pages/answers/` for a page on the same topic first. Extend it if there is one. Write a new page only if there is not.

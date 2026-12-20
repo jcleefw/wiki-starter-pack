@@ -51,7 +51,7 @@ The limit applies per site.[^1]
 
 - A page cites files in `sources/`.
 - A saved answer cites the pages it drew from, such as `pages/subjects/api.md`.
-- Dates go in the sentence, and only on decisions, commitments and the date a question was asked. {#DATES_ONLY_ON_DECISIONS}
+- Dates go in the sentence, and only on decisions, commitments and the date a question was asked. The fact finder gives each fact its kind. A statement has no date, and never names its meeting by position, such as "the meeting before". {#DATES_ONLY_ON_DECISIONS}
 
 ## Open questions
 

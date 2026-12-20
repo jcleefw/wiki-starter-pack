@@ -51,6 +51,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The fact finder tags each fact as a decision, commitment, question or statement, and only the first three keep their date on the page. Reason: in the test runs, writers could not tell a decision from a statement, and dates on statements caused most blocks. |
 | 2026-12-20 | Grouped ingest is a pack default: `ingest.mjs start` splits changed sources into groups, oldest first, and the agents run once per group before one commit. Reason: a backlog's first ingest overloads one writer on day one, before evolve could add a catalog fix. |
 | 2026-12-20 | A page never leaves a statement hanging: a sentence that introduces what follows says what it is, such as "The sources disagree on the timeout, each with its reason". The reviewer blocks one. Reason: a test page opened a conflict with a bare "the sources disagree". |
 | 2026-12-20 | A newer source replaces an older fact only when it says it changes it. Otherwise the page shows both and lists the conflict under Open questions. Reason: newest-wins drops real conflicts. The test runs' writers split on this. |

@@ -25,6 +25,7 @@ What `ingest.mjs start` printed: the knowledge area, the changed sources, the re
 4. Read the pages that cite a changed source. Mark each fact there that the source no longer states.
 5. For each removed source, list the facts that cite it on each page.
 6. Mark a fact that answers an open question on a page, or contradicts a fact from another source.
+7. Give each fact its kind: a **decision** (the group agreed or ruled), a **commitment** (someone will do something by a time), a **question** (asked, not answered) or a **statement** (anything else, such as a report or an opinion). Give the date of a decision, commitment or question. A decision that replaces an earlier one says so in its note.
 
 ## Return
 
@@ -32,8 +33,9 @@ What `ingest.mjs start` printed: the knowledge area, the changed sources, the re
 Facts:
 - <one sentence>
   source: sources/<file>
+  kind: decision <date> | commitment <date> | question <date> | statement
   page: pages/<folder>/<name>.md (existing | new <kind>)
-  note: answers an open question | contradicts pages/<folder>/<name>.md | none
+  note: answers an open question | contradicts pages/<folder>/<name>.md | replaces "<the earlier fact>" | none
 Facts to remove:
 - pages/<folder>/<name>.md: "<the fact as written>", cites sources/<file>
 Sources with nothing for the wiki:
