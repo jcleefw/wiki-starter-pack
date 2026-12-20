@@ -25,6 +25,7 @@ import { DEFAULT_ROOT, git, toPosix } from './lib.mjs';
 import { redact, KEEP_FILE } from './add.mjs';
 import { checkWiki, checkMap } from './check.mjs';
 import { readProfile } from './profile.mjs';
+import { logViolations } from './violations.mjs';
 import { LOCK_FILE, STATE_FILE } from './ingest.mjs';
 
 export const HOOKS_DIR = '.githooks';
@@ -109,6 +110,7 @@ function main() {
       return;
     }
     const findings = guardFindings({ root, staged: stagedFiles(root), branch: currentBranch(root) });
+    logViolations(root, findings, 'guard');
     for (const f of findings) console.error(`${f.warn ? 'warning ' : ''}${f.code}  ${f.file}${f.line ? `:${f.line}` : ''}  ${f.message}`);
     if (findings.some((f) => !f.warn)) {
       console.error('guard: commit refused.');

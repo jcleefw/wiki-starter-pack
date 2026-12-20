@@ -133,7 +133,7 @@ test('cli: prints findings and exits 1, exits 0 when clean', () => {
   const dirty = makeWiki({ 'pages/concepts/a.md': 'No front matter.\n' });
   const copy = (root) => {
     fs.mkdirSync(path.join(root, 'scripts'), { recursive: true });
-    for (const f of ['check.mjs', 'lib.mjs', 'add.mjs', 'profile.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), f), path.join(root, 'scripts', f));
+    for (const f of ['check.mjs', 'lib.mjs', 'add.mjs', 'profile.mjs', 'violations.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), f), path.join(root, 'scripts', f));
     return path.join(root, 'scripts', 'check.mjs');
   };
   let r = spawnSync('node', [copy(dirty)], { encoding: 'utf8' });
@@ -221,7 +221,7 @@ test('decisions.md: reaching the row limit is a warning, and check exits 0', () 
   assert.equal(f.code, 'DECISIONS_ROWS');
   assert.equal(f.warn, true);
   fs.mkdirSync(path.join(root, 'scripts'));
-  for (const s of ['check.mjs', 'lib.mjs', 'add.mjs', 'profile.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), s), path.join(root, 'scripts', s));
+  for (const s of ['check.mjs', 'lib.mjs', 'add.mjs', 'profile.mjs', 'violations.mjs']) fs.copyFileSync(path.join(path.dirname(CHECK), s), path.join(root, 'scripts', s));
   const r = spawnSync(process.execPath, [path.join(root, 'scripts', 'check.mjs')], { cwd: root, encoding: 'utf8' });
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /warning DECISIONS_ROWS/);

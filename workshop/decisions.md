@@ -77,6 +77,8 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The pack's diary-row refusal, rule ID check and violation log are defaults a wiki may turn off, listed for the feature flags discussion. Reason: they began as workshop choices, and the pack's user decides. |
+| 2026-12-20 | Violations are counted from check hits and session analysis, never the agent's own report, per rule ID. Counted: refusals and warnings that mark a break, `DECISIONS_LONG` included. In this repo a GitHub Action posts the count table on each PR. A pack wiki shows it as its user chooses. |
 | 2026-12-20 | A rule with no check ends with its ID as a brace tag, `{#ONE_QUESTION}`. The guard and `check.mjs` refuse an ID used twice or not in upper case with `_`. Rejected: a "Rule: ID." sentence, longer on every line. |
 | 2026-12-20 | A rule's ID is the code its check prints, written with `_`. A rule with no check gets a code in the same form, next to the rule. Rejected: numbered IDs mapped to codes. Reason: one name per rule, and no map to keep current. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. The pack guard does not. Reason: the workshop is public, and a wiki's sources and pages may rightly name people. |
@@ -86,6 +88,5 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 | 2026-12-20 | `check.mjs` refuses a knowledge area's `decisions.md` whose Topics line and `## ` headings disagree. Reason: agents read by the Topics line, so a topic missing from it is never read. |
 | 2026-12-20 | `check.mjs` reports `MAP_STALE` for a path in `AGENTS.md` that does not exist. Reason: only a structural change can break the map, and the check catches it before the commit. |
 | 2026-12-20 | The guard refuses every commit while `USER_TYPE` is `reader`. A missing profile does not block. Reason: a git hook binds every harness and person, and prose binds only the agent. |
-| 2026-12-19 | Violations are counted from check hits and offline session analysis, never from the agent's own report, in a machine log per rule ID. People see only a count table at trim time. Reason: self-reported gates and prose rules failed in every session analysis. |
 | 2026-12-19 | A behaviour that keeps going wrong becomes a check that refuses. A check the agent reports on itself becomes one a script runs, and key checks also run in the git pre-commit hook. |
 | 2026-12-19 | Length stays a warning, because a decision row may need more than 300 characters. Diary style is refused: dated narration, "said/confirmed" history, or several dates in one row or status line. Reason: length can carry facts, but diary style never helps a reader. |

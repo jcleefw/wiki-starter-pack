@@ -1,6 +1,6 @@
 // The check step: footnotes, placeholders, front matter, links, timestamps, each knowledge area's
 // decisions.md, the AGENTS.md map and the rule IDs.
-// Reports only, never changes a file. Exits 1 when it finds a problem. A warning alone exits 0.
+// Reports only, never changes a page or source. It adds each refusal to the violation log (scripts/violations.mjs). Exits 1 when it finds a problem. A warning alone exits 0.
 //   node scripts/check.mjs [--knowledge-area <name>]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +10,7 @@ import {
   DEFAULT_ROOT, loadConfig, readText, toPosix, walk,
   parseFrontMatter, parseFootnotes, isPathTarget, isTimestamp,
 } from './lib.mjs';
+import { logViolations } from './violations.mjs';
 import { ADDED_FILE, readAdded, isSource } from './add.mjs';
 
 // The fields every page's front matter must hold. Templates may add more.
@@ -338,6 +339,7 @@ function main() {
     console.error(`check: ${e.message}`);
     process.exit(1);
   }
+  logViolations(DEFAULT_ROOT, findings, 'check');
   for (const f of findings) console.log(`${f.warn ? 'warning ' : ''}${f.code}  ${f.file}:${f.line}  ${f.message}`);
   const problems = findings.filter((f) => !f.warn).length;
   console.log(problems ? 'check: problems found' : findings.length ? 'check: clean, with warnings' : 'check: clean');
