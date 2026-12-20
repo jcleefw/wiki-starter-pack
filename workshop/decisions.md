@@ -2,7 +2,7 @@
 
 Decisions about how the starter pack is built and how this workshop works. A record, grouped by topic, newest first within each topic. The workshop rules are in [AGENTS.md](../AGENTS.md) and the working style in [working-styles/default/AGENTS.md](../working-styles/default/AGENTS.md): a row never repeats one. Open work is in [status.md](status.md).
 
-Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design), [Checks](#checks)
+Topics: [Direction and scope](#direction-and-scope), [Wiki setup](#wiki-setup), [Scopes](#scopes), [Adding sources](#adding-sources), [Ingest and pages](#ingest-and-pages), [Agents and keywords](#agents-and-keywords), [Catalogs and evolve](#catalogs-and-evolve), [Checks](#checks)
 
 ## Direction and scope
 
@@ -15,42 +15,68 @@ Topics: [Direction and scope](#direction-and-scope), [Pack design](#pack-design)
 | 2026-12-19 | Two test projects besides the benchmark wiki: a synthetic client project as committed test data, and an open-source project as the messy real-world run. Reason: the first checks each part against known truth, the second checks the mess signals. |
 | 2026-12-19 | The benchmark wiki is the test bed: a real client wiki, run locally only. Its history shows a wiki that started small and matured. Reason: it proves the migration path, and its data is client data. |
 
-## Pack design
+## Wiki setup
+
+| Date | Decision |
+|---|---|
+| 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
+| 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
+| 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
+| 2026-12-19 | The roles are Reader, Maintainer, Builder and Scope owner. Maintainer merges the old Contributor and Power user. |
+
+## Scopes
+
+| Date | Decision |
+|---|---|
+| 2026-12-20 | A scope's `decisions.md` starts with a Topics line. An agent reads that line, then only the topic it works in, and files a new row the same way. When no topic fits, it suggests a new topic to the user. Reason: reading the whole file costs context every session. |
+| 2026-12-19 | A wiki is built from scopes: a team, an epic, or the whole wiki. Each scope has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. |
+| 2026-12-19 | Scope folders stay flat and name their parent in `scope.json`. Reason: an epic can move to another team without moving folders or breaking links. |
+| 2026-12-19 | The seed ships one empty scope folder, `scopes/<project>/`, named by the generator script, with its own index and log, so adding a scope is adding a folder. Reason: "main" clashes with the git branch, and a scope with its own index and log can move or retire alone. |
+| 2026-12-19 | A scope-only rule goes in that scope's `decisions.md`, not a catalog. Reason: a fix changes the machinery every scope shares. |
+
+## Adding sources
+
+| Date | Decision |
+|---|---|
+| 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`, and the add report names it. Reason: holds are rare, and frequent ones mean the person adding sources needs help. |
+| 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |
+| 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
+| 2026-12-19 | A name already in a scope's `sources/` is refused: `--replace` for a new version, `--name` for a different file. The add agent picks a `--name` itself, and asks before `--replace`. Reason: `--replace` overwrites, and `--name` loses nothing. |
+
+## Ingest and pages
+
+| Date | Decision |
+|---|---|
+| 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
+| 2026-12-20 | A page fix (`ingest.mjs start --fix`) or a saved answer (`--answer`) is a small ingest: it takes the lock with no sources, and the reviewer checks only the changed pages. `--answer` may change only `pages/answers/`. Reason: the guard refuses a page commit outside a run, and a full ingest is overkill. |
+| 2026-12-20 | Ingest reads each committed source whose content differs from the version in the scope's `ingested.json`, which holds content hashes, not commits. Reason: a squash or rebase would make a read source look unread, or the reverse. |
+| 2026-12-19 | The main page kind is the subject page, and the project names its subject kind. Reason: no domain is built in. |
+
+## Agents and keywords
 
 | Date | Decision |
 |---|---|
 | 2026-12-20 | The pack's `AGENTS.md` is a short map with pointers and copies no rule text. A line goes in only if `ls` or a name cannot tell it, and the map names structure, never pages or sources. Reason: every session reads it in full, and it returns after a compaction. |
-| 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. `clear?` is not a default. Reason: the rows still work where an editor runs no hooks. |
-| 2026-12-20 | Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: a user adds their own without touching the pack. |
-| 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
-| 2026-12-19 | `add` accepts any text file. A Markdown source carries its fields in front matter, and any other format gets a row in its scope's `sources/ADDED.md`. Reason: front matter breaks a `.csv` or `.json` file. Binary files wait for a later discussion. |
-| 2026-12-20 | A page fix with no changed source is a small ingest: `ingest.mjs start --fix` takes the lock with no sources, and the reviewer checks only the changed pages. Reason: the guard refuses a page commit outside a run. |
-| 2026-12-20 | Saving an answer is a small ingest: `ingest.mjs start --answer` takes the lock with no sources, only `pages/answers/` may change, and the reviewer checks only the answer page. Reason: a saved answer is a trusted page, and a full ingest is overkill. |
-| 2026-12-20 | Ingest reads each committed source whose content differs from the version in the scope's `ingested.json`, which holds content hashes, not commits. Reason: a squash or rebase would make a read source look unread, or the reverse. |
-| 2026-12-20 | A source the add agent judges unsafe or useless, or is unsure of, moves to the git-ignored `scopes/<scope>/held/` with its reason in `HELD.md`, and the add report names it. Reason: holds are rare, and frequent ones mean the person adding sources needs help. |
+| 2026-12-20 | The seed ships the `discuss` and `proof` keywords: rows in `AGENTS.md`, and `scripts/keywords.mjs`, which blocks file changes. Personal keywords live in a git-ignored `.agents/keywords.local.json`, read by the same hook as the defaults in `wiki.config.json`. Reason: the rows work where no hooks run, and a user adds keywords without touching the pack. |
 | 2026-12-20 | Each agent names the cheapest model that does its job well, such as `haiku` for the redaction checker. Reason: a session on an expensive model should not pay its rate for simple work. |
-| 2026-12-19 | A name already in a scope's `sources/` is refused: `--replace` for a new version, `--name` for a different file. The add agent picks a `--name` itself, and asks before `--replace`. Reason: `--replace` overwrites, and `--name` loses nothing. |
-| 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
-| 2026-12-19 | The seed ships one empty scope folder, `scopes/<project>/`, named by the generator script, with its own index and log. Reason: "main" clashes with the git branch, and a scope with its own index and log can move or retire alone. |
-| 2026-12-19 | Timestamps use one format across sources, pages and logs, set in `wiki.config.json`. The pack ships `YYYY-MM-DD HH:mm` as the default, and scripts never hard-code a format. Reason: the user dictates how times are written. |
-| 2026-12-19 | The seed ships no fetcher: sources are added by hand, and each tool's fetcher is a catalog fix. The step that brings a source in is called "add". |
-| 2026-12-19 | The roles are Reader, Maintainer, Builder and Scope owner. Maintainer merges the old Contributor and Power user. |
-| 2026-12-19 | The main page kind is the subject page, and the project names its subject kind. Reason: no domain is built in. |
+
+## Catalogs and evolve
+
+| Date | Decision |
+|---|---|
 | 2026-12-19 | A wiki starts as a pattern plus a seed and migrates to a questionnaire-built setup when it grows messy. A human makes the "too messy" call, and the agent shows the signals. Reason: setup answers come from seeing the sources. |
-| 2026-12-19 | A wiki is built from scopes: a team, an epic, or the whole wiki. Each scope has its own sources, guides, pages, decisions and owners, and shared knowledge sits above them. The seed starts with one scope folder, so adding a scope is adding a folder. |
-| 2026-12-19 | Scope folders stay flat and name their parent in `scope.json`. Reason: an epic can move to another team without moving folders or breaking links. |
-| 2026-12-19 | A project starts by cloning the starter-pack repo and running the generator script, which copies `pack/` into a new repo. Rejected for now: a GitHub template repo (two repos to keep in step). An agent bootstrap skill may come later and reuse the script. |
 | 2026-12-19 | A wiki's catalogs live in its own repo: each scope has its own, and a shared catalog sits over several scopes, such as an organization's teams or one team's projects. A wiki never fetches from the starter repo, so `wiki.config.json` has no pointer to it. |
-| 2026-12-19 | A scope-only rule goes in that scope's `decisions.md`, not a catalog. Reason: a fix changes the machinery every scope shares. |
-| 2026-12-19 | `pack/` is a new wiki repo's day-one root. `catalog/` and `working-styles/` sit beside it in the workshop. Per-user settings (time zone, role, name) ship in the pack, and each person's answers stay in a local, Git-ignored file. |
+| 2026-12-19 | A shared extension is governing (no opt-out, owner only), default (a scope may opt out by a decision row with a reason, which check lists) or optional (only scopes that list it). Evolve suggests default for a rule that moves up. Reason: an early move must not bind later scopes. |
 | 2026-12-19 | `evolve` ships in `pack/` and runs inside the wiki, reading only that wiki's catalogs. Reason: running it from the starter repo would load the workshop rules. |
 
 ## Checks
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | `check.mjs` warns when a scope's `decisions.md` reaches a row count set in `wiki.config.json`, 100 by default. The person then trims it or asks for evolve. Reason: every session reads the file, and only a person can judge what to cut. |
+| 2026-12-20 | `check.mjs` refuses a scope's `decisions.md` whose Topics line and `## ` headings disagree. Reason: agents read by the Topics line, so a topic missing from it is never read. |
 | 2026-12-20 | `check.mjs` reports `MAP_STALE` for a path in `AGENTS.md` that does not exist. Reason: only a structural change can break the map, and the check catches it before the commit. |
 | 2026-12-20 | The guard refuses every commit while `USER_TYPE` is `reader`. A missing profile does not block. Reason: a git hook binds every harness and person, and prose binds only the agent. |
 | 2026-12-19 | Violations are counted from check hits and offline session analysis, never from the agent's own report, in a machine log per rule ID. People see only a count table at trim time. Reason: self-reported gates and prose rules failed in every session analysis. |
-| 2026-12-19 | A recurring behaviour graduates into a check that refuses. Knowledge graduates into `AGENTS.md`. Self-reported gates become independent ones, and key checks also run in the git pre-commit hook. |
+| 2026-12-19 | A recurring behaviour graduates into a check that refuses. Self-reported gates become independent ones, and key checks also run in the git pre-commit hook. |
 | 2026-12-19 | Length stays a warning: a decision row over 300 characters may need it. Diary style blocks: dated narration, "said/confirmed" history or several dates in one row or status line. Reason: length can carry facts, diary style never helps a reader. |

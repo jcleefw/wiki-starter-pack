@@ -33,6 +33,8 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | `project/overrides.md` and `project/decisions.md` both hold a project's own rules. Is one of them redundant? | Builder |
 | A tutorial that triggers for a first-time user. | Builder |
 | Move the session-analysis skill into the starter pack. | Builder |
+| Graduation: keep a scope's `decisions.md` short by moving rows up into `rules/` or a catalog. Settle where an archive of all decisions lives (evolve may fix in place or start again), where a row goes when the wiki has one scope, and who approves. Evolve stays a human request. | Builder |
+| Fallback if the Topics line misses rows: a search script, `decisions.mjs find <words>`, that prints each matching row with its topic, read from the `## ` headings. | Builder |
 | Feature flags for default extensions, such as each kind of check and restriction (the reader block, the stale-path check, the keyword hook): which can be turned off, where the flag lives, and how it fits the governing, default and optional extension levels. | Builder |
 
 ## Next: restructure, resume here
@@ -43,4 +45,11 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 |---|---|
 | Phase 3, step 1: build the seed from `PATTERN.md` and the seed file tree in the plan. `lib.mjs`, `wiki.config.json`, `add.mjs` (any text file, `--replace`, `--name`), `check.mjs`, `.gitignore`, `rules/redaction.md`, the redaction-checker agent, the add skill and `profile.mjs` (add takes its time zone) `ingest.mjs` (start, verdict, finish, stop), `guard.mjs` with `.githooks/pre-commit`, and `.claude/settings.json` (guard hint at session start, profile questions on each prompt) are in. The ingest, ask and check skills, their agents, `rules/writing-rules.md` and the page templates are in. The pack's `AGENTS.md` and `CLAUDE.md`, the stale-path check on `AGENTS.md`, the guard block on reader commits and `scripts/keywords.mjs` are in. Next: step 2, the generator. On the first test-project ingest, watch whether `sonnet` is enough for the reviewer, the gate most likely to need a stronger model. The generator must copy the `.claude/` symlinks as links, and create each scope's `sources/` and `pages/` folders with a `.gitkeep`, or the stale-path check on `AGENTS.md` fires on a fresh scope. | Agent |
 | After the ask skill is written, before `pack/README.md`: discuss the gaps list (the To discuss row), using the questions the wiki could not answer. | Builder |
+| Step 2 also: the pack's `AGENTS.md` rule on a scope's `decisions.md` says to read the Topics line, then the topic you work in, and to file a new row the same way. `check.mjs` warns at the row count in `wiki.config.json` (100 by default) and refuses a Topics line that disagrees with the headings. The seed's `decisions.md` starts with an empty Topics line. | Agent |
 | Give each rule an ID, add the machine violation log, and extend `diary-check`, which now reads status and plans, to decision rows. Length stays a warning. | Agent |
+
+## Watch
+
+| Item | Owner |
+|---|---|
+| Whether the default row limit for the `decisions.md` warning (set in `wiki.config.json`) is right. Check it against the workshop's own `decisions.md` until the pack is finished. | Builder |
