@@ -35,7 +35,7 @@ Some rows refer to held decision rows. Those rows stay on `initial-pack` in `.ag
 | Move the session-analysis skill into the starter pack. | Builder |
 | Graduation: keep a knowledge area's `decisions.md` short by moving rows up into `rules/` or a catalog. Settle where an archive of all decisions lives (evolve may fix in place or start again), where a row goes when the wiki has one knowledge area, and who approves. Evolve stays a human request. | Builder |
 | Fallback if the Topics line misses rows: a search script, `decisions.mjs find <words>`, that prints each matching row with its topic, read from the `## ` headings. | Builder |
-| Feature flags for default extensions, such as each kind of check and restriction (the reader block, the stale-path check, the keyword hook): which can be turned off, where the flag lives, and how it fits the governing, default and optional extension levels. | Builder |
+| Feature flags for default extensions, such as each kind of check and restriction (the reader block, the stale-path check, the keyword hook): which can be turned off, where the flag lives, and how it fits the governing, default and optional extension levels. Include the working style: the default ships with the pack, and a team tweaks it in its own wiki. Is it locked or open, and where does a team's version live, as a proper path in the wiki rather than a personal profile? | Builder |
 
 ## Next: restructure, resume here
 
