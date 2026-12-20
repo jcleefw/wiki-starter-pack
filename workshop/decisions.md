@@ -77,6 +77,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The `session-analysis` skill stays in the workshop (`working-styles/default/skills/`). A wiki that needs it gets it later as an extension flag. Reason: it reads one person's local transcripts, so it is not a default for every wiki. |
 | 2026-12-20 | The workshop log counts an unfixed break once until it is fixed, matched by rule, file and line text. Reason: the table shows how often a rule breaks, not how long a break stayed. |
 | 2026-12-20 | The workshop counts its refusals plus `STATUS_LABEL`, `DECISIONS_LONG` and `DECISIONS_DUP`. `DECISIONS_MISSING` is not counted: it asks whether a row is needed, and often none is. |
 | 2026-12-20 | The PR Action edits one comment on each push and lists only rules with breaks. It skips `PRIVATE_WORD`, whose list is local and whose hit would be public, and `MAIN_COMMIT`. Reason: the table is read at merge time. |
