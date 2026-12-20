@@ -8,6 +8,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | Run notes committed in `tests/` link with paths relative to the file. Chat reports keep full absolute paths. Reason: an absolute path holds the user's name, and the guard blocks it in this public repo. |
 | 2026-12-20 | The open-source project is `nodejs/TSC`, run locally in the sibling folder `../wiki-tests/`, never a temp folder. `tests/` keeps its run notes and paths, never its text. Reason: its minutes drift like a client's, and it has no license. |
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
 | 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |

@@ -1,6 +1,6 @@
 ---
 title: Grouped ingest
-status: draft
+status: active
 owner: Builder
 created: 2026-12-20
 updated: 2026-12-20
@@ -35,7 +35,7 @@ decisions: workshop/decisions.md#ingest-and-pages
 ## Open questions
 
 - The default group size. Settle it on a rerun of the nodejs/TSC test.
-- How a source's date is read: from its file name, or from its commit.
+- Groups follow file name order, which is oldest first only when names start with a date. Revisit if a test wiki's names do not.
 - Whether a stopped run can resume from its failed group, or must start again.
 
 ## Test
