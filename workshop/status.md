@@ -43,7 +43,7 @@ The plan is [pack-restructure.md](plans/pack-restructure.md).
 
 | Step | Owner |
 |---|---|
-| Workshop violation log: decide whether an unfixed break counts once or on every run, then set up the GitHub Action that posts the count table on each PR. | Agent |
+| Open the first pull request to main. It is the first run of the rule-breaks Action ([rule-breaks.yml](../.github/workflows/rule-breaks.yml)). | Builder |
 
 ## Watch
 

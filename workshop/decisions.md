@@ -77,6 +77,9 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | The workshop log counts an unfixed break once until it is fixed, matched by rule, file and line text. Reason: the table shows how often a rule breaks, not how long a break stayed. |
+| 2026-12-20 | The workshop counts its refusals plus `STATUS_LABEL`, `DECISIONS_LONG` and `DECISIONS_DUP`. `DECISIONS_MISSING` is not counted: it asks whether a row is needed, and often none is. |
+| 2026-12-20 | The PR Action edits one comment on each push and lists only rules with breaks. It skips `PRIVATE_WORD`, whose list is local and whose hit would be public, and `MAIN_COMMIT`. Reason: the table is read at merge time. |
 | 2026-12-20 | The pack's diary-row refusal, rule ID check and violation log are defaults a wiki may turn off, listed for the feature flags discussion. Reason: they began as workshop choices, and the pack's user decides. |
 | 2026-12-20 | Violations are counted from check hits and session analysis, never the agent's own report, per rule ID. Counted: refusals and warnings that mark a break, `DECISIONS_LONG` included. In this repo a GitHub Action posts the count table on each PR. A pack wiki shows it as its user chooses. |
 | 2026-12-20 | A rule with no check ends with its ID as a brace tag, `{#ONE_QUESTION}`. The guard and `check.mjs` refuse an ID used twice or not in upper case with `_`. Rejected: a "Rule: ID." sentence, longer on every line. |
