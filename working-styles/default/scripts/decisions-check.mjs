@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Prints the length of each new or edited row in the decision file (DECISIONS-LEN), and warns DECISIONS-LONG over 300 characters.
+// Prints the length of each new or edited row in the decision file (DECISIONS_LEN), and warns DECISIONS_LONG over 300 characters.
 // Refuses a staged decision file whose rows are not newest first within a table (DECISIONS_ORDER, orderErrors).
 // Warns when a commit edits or removes a row that is already in workshop/decisions.md, or leaves a workshop/decisions.md row and a status.md line with shared wording.
 //   decisions-check.mjs    Compare the staged workshop/decisions.md with the last commit. Always exits 0: it warns, it never blocks.
@@ -110,7 +110,7 @@ function longWarnings(files, root) {
     const after = show(root, `:${f}`);
     if (before === null || after === null) return [];
     return rowLengths(before, after).map(({ row, len }) => ({
-      code: len > LONG_ROW ? 'DECISIONS-LONG' : 'DECISIONS-LEN',
+      code: len > LONG_ROW ? 'DECISIONS_LONG' : 'DECISIONS_LEN',
       file: f,
       msg: `${len} / ${LONG_ROW} characters (${len > LONG_ROW ? `+${len - LONG_ROW}: cut it to the decision and the reason` : 'ok'}): "${row.slice(0, 70)}…"`,
     }));
@@ -123,7 +123,7 @@ function longWarnings(files, root) {
 // The threshold is decisions.trimAfter in pack/wiki.config.json, so the workshop's own file tests the pack default.
 export const trimAt = (root = DEFAULT_ROOT) => loadConfig(path.join(root, 'pack')).decisions.trimAfter;
 export const TRIM_SUBJECT = 'decisions trim:';
-const COUNTER_MARK = 'DECISIONS-COUNT';
+const COUNTER_MARK = 'DECISIONS_COUNT';
 
 function trimBase(root) {
   const find = (args) => { try { return git(root, args).trim().split('\n')[0] || null; } catch { return null; } };
@@ -152,7 +152,7 @@ export function counterWarnings(files, root = DEFAULT_ROOT, threshold = trimAt(r
     const over = c.added >= threshold;
     if (!over && !files.includes(f)) continue;
     out.push({
-      code: over ? 'DECISIONS-TRIM' : 'DECISIONS-COUNT',
+      code: over ? 'DECISIONS_TRIM' : 'DECISIONS_COUNT',
       file: f,
       msg: `${c.added} decisions added since ${c.since}, ${c.long} long rows${over ? `: run decision trim (threshold ${threshold})` : ''}`,
     });
@@ -173,7 +173,7 @@ export function missingRowWarnings(root = DEFAULT_ROOT) {
   const added = status.filter(([s, f]) => s === 'A' && /^working-styles\/[^/]+\/(?:scripts|hooks)\/[^/]+\.mjs$/.test(f)).map(([, f]) => f);
   const what = added;
   if (!what.length) return [];
-  return [{ code: 'DECISIONS-MISSING', file: DECISIONS_FILE, msg: `this branch adds ${what.join(', ')} and changes no decision row. Does it carry a decision? Add the row, or say none is needed.` }];
+  return [{ code: 'DECISIONS_MISSING', file: DECISIONS_FILE, msg: `this branch adds ${what.join(', ')} and changes no decision row. Does it carry a decision? Add the row, or say none is needed.` }];
 }
 
 export function decisionsCheck(files, root = DEFAULT_ROOT) {
@@ -190,7 +190,7 @@ function rowChecks(files, root) {
   if (before === null || after === null) return long;
   const edited = touchesDecisions
     ? editedRows(before, after).map((row) => ({
-        code: 'DECISIONS-EDIT',
+        code: 'DECISIONS_EDIT',
         file: DECISIONS_FILE,
         msg: `an existing row was edited or removed: "${row.slice(0, 90)}…". Check that editing it was a decision the user made, and say so.`,
       }))
@@ -209,7 +209,7 @@ function rowChecks(files, root) {
       if (seen.has(h.line)) continue;
       seen.add(h.line);
       dup.push({
-        code: 'DECISIONS-DUP',
+        code: 'DECISIONS_DUP',
         file: STATUS_FILE,
         msg: `"${h.line.slice(0, 90)}…" repeats wording from workshop/decisions.md ("${h.run}…"). A decision goes in workshop/decisions.md only. status.md keeps the open work and a link.`,
       });

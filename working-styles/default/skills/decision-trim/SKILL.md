@@ -1,6 +1,6 @@
 ---
 name: decision-trim
-description: Trim the decision file, workshop/decisions.md, in one pass. A script flags long rows, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions" or the guard prints DECISIONS-TRIM. Does not commit until the user has seen the result.
+description: Trim the decision file, workshop/decisions.md, in one pass. A script flags long rows, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions" or the guard prints DECISIONS_TRIM. Does not commit until the user has seen the result.
 metadata: { layer: engine }
 ---
 
@@ -10,7 +10,7 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
 
 ## When
 
-- The guard prints `DECISIONS-TRIM`: `decisions.trimAfter` (in `pack/wiki.config.json`) or more decisions were added to a file since the last trim.
+- The guard prints `DECISIONS_TRIM`: `decisions.trimAfter` (in `pack/wiki.config.json`) or more decisions were added to a file since the last trim.
 - The user asks. Do not trim earlier on your own: grouping needs enough rows to show patterns.
 
 ## Steps
@@ -38,4 +38,4 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
 7. **Commit.** After the user approves, commit with a subject that starts `decisions trim:`. That commit resets the counter. Stage by name.
 8. **Report.** Re-run the script. Say which flags remain and why.
 
-An edited or removed row prints `DECISIONS-EDIT` at commit. For a trim, say that the user approved the edit.
+An edited or removed row prints `DECISIONS_EDIT` at commit. For a trim, say that the user approved the edit.

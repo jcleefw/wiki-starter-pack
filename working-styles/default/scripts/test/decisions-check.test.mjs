@@ -60,9 +60,9 @@ test('decisions-check: reads the staged file against the last commit', () => {
   const { dir, file } = repo();
   fs.writeFileSync(file, HEAD.replace('only on facts', 'on everything'));
   sh(dir, ['add', file]);
-  const w = decisionsCheck([DECISIONS_FILE], dir).filter((x) => x.code !== 'DECISIONS-LEN');
+  const w = decisionsCheck([DECISIONS_FILE], dir).filter((x) => x.code !== 'DECISIONS_LEN');
   assert.equal(w.length, 1);
-  assert.equal(w[0].code, 'DECISIONS-EDIT');
+  assert.equal(w[0].code, 'DECISIONS_EDIT');
   assert.match(w[0].msg, /decision the user made/);
 });
 
@@ -126,7 +126,7 @@ test('decision counter: counts rows added since the last trim commit, and long r
   assert.equal(c.long, 1);
   const w = counterWarnings([DECISIONS_FILE], dir);
   assert.equal(w.length, 1);
-  assert.equal(w[0].code, 'DECISIONS-COUNT');
+  assert.equal(w[0].code, 'DECISIONS_COUNT');
   assert.match(w[0].msg, /^3 decisions added since \d{4}-\d{2}-\d{2}, 1 long rows$/);
 });
 
@@ -138,7 +138,7 @@ test('decision counter: warns "run decision trim" at the threshold, even when th
   sh(dir, ['commit', '-q', '-am', 'two rows']);
   assert.deepEqual(counterWarnings(['AGENTS.md'], dir), [], 'below the threshold and not staged: quiet');
   const w = counterWarnings(['AGENTS.md'], dir, 2);
-  assert.equal(w[0].code, 'DECISIONS-TRIM');
+  assert.equal(w[0].code, 'DECISIONS_TRIM');
   assert.match(w[0].msg, /run decision trim/);
 });
 

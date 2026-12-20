@@ -77,6 +77,7 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | A rule's ID is the code its check prints, written with `_`. A rule with no check gets a code in the same form, next to the rule. Rejected: numbered IDs mapped to codes. Reason: one name per rule, and no map to keep current. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. The pack guard does not. Reason: the workshop is public, and a wiki's sources and pages may rightly name people. |
 | 2026-12-20 | `decisions.trimAfter` in `wiki.config.json`, 30 by default, sets when `check.mjs` warns that rows added since the last `decisions trim:` commit need a review. The workshop guard reads the same field from `pack/wiki.config.json`. Reason: the workshop's file tests the pack default. |
 | 2026-12-20 | A row dated later than the row above it in the same topic table refuses the commit: the workshop guard for `workshop/decisions.md`, `check.mjs` for a knowledge area's `decisions.md`. Reason: an appended row reads as the oldest. |

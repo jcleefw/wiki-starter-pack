@@ -28,7 +28,7 @@ import { labelsIn } from '../status-trim.mjs';
 test('status labels: a bare issue number or code name is flagged', () => {
   assert.equal(labelsIn('- Level 2 waits for #53.').length, 1);
   assert.equal(labelsIn('- Rule: the `CODE_STATE` row.').length, 1);
-  assert.equal(labelsIn('- The `RULE-REMOVED` warning fires.').length, 1);
+  assert.equal(labelsIn('- The `RULE_REMOVED` warning fires.').length, 1);
 });
 
 test('status labels: a label with its meaning, or a link, is not flagged', () => {

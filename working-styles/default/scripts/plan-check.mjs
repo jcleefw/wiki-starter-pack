@@ -42,7 +42,7 @@ export function planCheck(files, root = DEFAULT_ROOT) {
   const errors = [];
   for (const f of files) {
     readText(path.join(root, f)).split('\n').forEach((line, i) => {
-      for (const h of countsIn(line)) errors.push({ code: 'PLAN-COUNT', file: f, line: i + 1, msg: `count "${h}": link to the list instead` });
+      for (const h of countsIn(line)) errors.push({ code: 'PLAN_COUNT', file: f, line: i + 1, msg: `count "${h}": link to the list instead` });
     });
   }
   return errors;

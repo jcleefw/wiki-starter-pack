@@ -22,7 +22,7 @@ The style borrows from the Google developer style guide. It applies to every fil
 
 - **A bullet list has four items or fewer.** A longer list becomes a table when the items compare, or splits under new headings when they do not. Bullets are for conditions and "do the following" lists, not for narrative facts.
 - **Procedures are numbered steps.** Introduce them with one sentence. One action per step, starting with a verb. Start an optional step with "Optional:".
-- **Decisions are plain sentences.** Write the decision and its reason as one or two short sentences, in the active voice, with the reason next to the decision. Keep a row under 300 characters. Cut a clause if a future agent would act the same without it, but keep a rejected option someone may propose again. The guard warns `DECISIONS-LONG` above the limit.
+- **Decisions are plain sentences.** Write the decision and its reason as one or two short sentences, in the active voice, with the reason next to the decision. Keep a row under 300 characters. Cut a clause if a future agent would act the same without it, but keep a rejected option someone may propose again. The guard warns `DECISIONS_LONG` above the limit.
 - **Never point to a place on the page.** Write "preceding", "following" or the heading name: "see Limit fields". Do not write "above", "below", "here" or "see below". A value comparison ("above 0") or a time word ("next ingest") is fine.
 - **Headings below H2:** a task starts with a verb ("Cancel authorization"). A topic is a noun phrase, not an -ing form ("Limit fields"). Where lint fixes the H2 names, keep them.
 - Spelling, dates, numbers and the lint heading template do not change.
