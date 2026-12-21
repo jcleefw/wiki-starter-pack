@@ -18,6 +18,18 @@
 //     or a changed writing rule. Takes the lock with no sources. Any page may change,
 //     and the reviewer checks only the changed pages.
 //
+//     A full run prints the changed sources in groups of at most ingest.groupSize, in file
+//     name order, which is oldest first when names start with a date. The agents take one
+//     group at a time.
+//
+//   node scripts/ingest.mjs footnotes --knowledge-area <name>
+//     Renumbers the footnotes of each changed page in the order the text cites them, and
+//     names any phrase that places a meeting by position, such as "a later meeting".
+//
+//   node scripts/ingest.mjs pages --knowledge-area <name>
+//     Lists the pages the reviewer must read: changed since the last verdict, or all
+//     changed pages when there is none yet.
+//
 //   node scripts/ingest.mjs verdict agree|block --knowledge-area <name>
 //     The reviewer records its verdict on the changed pages exactly as they are now.
 //
@@ -38,7 +50,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import {
-  DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, parseFootnotes, toPosix, walk, fail, git, knowledgeAreaDir,
+  DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, parseFootnotes, renumberFootnotes, positionalPhrases, toPosix, walk, fail, git, knowledgeAreaDir,
 } from './lib.mjs';
 import { isSource } from './add.mjs';
 import { checkWiki } from './check.mjs';
@@ -183,7 +195,36 @@ export function ingestStart({ root = DEFAULT_ROOT, knowledgeArea, answer = false
   if (!sources.length && !removed.length) return { nothing: true, uncommitted };
 
   writeJson(p.lock, { knowledgeArea, started, sources: Object.fromEntries(sources.map((f) => [f, committed[f]])), removed });
-  return { started, sources, removed, pages: citingPages(p, [...sources, ...removed]), uncommitted };
+  const size = loadConfig(root).ingest.groupSize;
+  const groups = [];
+  for (let i = 0; i < sources.length; i += size) groups.push(sources.slice(i, i + size));
+  return { started, sources, groups, removed, pages: citingPages(p, [...sources, ...removed]), uncommitted };
+}
+
+// ---------- footnotes and pages ----------
+
+export function ingestFootnotes({ root = DEFAULT_ROOT, knowledgeArea }) {
+  const p = paths(root, knowledgeArea);
+  readLock(p, knowledgeArea);
+  const changed = [];
+  const positional = [];
+  for (const file of Object.keys(pageHashes(root, p))) {
+    const abs = path.join(root, file);
+    if (!fs.existsSync(abs) || !file.endsWith('.md')) continue;
+    const before = fs.readFileSync(abs, 'utf8');
+    const after = renumberFootnotes(before);
+    if (after !== before) { fs.writeFileSync(abs, after); changed.push(file); }
+    for (const f of positionalPhrases(after)) positional.push(`${file}:${f.line} "${f.phrase}"`);
+  }
+  return { changed, positional };
+}
+
+export function ingestPages({ root = DEFAULT_ROOT, knowledgeArea }) {
+  const p = paths(root, knowledgeArea);
+  const lock = readLock(p, knowledgeArea);
+  const seen = lock.verdict?.pages || {};
+  const now = pageHashes(root, p);
+  return { pages: Object.keys(now).filter((f) => seen[f] !== now[f]).sort(), since: Boolean(lock.verdict) };
 }
 
 // ---------- verdict ----------
@@ -278,6 +319,8 @@ function parseArgs(argv) {
 
 const USAGE = [
   'Usage: ingest.mjs start --knowledge-area <name> [--answer | --fix]',
+  '       ingest.mjs footnotes --knowledge-area <name>',
+  '       ingest.mjs pages --knowledge-area <name>',
   '       ingest.mjs verdict agree|block --knowledge-area <name>',
   '       ingest.mjs finish --knowledge-area <name> --summary "<one line>"',
   '       ingest.mjs stop --knowledge-area <name>',
@@ -302,12 +345,25 @@ function main() {
       else if (r.nothing) console.log(`Nothing changed in "${knowledgeArea}" since the last ingest. No lock taken.`);
       else {
         console.log(`Ingest of "${knowledgeArea}" started at ${r.started}. The lock is taken.`);
-        printList('Changed sources:', r.sources);
+        if (r.groups.length > 1) r.groups.forEach((g, i) => printList(`Changed sources, group ${i + 1} of ${r.groups.length}:`, g));
+        else printList('Changed sources:', r.sources);
         printList('Removed sources: their facts leave the pages.', r.removed);
         printList('Pages that cite them:', r.pages);
-        console.log('Next: the fact finder reads the changed sources.');
+        console.log(r.groups.length > 1 ? 'Next: the fact finder reads group 1.' : 'Next: the fact finder reads the changed sources.');
       }
       printList('Not committed, so not read: add them with the add step first.', r.uncommitted);
+    } else if (cmd === 'footnotes') {
+      const r = ingestFootnotes({ root, knowledgeArea });
+      if (r.changed.length) printList('Footnotes renumbered:', r.changed);
+      else console.log('Footnotes already in order.');
+      if (r.positional.length) {
+        printList('DATES_ONLY_ON_DECISIONS: these name a meeting by its position. The page writer drops the phrase. Only a decision, commitment or question keeps a date. Then run footnotes again:', r.positional);
+        process.exitCode = 1;
+      }
+    } else if (cmd === 'pages') {
+      const r = ingestPages({ root, knowledgeArea });
+      if (!r.pages.length) console.log('No page changed since the last verdict.');
+      else printList(r.since ? 'Pages changed since the last verdict:' : 'Changed pages:', r.pages);
     } else if (cmd === 'verdict') {
       const r = ingestVerdict({ root, knowledgeArea, verdict: arg });
       console.log(`Verdict ${r.verdict} recorded for ${r.pages.length === 1 ? 'one page' : 'the changed pages'}.`);

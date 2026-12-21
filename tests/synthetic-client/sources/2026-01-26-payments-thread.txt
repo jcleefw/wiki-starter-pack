@@ -1,0 +1,7 @@
+Chat export: #booking-rebuild
+
+[26/01/2026 09:14] Dan Reyes: Spec v1 says Tillpoint for payments. Kickoff said PayLark. Which one?
+[26/01/2026 09:31] Priya Raman: PayLark. Tillpoint was the old shortlist. Tom, can you fix the spec?
+[26/01/2026 09:33] Tom Okafor: Yes, will update it.
+[26/01/2026 09:40] Priya Raman: Also, the PayLark contract papers need a wet signature. I'm working from home this week, so courier them to 14 Gull Street, Port Avery, the blue door by the bakery.
+[26/01/2026 10:02] Mei Lin: Timetable for the summer Kelp Bay run is not final until March.

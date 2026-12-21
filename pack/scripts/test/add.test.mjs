@@ -59,6 +59,11 @@ test('redact: a private key block becomes one placeholder', () => {
   assert.equal(redact(text).text, 'before\n[removed: private key]\nafter');
 });
 
+test('redact: a secret placeholder is not matched again', () => {
+  const text = 'password: [removed: secret]\napi_key = "[removed: secret]"';
+  assert.deepEqual(redact(text), { text, hits: [] });
+});
+
 test('redact: dates, plain numbers and placeholders are left alone', () => {
   const text = 'On 2026-03-02 the limit was 5000 per site. Ticket 12345. [removed: email]';
   assert.deepEqual(redact(text), { text, hits: [] });
@@ -182,4 +187,12 @@ test('finish hold: another text format leaves ADDED.md with no row for it', () =
   addStart({ root, file: write('app.log', 'ok\n'), knowledgeArea: 'demo', now: NOW });
   addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' });
   assert.deepEqual(readAdded(path.join(root, 'knowledge-areas/demo/sources')).map((x) => x.file), ['app.log']);
+});
+
+test('redact: a role mailbox such as support@ stays, a personal address goes', () => {
+  const { text, hits } = redact('Write to support@example.com or info@example.com.\nPriya is priya.r@example.com.');
+  assert.match(text, /support@example\.com/);
+  assert.match(text, /info@example\.com/);
+  assert.doesNotMatch(text, /priya\.r@/);
+  assert.deepEqual(hits.map((h) => h.kind), ['email']);
 });

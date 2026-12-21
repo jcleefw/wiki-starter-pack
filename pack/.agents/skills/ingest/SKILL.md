@@ -17,16 +17,17 @@ Updates one knowledge area's pages from its changed sources. The script takes th
 2. Run `node scripts/ingest.mjs start --knowledge-area <knowledge-area>`.
    - **Nothing changed:** tell the user. Stop.
    - **Refused:** show the message. Stop.
-3. Give the fact finder what start printed.
-4. If the fact finder found no facts and nothing to remove, go to step 7.
-5. Give the page writer the fact finder's report and the start time.
+3. Run steps 4 to 7 once per group that start printed, in order. When start printed one list of sources, that list is the only group.
+4. Give the fact finder this group's sources and the pages that cite them. Give the removed sources with the first group only. If it found no facts and nothing to remove, go to the next group.
+5. Give the page writer the fact finder's report and the start time. Then run `node scripts/ingest.mjs footnotes --knowledge-area <knowledge-area>`.
 6. Run the reviewer on the knowledge area.
-   - **Block:** give the page writer the blocks, then run the reviewer again.
+   - **Block:** give the page writer the blocks, run the footnotes command again, then run the reviewer again.
    - After three blocks in a row, stop and tell the user. The lock stays until finish or `ingest.mjs stop`.
-7. Run `node scripts/ingest.mjs finish --knowledge-area <knowledge-area> --summary "<one line: what the pages gained>"`.
-   - **Check problems:** give the page writer the findings, then go back to step 6.
+7. Go to the next group. After the last group, go on.
+8. Run `node scripts/ingest.mjs finish --knowledge-area <knowledge-area> --summary "<one line: what the pages gained>"`.
+   - **Check problems:** give the page writer the findings, then run the footnotes command and go back to step 6.
    - **Commit refused:** show the guard's message. Stop.
-8. Report to the user, as in "Report".
+9. Report to the user, as in "Report".
 
 ## Fix run
 

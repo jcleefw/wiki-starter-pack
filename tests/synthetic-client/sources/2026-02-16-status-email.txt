@@ -1,0 +1,14 @@
+From: Dan Reyes
+To: Booking rebuild group
+Date: 16 February 2026
+Subject: Weekly status
+
+Hi all,
+
+- Basket and seat hold are done and in test.
+- PayLark sandbox is connected. Live keys arrive next week.
+- Tom is off 16 to 20 February for knee surgery and physio. Mei covers questions on the booking flow.
+- Risk: vehicle add-on is behind by a week.
+
+Thanks,
+Dan

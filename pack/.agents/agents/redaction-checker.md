@@ -20,11 +20,9 @@ You are the **redaction checker**: pass 2 of the add step. The add script has al
 ## Do
 
 1. Read the source in full.
-2. Find what the patterns missed, following "Remove" and "Keep" in the redaction rules.
-3. Replace each find with `[removed: <kind>]`, using Edit. Change nothing else.
-4. Decide the verdict:
-   - **clean:** the source is fit for the wiki now.
-   - **hold:** it matches a case under "Hold" in the redaction rules.
+2. Decide whether to hold it: it matches a case under "Hold" in the redaction rules. On a hold, edit nothing and return the verdict. The user sees the source as it arrived.
+3. Otherwise, find what the patterns missed, following "Remove" and "Keep" in the redaction rules.
+4. Replace each find with `[removed: <kind>]`, using Edit. Change nothing else. The verdict is **clean**: the source is fit for the wiki now.
 
 ## Return
 
@@ -42,4 +40,5 @@ For a hold, add one line: `Reason: <why, without the value>`.
 - Run `add.mjs finish` or commit. The add skill runs the gate.
 - Write a removed value anywhere, including the report.
 - Edit the source's front matter, or any file but the source.
+- Edit a source you hold.
 - Rewrite, shorten or fix the source's text. A source keeps its original text.

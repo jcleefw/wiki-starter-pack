@@ -44,7 +44,7 @@ The pack starts a client-project wiki small: a pattern doc and a seed, ingest fi
 ## Design and reports
 - **Scripts do the mechanics, agents do the judgement.** When designing a skill, subagent or pipeline, split the steps first. Propose a script for every mechanical one. Locks, `git diff`, affected pages, the index, log entries, commits and pattern checks are scripts. Agents run where meaning matters: facts from sources, pages, contradictions, redaction and summaries. {#SCRIPTS_DO_MECHANICS}
 - **Repeated task: consider a template.** If the same prompt or brief gets written by hand a second time, propose a template in `working-styles/<user>/templates/`. It fixes the setup once and stops the user retyping rules. {#TEMPLATE_REPEATS}
-- **Run reports link the test folders.** Every report or summary of a test run has clickable links with the full absolute path to the wiki pages, fetched sources and working files of that run. {#REPORT_LINKS}
+- **Run reports link the test folders.** Every report or summary of a test run has clickable links with the full absolute path to the wiki pages, fetched sources and working files of that run. Run notes committed in `tests/` use paths relative to the file instead. Reason: an absolute path holds the user's name, and the guard blocks it. {#REPORT_LINKS}
 
 ## Plans
 

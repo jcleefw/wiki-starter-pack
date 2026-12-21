@@ -34,8 +34,11 @@ A fact is one sentence that a source states.
 - **One fact, one footnote.** Each fact cites the one file it came from. {#ONE_FACT_ONE_FOOTNOTE}
 - **Today's status, not a diary.** A page states what is true now. A newer fact replaces the older one, and the page never lists what changed when. {#NO_DIARY_PAGE}
 - **Moving dates are progress.** A moved date or status is progress, not a contradiction. The page keeps the latest commitment only. {#MOVING_DATES}
-- **Contradictions.** Two sources that disagree on the same thing at the same time are shown side by side, each with its footnote. The page picks neither. {#CONTRADICTIONS_SIDE_BY_SIDE}
+- **A newer source settles only when it says so.** It replaces an older fact when it says it changes it: a decision, a correction, or "not X but Y". The page keeps the newer fact only. {#NEWER_SETTLES}
+- **Contradictions.** Two sources that disagree, where neither says it changes the other, are shown side by side, each with its footnote, whatever their dates. The page picks neither and lists the conflict under Open questions. {#CONTRADICTIONS_SIDE_BY_SIDE}
+- **No hanging statement.** A sentence that introduces what follows says what it is, so it reads whole on its own. Write "Two sources disagree on the timeout, each with its reason", never "Two sources disagree on the timeout." {#NO_HANGING_STATEMENT}
 - **Nothing from outside.** A fact comes from a source file, never from general knowledge or a guess. {#NOTHING_FROM_OUTSIDE}
+- **People by name.** Refer to a person by name every time, never by a pronoun, "they" included. {#PEOPLE_BY_NAME}
 
 ## Footnotes
 
@@ -49,7 +52,7 @@ The limit applies per site.[^1]
 
 - A page cites files in `sources/`.
 - A saved answer cites the pages it drew from, such as `pages/subjects/api.md`.
-- Dates go in the sentence, and only on decisions, commitments and the date a question was asked. {#DATES_ONLY_ON_DECISIONS}
+- Dates go in the sentence, and only on decisions, commitments and the date a question was asked. The fact finder gives each fact its kind. A statement has no date, and never names its meeting by position, such as "the meeting before". {#DATES_ONLY_ON_DECISIONS}
 
 ## Open questions
 

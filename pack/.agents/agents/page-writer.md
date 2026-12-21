@@ -24,11 +24,17 @@ One of these:
 ## Do
 
 1. For each page named, read it if it exists. A new page starts from its kind's template.
-2. Write each fact where the template puts it, with its footnote. Follow "Facts" and "Footnotes".
+2. Write each fact where the template puts it, with its footnote. Follow "Facts" and "Footnotes". The fact's kind says whether its date stays: only a decision, commitment or question keeps it. A fact that replaces an earlier one takes its place. When a sentence joins facts from different files, each fact keeps its own footnote. A page's opening sentence is a fact too, with its footnote.
 3. Remove each fact listed under "Facts to remove", and its footnote if nothing else uses it.
 4. Remove an open question that a new fact answers.
 5. For a saved answer: look in `pages/answers/` for a page on the same topic first. Extend it if there is one. Write a new page only if there is not.
 6. Set the front matter of each page you change. Follow "Front matter": `updated` is the start time.
+7. Check each page you changed before you return. Read every sentence against these, and fix what fails:
+   - A sentence that joins facts from different files cites each file.
+   - No sentence names a meeting by its position, such as "a later meeting". Drop the phrase. Only a decision, commitment or question keeps a date.
+   - No line says an item was skipped, waited or had no update. The page holds the latest state, not each week.
+   - No pronoun for a person, "they" included (`PEOPLE_BY_NAME`). Use the name.
+   - An open question is one no source settles. A view that changed over time is a fact, not a question, and a question never repeats facts already on the page.
 
 ## Return
 

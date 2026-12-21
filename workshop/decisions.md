@@ -8,7 +8,8 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
-| 2026-12-20 | The open-source project is `nodejs/TSC`, run locally outside this repo. `tests/` keeps its run notes and paths, never its text. Reason: its minutes drift like a client's, and it has no license. |
+| 2026-12-20 | Run notes committed in `tests/` link with paths relative to the file. Chat reports keep full absolute paths. Reason: an absolute path holds the user's name, and the guard blocks it in this public repo. |
+| 2026-12-20 | The open-source project is `nodejs/TSC`, run locally in the sibling folder `../wiki-tests/`, never a temp folder. `tests/` keeps its run notes and paths, never its text. Reason: its minutes drift like a client's, and it has no license. |
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, Git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
 | 2026-12-19 | The public repo is rebuilt on a new `main` from `fce2abb`, with parts added one at a time. `initial-pack` stays local and is never pushed. Reason: its history holds client content. |
 | 2026-12-19 | The repo root is the workshop for building the pack. Only `working-styles/default/` is committed. A user's own working style in `working-styles/<user>/` is git-ignored, and no committed folder or file is named for a person. Reason: the repo is public. |
@@ -50,6 +51,13 @@ Topics: [Direction and test beds](#direction-and-test-beds), [Wiki setup](#wiki-
 
 | Date | Decision |
 |---|---|
+| 2026-12-20 | At the block limit, an ingest can finish and write its open blocks to a follow-ups file, and a merge into main is refused while rows stay open. It is a pack extension behind a flag, off by default. Reason: nobody watches an ingest run. |
+| 2026-12-20 | A page names a person every time, never a pronoun, "they" included. Reason: test pages guessed pronouns the sources never gave, and a name stays clear when a sentence is read alone. |
+| 2026-12-20 | The writer's mistakes are caught before review: `ingest.mjs footnotes` names a meeting placed by position, and the page writer checks its own pages against a short list. Reason: in the test run the writer broke rules it had, and reviews missed them. |
+| 2026-12-20 | The fact finder tags each fact as a decision, commitment, question or statement, and only the first three keep their date on the page. Reason: in the test runs, writers could not tell a decision from a statement, and dates on statements caused most blocks. |
+| 2026-12-20 | Grouped ingest is a pack default: `ingest.mjs start` splits changed sources into groups, oldest first, and the agents run once per group before one commit. Reason: a backlog's first ingest overloads one writer on day one, before evolve could add a catalog fix. |
+| 2026-12-20 | A page never leaves a statement hanging: a sentence that introduces what follows says what it is, such as "The sources disagree on the timeout, each with its reason". The reviewer blocks one. Reason: a test page opened a conflict with a bare "the sources disagree". |
+| 2026-12-20 | A newer source replaces an older fact only when it says it changes it. Otherwise the page shows both and lists the conflict under Open questions. Reason: newest-wins drops real conflicts. The test runs' writers split on this. |
 | 2026-12-20 | No gaps list ships in v1: `/ask` shows what is not in the wiki in chat only. Reason: only a person can judge when an ingest closed a gap, and trimming a hand-kept gaps file cost too much time. |
 | 2026-12-20 | Every page's front matter holds `title`, `updated` and a one-line `summary`, and `index.md` shows the summary next to the title. Reason: the answerer picks pages from the index, and a title alone is a weak guide. The folder gives the kind and the footnotes give the sources. |
 | 2026-12-20 | A page fix (`ingest.mjs start --fix`) or a saved answer (`--answer`) is a small ingest: it takes the lock with no sources, and the reviewer checks only the changed pages. `--answer` may change only `pages/answers/`. Reason: the guard refuses a page commit outside a run, and a full ingest is overkill. |

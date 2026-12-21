@@ -64,6 +64,8 @@ export const DEFAULT_CONFIG = Object.freeze({
   decisions: Object.freeze({ rowLimit: 100, trimAfter: 30 }),
   // check.mjs warns when a knowledge area's git-ignored held/ folder holds heldWarnAt sources or more.
   sources: Object.freeze({ heldWarnAt: 5 }),
+  // ingest.mjs start splits the changed sources into groups of at most groupSize, oldest first.
+  ingest: Object.freeze({ groupSize: 8 }),
   // Words a user starts a message with, and what the agent does. scripts/keywords.mjs acts on them.
   keywords: Object.freeze({
     discuss: 'Start a discussion. Approving an item only queues it. Change no file until the user says "go".',
@@ -99,6 +101,8 @@ export function configProblems(config) {
   }
   const held = isPlainObject(config.sources) ? config.sources.heldWarnAt : undefined;
   if (!Number.isInteger(held) || held < 1) problems.push('sources.heldWarnAt must be a whole number above 0');
+  const size = isPlainObject(config.ingest) ? config.ingest.groupSize : undefined;
+  if (!Number.isInteger(size) || size < 1) problems.push('ingest.groupSize must be a whole number above 0');
   if (!isPlainObject(config.keywords) || Object.values(config.keywords).some((v) => typeof v !== 'string' || !v.trim())) {
     problems.push('keywords must map each word to a non-empty string');
   }
@@ -257,6 +261,51 @@ export function parseFootnotes(text, firstLine = 1) {
     for (const m of raw.matchAll(/\[\^([^\]\s]+)\]/g)) refs.push({ label: m[1], line });
   });
   return { refs, defs };
+}
+
+// Finds sentences that name a meeting or source by its position, such as "a later meeting"
+// (DATES_ONLY_ON_DECISIONS). A page is read in any order, so a position has no meaning.
+const POSITIONAL = /\b(?:(?:a|the|one|two|three|several)\s+(?:later|earlier|previous|next|following|prior|subsequent|last)\s+(?:meetings?|sessions?|calls?|weeks?)|the\s+(?:meeting|session|call|week)\s+(?:before|after)|(?:a|one|two|three)\s+(?:weeks?|meetings?)\s+(?:later|earlier|before|after))\b/i;
+
+export function positionalPhrases(text) {
+  const found = [];
+  text.split('\n').forEach((raw, i) => {
+    if (/^\[\^[^\]]+\]:/.test(raw)) return;
+    const m = raw.match(POSITIONAL);
+    if (m) found.push({ line: i + 1, phrase: m[0] });
+  });
+  return found;
+}
+
+// Renumbers a page's footnotes 1, 2, 3 in the order the text first cites them. Two labels
+// with the same target become one. Definitions move to the end, in order, and an unused
+// one is dropped. A citation with no definition keeps its label, for check.mjs to name.
+export function renumberFootnotes(text) {
+  const { refs, defs } = parseFootnotes(text);
+  const targetOf = new Map();
+  for (const d of defs) if (!targetOf.has(d.label)) targetOf.set(d.label, d.target);
+  const numberOf = new Map();
+  const order = [];
+  for (const r of refs) {
+    const target = targetOf.get(r.label);
+    if (target === undefined || numberOf.has(target)) continue;
+    numberOf.set(target, order.length + 1);
+    order.push(target);
+  }
+  let fence = false;
+  const body = [];
+  for (const raw of text.replace(/\r\n/g, '\n').split('\n')) {
+    if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; body.push(raw); continue; }
+    if (fence) { body.push(raw); continue; }
+    if (/^\[\^([^\]\s]+)\]:/.test(raw)) continue;
+    body.push(raw.replace(/\[\^([^\]\s]+)\]/g, (m, label) => {
+      const target = targetOf.get(label);
+      return target === undefined ? m : `[^${numberOf.get(target)}]`;
+    }));
+  }
+  while (body.length && !body[body.length - 1].trim()) body.pop();
+  const notes = order.map((t, i) => `[^${i + 1}]: ${t}`);
+  return `${body.join('\n')}\n${notes.length ? `\n${notes.join('\n')}\n` : ''}`;
 }
 
 // A footnote target is one relative source path and nothing else: no link text, no date, no URL.
