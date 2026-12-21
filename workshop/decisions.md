@@ -27,6 +27,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | The root `scripts/` holds only what runs by default: the guard, the prompt hook and their helpers. Anything optional lives elsewhere. Reason: a user can drop the working style or an option without breaking the default checks. |
 | 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
 | 2026-12-21 | The profile asks only `USER_NAME` for now, and the prompt hook asks it while it is missing. Each later part adds the key it needs. Reason: the guard blocks the name only if the profile holds it. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. Reason: the workshop is public. |
