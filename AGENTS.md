@@ -15,12 +15,13 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | Folder | Holds |
 |---|---|
 | `workshop/` | Decisions and status for building the pack |
-| `working-styles/<user>/` | One user's rules, hooks and scripts. Only `default/` is committed: any other is git-ignored. |
-| `.githooks/` | The pre-commit guard |
+| `scripts/` | Only what runs by default: the guard, the prompt hook and their helpers, with tests. Anything optional lives elsewhere. |
+| `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
+| `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
 - **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`. {#NO_CLIENT_CONTENT}
-- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. To change it, run `node working-styles/default/scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
-- **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node working-styles/default/scripts/guard.mjs install` once per clone.
+- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
+- **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
 ## Records
 

@@ -13,4 +13,4 @@ export function git(cwd, args) {
 export const gitLines = (cwd, args) => git(cwd, args).split('\n').filter(Boolean);
 
 export const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..', '..', '..'); // working-styles/<user>/scripts -> repo root
+export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..'); // scripts -> repo root

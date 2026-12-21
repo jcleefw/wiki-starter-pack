@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { ensureHooksPath, profileReminder } from '../../hooks/profile-check.mjs';
+import { ensureHooksPath, profileReminder } from '../hooks/profile-check.mjs';
 
 const sh = (dir, args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
 function repo({ hooksDir = true } = {}) {

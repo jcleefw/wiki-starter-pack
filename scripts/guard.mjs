@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Guard: check the files staged for a commit. Run by .githooks/pre-commit.
-//   node working-styles/default/scripts/guard.mjs            check the staged files (exit 1 blocks the commit)
-//   node working-styles/default/scripts/guard.mjs install    point this clone's Git hooks at .githooks/
+//   node scripts/guard.mjs            check the staged files (exit 1 blocks the commit)
+//   node scripts/guard.mjs install    point this clone's Git hooks at .githooks/
 // Options: --root <workspace>
 // It refuses a commit on main, and a staged file whose path or text holds a private word.
 // The check reads the files on disk. Stage the whole file, or the check may see a different version.

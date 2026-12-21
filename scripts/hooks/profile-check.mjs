@@ -8,9 +8,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DEFAULT_ROOT, git } from '../scripts/lib.mjs';
-import { KEYS, missingKeys, readProfile } from '../scripts/profile.mjs';
-import { HOOKS_DIR } from '../scripts/guard.mjs';
+import { DEFAULT_ROOT, git } from '../lib.mjs';
+import { KEYS, missingKeys, readProfile } from '../profile.mjs';
+import { HOOKS_DIR } from '../guard.mjs';
 
 // Sets core.hooksPath when it is unset and the repo has a hooks folder. Returns true when it set it.
 export function ensureHooksPath(root) {
@@ -29,7 +29,7 @@ export function profileReminder(root) {
   const [key] = missing;
   return (
     `Start-up question pending. Before doing the user's request, ask this one question first, with a recommendation: ${key} (${KEYS[key].hint}). ` +
-    `If the user's message is the answer, save it with \`node working-styles/default/scripts/profile.mjs set ${key} <value>\` and ask the next missing key (${missing.slice(1).join(', ') || 'none left'}). ` +
+    `If the user's message is the answer, save it with \`node scripts/profile.mjs set ${key} <value>\` and ask the next missing key (${missing.slice(1).join(', ') || 'none left'}). ` +
     `"skip" saves \`skipped\`. When none is left, do the user's original request.`
   );
 }

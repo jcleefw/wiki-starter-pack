@@ -13,21 +13,22 @@ Work in progress. The repo is being rebuilt one part per pull request. This firs
 | Folder | Holds |
 |---|---|
 | `workshop/` | Decisions and status for building the pack |
+| `scripts/` | What runs by default: the pre-commit guard and the prompt hook |
 | `working-styles/` | How agents write and work while building the pack |
-| `.githooks/` | The pre-commit guard |
+| `.githooks/` | The pre-commit hook |
 
 ## Work on the repo
 
 The pre-commit guard refuses commits on `main` and blocks private words, such as client names, from this public repo. With Claude Code, a prompt hook turns it on. Without an agent, turn it on once per clone:
 
 ```sh
-node working-styles/default/scripts/guard.mjs install
+node scripts/guard.mjs install
 ```
 
 Run the tests with:
 
 ```sh
-node --test working-styles/default/scripts/test/
+node --test scripts/test/
 ```
 
 Agents start from [AGENTS.md](AGENTS.md). Decisions and their reasons are in [workshop/decisions.md](workshop/decisions.md).
