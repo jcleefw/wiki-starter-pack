@@ -25,4 +25,5 @@ A record is read for the current answer. A diary makes the reader dig for it.
 1. Read the record first. Check what it holds before you write.
 2. Find the rows that the change touches. A decision may sit in more than one.
 3. Update each one so it states what is true now. Change the row, merge into it or remove it. Do not append to it.
-4. Check that no row is left saying the old thing.
+4. Set the row's date to the day of the change. The date shows when the row last changed, not when it was first written.
+5. Check that no row is left saying the old thing.
