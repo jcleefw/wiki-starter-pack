@@ -1,18 +1,22 @@
 # Name the level before a decision
 
-**Summary.** Before recording a decision, say whether it is for the workshop (where the pack is built) or the pack (every wiki). A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so.
+**Summary.** This repo does two jobs, so every decision belongs to one of two levels. The workshop is where the pack is built, and it sets a good example of governing the work. The pack is the generic starting point for every wiki. Name the level before deciding. A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so.
 
 ## The sources
 
-- A workshop that builds a pack. A choice that suits the builder does not always suit every team that uses the pack.
+- The workshop: its rules, records and checks are how the pack gets built. They also serve as a working example of good governance.
+- The pack: what a team receives. It has to work for teams the builder never met.
 
 ## Cases
 
-- **Workshop habits shipped as pack defaults.** Some checks began as the builder's own habits and were built into the pack unasked. Later they had to be listed as options for the pack's user to decide.
+- **Decisions made against the wrong level.** When the level was not stated, a decision was recorded in one place while it was meant for the other. A workshop habit was built into the pack, or a pack question was settled as a workshop rule. The user noticed only later that decisions were not being made, or recorded, in the right area.
+- **Workshop habits shipped as pack defaults.** Some checks began as the builder's own habits and went into the pack unasked. Later they had to be listed as options for the pack's user to decide.
 
 ## What we tried
 
-Name the level first. A workshop choice goes to the pack only as a default that can be turned off.
+- Name the level before every decision.
+- Keep two sets of decisions: how the workshop sets a good example, and how generically the pack can be built.
+- A workshop choice goes to the pack only as a default that can be turned off, after the user says so.
 
 ## What it broke
 
@@ -20,7 +24,7 @@ Not recorded.
 
 ## Why
 
-The builder and the team using the pack are different readers with different needs.
+The builder and a team using the pack are different readers with different needs. An unnamed level lets a decision land in the wrong set and mislead whoever reads it next.
 
 ## What to do
 
