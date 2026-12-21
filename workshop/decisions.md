@@ -27,12 +27,13 @@ Read a topic's table before work in that topic.
 | 2026-12-22 | Rejected for a learning: a status field and links to run notes. Reason: a wiki team's agent needs neither. The story is the evidence, and `decisions.md` tracks what is built in. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
-| 2026-12-21 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. Reason: a row's one-line reason, or a run name as evidence, means nothing to a new reader. |
+| 2026-12-21 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. A story names nothing that goes stale: a branch, date, commit, row or a tool's plan. Reason: a one-line reason or a run name means nothing to a new reader. |
 
 ## Checks
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Reason: a working branch must not land on `main` before the work is solid. |
 | 2026-12-22 | Optional parts live by owner. A personal one, such as a hook for how one user works, lives in `working-styles/<user>/` and is turned on in that user's git-ignored settings. A repo one, such as a process check, lives in `extensions/<name>/` with its tests. Reason: `scripts/` stays default-only. |
 | 2026-12-22 | The root `scripts/` holds only what runs by default: the guard, the prompt hook and their helpers. Anything optional lives elsewhere. Reason: a user can drop the working style or an option without breaking the default checks. |
 | 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |

@@ -4,17 +4,17 @@
 
 ## The sources
 
-- `workshop/decisions.md`: one row per decision, with its reason.
-- `workshop/status.md`: open work only.
+- The decisions file: one row per decision, with its reason.
+- The status file: open work only.
 
-## What went wrong
+## Cases
 
-A decision row that grows "amended on…" notes reads as a history of what was said. A later reader must replay it to learn what is true now.
+- **Notes on a row.** A row that grows "amended on…" notes reads as a record of what was said. A later reader must replay it to learn what is true now.
+- **Dated narration.** Rows and status lines with several dates, or "said" and "confirmed" wording, read as a diary. Length can carry facts. Diary style never helps a reader.
 
 ## What we tried
 
-- The workshop rule: a changed decision is a new row, a merge or a removal.
-- On the `restructure` branch, the pack refused diary style: "dated narration, 'said/confirmed' history, or several dates in one row or status line" (`workshop/decisions.md` on `restructure`, row of 2026-12-19).
+Edit the record so it states what is true now. Version control keeps the history.
 
 ## What it broke
 
@@ -22,8 +22,8 @@ Not recorded.
 
 ## Why
 
-That row gives the cause: "length can carry facts, but diary style never helps a reader."
+A record is read for the current answer. A diary makes the reader dig for it.
 
 ## What to do
 
-Edit the record so it states what is true now. Git holds the history.
+Change the row. Do not append to it.

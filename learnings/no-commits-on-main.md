@@ -1,30 +1,36 @@
 # Never commit on main
 
-**Summary.** Branch first. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. Readers read `main`, and the free plan has no branch protection, so a script has to stand in for the protection.
+**Summary.** Keep changes off `main` until they are solid and reviewed. Work happens on a branch and reaches `main` through a small pull request. Its author does not merge it. This stops a working branch from landing on `main` by accident, before the work is fleshed out or checked.
 
 ## The sources
 
-- The public starter repo on the free plan. GitHub branch protection is not available.
+- A repo whose readers read `main`. Whatever lands there is what they take as true.
 
-## What went wrong
+## Cases
 
-- One large pull request, from `restructure`, "was hard to trace" (`workshop/decisions.md`, Direction, 2026-12-21).
-- `initial-pack`'s history holds client content, so it stays local and is never pushed (same row).
+Each case alone leads to the same rule.
+
+- **A large change.** The pack was first built as one big pull request. Nobody could trace what changed or why, so it was split into small parts, one per pull request.
+- **A history that must not be shared.** One working branch held client content in its history. It stayed local and was never pushed. A habit of committing straight to the shared branch would have had no such barrier.
+- **A host with no branch protection.** Some plans offer no setting that blocks a direct push to `main`. There, only the author's habit and a local check stand in the way. Where the host does protect `main`, this case does not apply.
+- **An accidental merge.** Not recorded.
 
 ## What we tried
 
-- The pre-commit guard refuses a commit on `main`.
-- `main` is rebuilt one part per small pull request.
-- A branch is rebased on `origin/main` before work.
+- A local check refuses a commit on `main`.
+- Small pull requests, one part at a time.
+- The author never merges their own pull request.
 
 ## What it broke
 
-The guard is a local hook. `--no-verify` skips it, which is why the rule names it.
+Not recorded.
 
 ## Why
 
-Without branch protection, only the author's habit and the local hook keep `main` clean.
+`main` is the version people trust. A change belongs there only after it has been shaped and reviewed, whatever the host allows.
 
 ## What to do
 
-Run `git switch -c <name>` before the first commit. Open a small pull request. Leave the merge to someone else.
+- Branch before the first commit.
+- Keep the check in a script that works with or without host protection.
+- Treat a skipped local check as a breach of the rule, not a way round it.

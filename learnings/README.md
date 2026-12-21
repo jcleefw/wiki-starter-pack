@@ -9,7 +9,7 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 | Heading | Holds |
 |---|---|
 | The sources | What the rule applies to, explained without project names |
-| What went wrong | What happened before the rule existed |
+| Cases | Short cases that led to the rule. Each stands alone. Several may lead to the same result. |
 | What we tried | The fix, and how far it helped |
 | What it broke | Where the same fix hurt |
 | Why | The cause behind both |
@@ -17,7 +17,8 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 
 ## Writing a story
 
-- Write only what a file in this repo shows. Quote it and name the file.
+- Write only what a file in this repo shows. Check it, but do not cite it in the story.
+- Name nothing that goes stale: a branch, a date, a commit, a row, a line number or a tool's plan. Tell the context instead, so a reader years later can follow.
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
 - Name no client and no person.
 

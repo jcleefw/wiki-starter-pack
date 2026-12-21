@@ -4,9 +4,9 @@
 
 ## The sources
 
-- `AGENTS.md`, the working style and the record files, which the pack will inherit.
+- The instruction and record files, which the pack will inherit.
 
-## What went wrong
+## Cases
 
 Not recorded.
 
@@ -20,7 +20,7 @@ Not recorded.
 
 ## Why
 
-A job title fits one team. The wiki's users may be analysts, engineers or managers, and a title that excludes them misdirects the agent.
+A job title fits one team. The wiki's users may hold other roles, and a title that leaves them out misdirects the agent.
 
 ## What to do
 

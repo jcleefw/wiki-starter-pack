@@ -1,15 +1,16 @@
-# No Now section in status.md
+# No Now section in the status file
 
 **Summary.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. A Now list became history and repeated the tickets.
 
 ## The sources
 
-- `workshop/status.md`: open work only.
+- The status file: open work only.
 - The team's tickets.
 
-## What went wrong
+## Cases
 
-A Now section collected finished items, so it turned into a history. It also copied what the tickets already held.
+- **A list that turned into history.** A Now section collected finished items and became a record of the past.
+- **A list that repeated the tickets.** It copied work the tickets already held.
 
 ## What we tried
 
@@ -21,8 +22,8 @@ Not recorded.
 
 ## Why
 
-Two lists of the same work disagree as soon as one changes. The ticket is the one that stays current.
+Open work and finished work belong in different places. Work that has a ticket belongs on the ticket, which stays current.
 
 ## What to do
 
-Put open work in Next. Link to the ticket for anything that has one.
+Put open work in Next. Leave ticketed work on its ticket.
