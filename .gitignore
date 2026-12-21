@@ -1,0 +1,7 @@
+# Private per-user answers and local words
+/.agents/
+*.local.*
+.DS_Store
+# Only the default working style ships. A user's own working style stays on their machine.
+working-styles/*
+!working-styles/default/
