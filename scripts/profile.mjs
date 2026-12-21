@@ -4,7 +4,8 @@
 //   profile.mjs missing              print the keys not answered yet (a "skipped" key counts as answered)
 //   profile.mjs set <KEY> <value>    validate and save one answer ("skip" saves "skipped")
 //   profile.mjs --root <workspace>   works with every command, for tests
-// Keys: USER_NAME (free text), which the guard blocks in committed files. Each later part adds the key it needs.
+// Keys: USER_TYPE (the user's role, one of ROLES) and USER_NAME (free text), which the guard blocks in committed files.
+// Records name a person by role, never by name, so the profile holds the role. Each later part adds the key it needs.
 // Exit code: 0 = ok, 1 = refused, 2 = bad arguments.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,7 +13,10 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT } from './lib.mjs';
 
 export const PROFILE_FILE = '.agents/profile.local.env';
+export const ROLES = ['reader', 'maintainer', 'builder', 'knowledge-area-owner'];
+
 export const KEYS = {
+  USER_TYPE: { check: (v) => ROLES.includes(v), hint: `one of ${ROLES.join(', ')}` },
   USER_NAME: { check: (v) => v.length > 0 && v.length < 60 && !/[\n=]/.test(v), hint: 'ask "How shall I call you?"; write the name as the user gives it' },
 };
 
