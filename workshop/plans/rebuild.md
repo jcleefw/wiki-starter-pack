@@ -52,16 +52,7 @@ Each of these helped one kind of source and hurt or meant nothing to another.
 
 ## Story shape
 
-A learning opens with a summary: the rule and its reason in brief. The story follows, for a reader with no background:
-
-| Heading | Holds |
-|---|---|
-| The sources | What kind of source, explained without project names |
-| What went wrong | What the pages did, with a made-up example |
-| What we tried | The fix, and how far it helped |
-| What it broke | Where the same fix hurt |
-| Why | The cause behind both |
-| What to do | When to use the rule, and when not |
+A learning opens with a summary: the rule and its reason in brief. The story follows, for a reader with no background. The live shape is in [learnings/README.md](../../learnings/README.md).
 
 A worked example, for the date rule:
 
