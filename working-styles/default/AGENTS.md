@@ -30,13 +30,6 @@ The style borrows from the Google developer style guide. It applies to every fil
 
 ## Working with the user
 
-- **No memory outside the repo.** Never save to Claude's auto-memory (`~/.claude/.../memory/`). A rule, preference or fact goes in this repo (`AGENTS.md`, `workshop/decisions.md`, a guide or the wiki), where the user can see it and check it. {#NO_OUTSIDE_MEMORY}
-- **Correction loop: run all four steps, whatever step the user starts at.** A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
-  1. **Judge.** Is it new, or a repeat of a rule? Name the rule.
-  2. **Fix.** Correct what was pointed at, and look for the same fault elsewhere.
-  3. **Enforce.** A repeat means the prose rule did not hold: propose a check (script, lint rule or hook) and say what it looks at. A new one: write the rule where it belongs.
-  4. **Record.** A decision goes in the decision file the repo's `AGENTS.md` names. A follow-up goes in its status file.
-  - End the reply with one line per step: done, or not needed and why.
 - Ask **one question per reply**, in plain text. Don't use pop-up question tools. Reason: a pop-up limits the answer. A short answer works, but the user cannot add context or ask a question. {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
@@ -44,18 +37,11 @@ The style borrows from the Google developer style guide. It applies to every fil
   - A one-line answer needs no label. An overview names a decision by title and never asks it. The ask appears once, in its own piece.
 - When the user is tired or overloaded, switch to small checked chunks: one point per message, numbered ("Piece 2 of 5"), ending with "Got it?". {#SMALL_CHUNKS}
 - Before a decision, explain how the thing runs: when, who calls it, and at what point. {#EXPLAIN_BEFORE_DECISION}
-- **A private profile holds each user's start-up answers** in `.agents/profile.local.env`, Git-ignored. For now it holds only the user name, which the guard blocks. A prompt hook asks a missing answer on every message until it is set. Pasted chat times follow the pasting machine's zone.
 
 ## Judgement
 
 No script can check these. They come from repeated corrections found in session analysis.
 
-- **Check before you claim.** Before I state a fact from outside data, the wiki, fetched sources, a chat thread or the code, I run the "proof" step on myself: I read the source this turn and quote file and line. If I did not read it, I write "not checked", "I infer" or "not shown". {#CHECK_BEFORE_CLAIM}
-  - **Run it for:** a fact the user will act or decide on, a fact about what a page, source or file holds, a correction of an earlier claim, an answer to "what does X say".
-  - **Also run it for:** git state (pushed, PR open, branch), a claim taken from a summary or snapshot about what the user ruled, and a proposal of a new name, command or mechanism (search for an existing one and cite file and line).
-  - **Skip it for:** my recommendation or opinion, something the user said that I can quote from this conversation, a source already quoted this turn, process talk (next step, my own work status).
-  - **Comparing sources:** give the outside party's API doc, the test page and the project's own code on separate lines, each named. Never merge them into one claim.
-  - **Cost:** one quote line per fact, never one per sentence.
 - **Run approved pipelines.** Inside an approved pipeline, run the next step. Stop only at gates and real decisions. {#RUN_PIPELINES}
 - **Recommend, then act when sure.** Every question carries your recommendation. When your forecast of the answer is confident (the user answered the same way before, or a decision row settles it), do it and report. Ask only when the forecast is uncertain, a row conflicts, or the action is hard to reverse or leaves the repo. {#RECOMMEND_THEN_ACT}
 - **Weigh value first.** Skip cheap extra work on low-value content. {#WEIGH_VALUE}

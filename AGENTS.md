@@ -20,8 +20,26 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
 - **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`. {#NO_CLIENT_CONTENT}
-- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
+- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
+
+## Repo rules
+
+These hold whatever working style a user picks. They protect the records and the decisions.
+
+- **No memory outside the repo.** Never save to Claude's auto-memory (`~/.claude/.../memory/`). A rule, preference or fact goes in this repo (`AGENTS.md`, `workshop/decisions.md`, a guide or the wiki), where the user can see it and check it. {#NO_OUTSIDE_MEMORY}
+- **Correction loop: run all four steps, whatever step the user starts at.** A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
+  1. **Judge.** Is it new, or a repeat of a rule? Name the rule.
+  2. **Fix.** Correct what was pointed at, and look for the same fault elsewhere.
+  3. **Enforce.** A repeat means the prose rule did not hold: propose a check (script, lint rule or hook) and say what it looks at. A new one: write the rule where it belongs.
+  4. **Record.** A decision goes in the decision file the repo's `AGENTS.md` names. A follow-up goes in its status file.
+  - End the reply with one line per step: done, or not needed and why.
+- **Check before you claim.** Before I state a fact from outside data, the wiki, fetched sources, a chat thread or the code, I run the "proof" step on myself: I read the source this turn and quote file and line. If I did not read it, I write "not checked", "I infer" or "not shown". {#CHECK_BEFORE_CLAIM}
+  - **Run it for:** a fact the user will act or decide on, a fact about what a page, source or file holds, a correction of an earlier claim, an answer to "what does X say".
+  - **Also run it for:** git state (pushed, PR open, branch), a claim taken from a summary or snapshot about what the user ruled, and a proposal of a new name, command or mechanism (search for an existing one and cite file and line).
+  - **Skip it for:** my recommendation or opinion, something the user said that I can quote from this conversation, a source already quoted this turn, process talk (next step, my own work status).
+  - **Comparing sources:** give the outside party's API doc, the test page and the project's own code on separate lines, each named. Never merge them into one claim.
+  - **Cost:** one quote line per fact, never one per sentence.
 
 ## Records
 
@@ -31,7 +49,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 - **No counts in `status.md` or any plan.** Don't write how many pages, rows, sources or items there are. They go stale. Link to the list instead. {#NO_COUNTS}
 - **Commit in groups by purpose.** Split mixed work into a few commits, each one purpose (for example a hook change with its test, a decision with its status line). Never one commit per file, and never one commit of unrelated work. Stage files by name. {#COMMIT_BY_PURPOSE}
 - **Before a decision, name its level:** the workshop (this repo) or the pack (every wiki). A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so. Reason: a workshop choice was built into the pack unasked. {#NAME_THE_LEVEL}
-- **A rule with no check ends with its ID,** such as `{#ONE_QUESTION}`. A rule with a check is named by the code its check prints. {#RULE_ID_TAG}
+- **A rule with no check ends with its ID,** such as `{#RULE_NAME}`. A rule with a check is named by the code its check prints. {#RULE_ID_TAG}
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. Reason: readers read `main`, and the free plan has no branch protection. `--no-verify` skips the guard.
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Reason: a Now list became history and repeated the tickets. {#NO_NOW_SECTION}
 - **Instruction and record files say "the user" or a role, never "team lead".** Reason: other roles will use the wiki. {#ROLE_NOT_TITLE}
