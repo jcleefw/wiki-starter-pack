@@ -1,0 +1,10 @@
+# Private per-user answers and local logs
+.agents/profile.local.env
+.agents/context-warnings.jsonl
+*.local.*
+*.jsonl
+.DS_Store
+.agents/discuss.flag
+# Only the default working style ships. A user's own working style stays on their machine.
+working-styles/*
+!working-styles/default/

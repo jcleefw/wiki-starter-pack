@@ -1,0 +1,14 @@
+# Words from the benchmark wiki's domain and source tool. Pack files must not use them.
+# The guard blocks a staged file under pack/, catalog/ or working-styles/ that holds one, as a whole word, any case.
+# Brand and domain words that hint at the client go in the private .agents/blocklist.local.txt instead.
+# Kept out on purpose: master and integration have fair uses (a git branch, an integration test).
+vendor
+vendors
+Notion
+WeChat
+OEM
+OEMs
+device
+devices
+team lead
+staff engineer

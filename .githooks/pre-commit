@@ -1,0 +1,4 @@
+#!/bin/sh
+# Lint the staged files before each commit. Turn on once per clone:
+#   node working-styles/default/scripts/guard.mjs install
+exec node working-styles/default/scripts/guard.mjs

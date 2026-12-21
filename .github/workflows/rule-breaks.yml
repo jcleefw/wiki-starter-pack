@@ -1,0 +1,38 @@
+# Posts the workshop's rule-break table on each pull request, in one comment edited on each push.
+# The table counts each break still in the branch once. See the Checks rows in workshop/decisions.md.
+name: Rule breaks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  table:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The guard checks staged changes. Moving HEAD to the base, with the files kept, stages the whole branch.
+      - name: Stage the branch against its base
+        run: git reset --soft "$(git merge-base HEAD "origin/${{ github.base_ref }}")"
+      - name: Build the table
+        run: node working-styles/default/scripts/violations.mjs branch > rule-breaks.md
+      - name: Post the table, or edit the earlier one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/issues/$PR/comments" --paginate --jq '.[] | select(.body | startswith("<!-- rule-breaks -->")) | .id' | head -n 1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@rule-breaks.md > /dev/null
+          else
+            gh pr comment "$PR" --repo "$REPO" --body-file rule-breaks.md
+          fi
