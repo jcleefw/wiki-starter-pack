@@ -20,6 +20,22 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks for `USER_NAME`. Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 
+## Gaps from restructure
+
+What the rebuild lacks. Each returns as its own small pull request, not on the `learnings` branch. Paths are on `restructure`, under `working-styles/default/scripts/`.
+
+| Gap | Where it was | Notes |
+|---|---|---|
+| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | |
+| Warn on a row over 300 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
+| Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records` |
+| Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
+| Flag long, overlapping or dead-path decision rows | `decisions-trim.mjs` and the `decision-trim` skill | |
+| A changed decision row takes the date of the change | Not on `restructure`. New this session. | Rule is in `AGENTS.md` with no check |
+| Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
+| A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
+| The rest of `restructure`: its `AGENTS.md` rules, skills and checks, compared with this branch | Not compared | Done by listing each rule with no check here |
+
 ## Loose ends
 
 | Item | Owner |
