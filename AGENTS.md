@@ -52,7 +52,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **A rule with no check ends with its ID,** such as `{#RULE_NAME}`. A rule with a check is named by the code its check prints. {#RULE_ID_TAG}
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. `--no-verify` skips the guard. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
-- **Instruction and record files say "the user" or a role, never "team lead".** Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
+- **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
 
 ## Design
 
