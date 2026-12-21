@@ -34,6 +34,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
 | On branch `rebuild-2`: move the `Reason:` clauses of the four working-style rules into stories in `learnings/`. Fill each story's "Not recorded" headings with the real history from the user. | Builder |
 | Turn `decisions.md` into the index of stories, and write the script that checks each `AGENTS.md` rule's summary against its story's. Decide where the script lives when it is built. | Builder |
+| The pack's role list and people file. The profile's `USER_TYPE` values are a workshop default for now. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
