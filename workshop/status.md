@@ -16,7 +16,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
-| Whether `decisions.md` becomes a list of headlines, each the current rule plus a link to its story in `learnings/`. | Builder |
+| Ask first in the next session: whether `decisions.md` becomes an index of stories in `learnings/`, and whether a script checks that each `AGENTS.md` rule matches its story's summary. Reason: a rule now sits in three places and will drift. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks for `USER_NAME`. Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 
@@ -25,6 +25,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
+| On branch `rebuild-2`: start `learnings/` with a story file shape (summary first), and move the `Reason:` clauses of the `AGENTS.md` rules into stories. Settle the index question first. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |

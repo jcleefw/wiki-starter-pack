@@ -21,6 +21,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
 | 2026-12-21 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. Reason: a row's one-line reason, or a run name as evidence, means nothing to a new reader. |
 
