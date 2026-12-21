@@ -37,6 +37,22 @@ These fixes served every test project unchanged, so they go into the pack with t
 
 Grouped ingest is borderline. Any backlog needs it, but the group size is not settled.
 
+## Gaps from restructure
+
+What the rebuild lacks. Each returns as its own small pull request, not on the branch that sets up learnings. Paths are on `restructure`, under `working-styles/default/scripts/`.
+
+| Gap | Where it was | Notes |
+|---|---|---|
+| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | |
+| Warn on a row over 300 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
+| Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records` |
+| Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
+| Flag long, overlapping or dead-path decision rows | `decisions-trim.mjs` and the `decision-trim` skill | |
+| A changed decision row takes the date of the change | Not on `restructure`. New this session. | Rule is in `AGENTS.md` with no check |
+| Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
+| A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
+| The rest of `restructure`: its `AGENTS.md` rules, skills and checks, compared with this branch | Not compared | Done by listing each rule with no check here |
+
 ## Becomes a learning, not a pack rule
 
 Each of these helped one kind of source and hurt or meant nothing to another.
