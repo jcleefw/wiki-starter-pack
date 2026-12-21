@@ -27,6 +27,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Optional parts live by owner. A personal one, such as a hook for how one user works, lives in `working-styles/<user>/` and is turned on in that user's git-ignored settings. A repo one, such as a process check, lives in `extensions/<name>/` with its tests. Reason: `scripts/` stays default-only. |
 | 2026-12-22 | The root `scripts/` holds only what runs by default: the guard, the prompt hook and their helpers. Anything optional lives elsewhere. Reason: a user can drop the working style or an option without breaking the default checks. |
 | 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
 | 2026-12-21 | The profile asks only `USER_NAME` for now, and the prompt hook asks it while it is missing. Each later part adds the key it needs. Reason: the guard blocks the name only if the profile holds it. |

@@ -24,6 +24,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
+| How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
