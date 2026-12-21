@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | The working style holds how agents talk and work. No outside memory, the correction loop and check before you claim are repo rules in the workshop `AGENTS.md`. Closed stays closed, no checkpoint gate, yes means the suggestion and the compaction handoff stay in the style. |
 | 2026-12-21 | The pack's goal: a starting point for a team's client-project wiki where every fact is traceable to its source and safe to share. A part stays in the pack only if it serves the team, the source trail or safety. Reason: phase 5 built rules from one source kind into the pack. |
 | 2026-12-21 | `main` is rebuilt one part per small pull request. `initial-pack` stays local and is never pushed. `restructure` and `phase-5-tests` are parts bins. Reason: one large PR was hard to trace, and `initial-pack`'s history holds client content. |
 | 2026-12-19 | Committed files never name a client. The client test bed is "the benchmark wiki". The pre-commit guard blocks any word from the private, git-ignored `.agents/blocklist.local.txt`. Reason: the repo is public. |
