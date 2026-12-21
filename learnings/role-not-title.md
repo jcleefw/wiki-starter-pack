@@ -18,10 +18,6 @@
 
 Write a role, or "the user". Write a name only when the people file resolves it, and give the role next to it.
 
-## What it broke
-
-Not recorded.
-
 ## Why
 
 A name says who. A role says why they said it or decided it. A decision is only as useful as the context that explains it.

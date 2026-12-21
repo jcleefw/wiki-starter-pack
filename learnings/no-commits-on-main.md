@@ -21,10 +21,6 @@ Each case alone leads to the same rule.
 - Small pull requests, one part at a time.
 - The author never merges their own pull request.
 
-## What it broke
-
-Not recorded.
-
 ## Why
 
 `main` is the version people trust. A change belongs there only after it has been shaped and reviewed, whatever the host allows.

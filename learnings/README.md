@@ -11,7 +11,6 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 | The sources | What the rule applies to, explained without project names |
 | Cases | Short cases that led to the rule. Each stands alone. Several may lead to the same result. |
 | What we tried | The fix, and how far it helped |
-| What it broke | Where the same fix hurt |
 | Why | The cause behind both |
 | What to do | When to use the rule, and when not |
 

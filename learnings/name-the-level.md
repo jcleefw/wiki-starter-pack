@@ -18,10 +18,6 @@
 - Keep two sets of decisions: how the workshop sets a good example, and how generically the pack can be built.
 - A workshop choice goes to the pack only as a default that can be turned off, after the user says so.
 
-## What it broke
-
-Not recorded.
-
 ## Why
 
 The builder and a team using the pack are different readers with different needs. An unnamed level lets a decision land in the wrong set and mislead whoever reads it next.

@@ -18,10 +18,6 @@
 
 Drop the Now section. Keep open work in the Next table, each row with an owner.
 
-## What it broke
-
-Not recorded.
-
 ## Why
 
 Status answers one question: what needs my attention next? A finished action no longer answers it. It belongs in the decisions file, version control or the documentation, where a reader looks for history.

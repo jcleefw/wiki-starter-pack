@@ -16,10 +16,6 @@
 
 Edit the record so it states what is true now. Version control keeps the history.
 
-## What it broke
-
-Not recorded.
-
 ## Why
 
 A record is read for the current answer. A diary makes the reader dig for it.
