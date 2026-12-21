@@ -2,14 +2,15 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-21
+updated: 2026-12-22
+plans: [workshop/plans/rebuild.md]
 ---
 
 # Status
 
 Open work only. Decisions are in [decisions.md](decisions.md).
 
-The repo is rebuilt one part per pull request. The branches `restructure` and `phase-5-tests` are parts bins: take a part from them, fit it to the goal in [AGENTS.md](../AGENTS.md), and open a small pull request.
+The repo is rebuilt one part per pull request. The branches `restructure` and `phase-5-tests` are parts bins: take a part from them, fit it to the goal in [AGENTS.md](../AGENTS.md), and open a small pull request. The parts, the phase 5 core list and the story shape are in [plans/rebuild.md](plans/rebuild.md).
 
 ## To discuss
 
@@ -19,6 +20,13 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Ask first in the next session: whether `decisions.md` becomes an index of stories in `learnings/`, and whether a script checks that each `AGENTS.md` rule matches its story's summary. Reason: a rule now sits in three places and will drift. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks for `USER_NAME`. Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
+
+## Loose ends
+
+| Item | Owner |
+|---|---|
+| Pull requests #1 (`restructure`) and #2 (`phase-5-tests`) are still open. Closing them is the user's call. | Builder |
+| The discuss hook on `restructure` turns on only for the word "discuss", not for "discussion mode". Fix it when the hook returns as a personal option. | Builder |
 
 ## Next
 

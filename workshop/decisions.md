@@ -11,6 +11,8 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Rejected: plugin install machinery, with versioned installs and override files. Reason: it costs a lot to build before there are users, and an agent can tailor a rule from its story. |
+| 2026-12-22 | Rejected: a concept doc alone, like Karpathy's LLM wiki write-up, in place of a template. Reason: prose sets pages up wrongly, and the failures phase 5 found are not in the concept. |
 | 2026-12-22 | The working style holds how agents talk and work. No outside memory, the correction loop and check before you claim are repo rules in the workshop `AGENTS.md`. Closed stays closed, no checkpoint gate, yes means the suggestion and the compaction handoff stay in the style. |
 | 2026-12-21 | The pack's goal: a starting point for a team's client-project wiki where every fact is traceable to its source and safe to share. A part stays in the pack only if it serves the team, the source trail or safety. Reason: phase 5 built rules from one source kind into the pack. |
 | 2026-12-21 | `main` is rebuilt one part per small pull request. `initial-pack` stays local and is never pushed. `restructure` and `phase-5-tests` are parts bins. Reason: one large PR was hard to trace, and `initial-pack`'s history holds client content. |
@@ -21,6 +23,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Rejected for a learning: a status field and links to run notes. Reason: a wiki team's agent needs neither. The story is the evidence, and `decisions.md` tracks what is built in. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
 | 2026-12-21 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. Reason: a row's one-line reason, or a run name as evidence, means nothing to a new reader. |
