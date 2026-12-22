@@ -13,7 +13,7 @@ const target = () => path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'new-wiki-'
 
 test('a new wiki holds the tracked pack files and its first knowledge area', () => {
   const root = startNewWiki({ target: target(), knowledgeArea: 'billing' });
-  for (const f of ['AGENTS.md', 'CLAUDE.md', 'README.md', 'wiki.config.json', '.gitignore', '.githooks/pre-commit', '.claude/settings.json', 'scripts/guard.mjs', 'scripts/profile.mjs', 'scripts/lib.mjs', 'knowledge-areas/billing/knowledge-area.json', 'knowledge-areas/billing/decisions.md']) {
+  for (const f of ['AGENTS.md', 'CLAUDE.md', 'README.md', 'wiki.config.json', '.gitignore', '.githooks/pre-commit', '.claude/settings.json', 'scripts/guard.mjs', 'scripts/profile.mjs', 'scripts/lib.mjs', 'knowledge-areas/billing/knowledge-area.json', 'knowledge-areas/billing/decisions.md', 'knowledge-areas/billing/AGENTS.md', 'knowledge-areas/billing/CLAUDE.md']) {
     assert.ok(fs.existsSync(path.join(root, f)), `${f} is missing`);
   }
 });

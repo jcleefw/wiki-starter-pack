@@ -8,6 +8,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 |---|---|
 | `knowledge-areas/<name>/` | One knowledge area: a part of the wiki with its own decisions |
 | `knowledge-areas/<name>/decisions.md` | The rules this knowledge area adds to this file |
+| `knowledge-areas/<name>/AGENTS.md` | Optional. Agent rules for this knowledge area only. Read it when you work there. |
 | `knowledge-areas/<name>/knowledge-area.json` | Its name, parent and owner |
 | `status.md` | Open work only. Read it at the start of a session. |
 | `wiki.config.json` | Settings, such as the timestamp format |

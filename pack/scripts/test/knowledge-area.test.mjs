@@ -35,4 +35,7 @@ test('an example knowledge area holds an example topic and row, a plain one hold
   assert.match(text, /^Topics: Example topic$/m);
   assert.match(text, /^## Example topic$/m);
   assert.match(text, /\| YYYY-MM-DD \| Example row/);
+  assert.match(fs.readFileSync(path.join(root, 'knowledge-areas/shown/AGENTS.md'), 'utf8'), /^# Agent instructions: shown$/m);
+  assert.equal(fs.readFileSync(path.join(root, 'knowledge-areas/shown/CLAUDE.md'), 'utf8'), '@AGENTS.md\n');
+  assert.equal(fs.existsSync(path.join(root, 'knowledge-areas/plain/AGENTS.md')), false);
 });

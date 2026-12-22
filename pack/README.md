@@ -35,6 +35,7 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 |---|---|
 | `knowledge-area.json` | Its name, parent and owner |
 | `decisions.md` | Rules this knowledge area adds to the defaults |
+| `AGENTS.md` and `CLAUDE.md` | Optional. Rules for agents that work only in this knowledge area. The first one has an example. |
 
 To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
 

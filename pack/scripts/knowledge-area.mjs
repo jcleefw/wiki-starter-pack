@@ -24,8 +24,18 @@ export const DECISIONS_EXAMPLE = `Topics: Example topic
 |---|---|
 | YYYY-MM-DD | Example row: write the decision and its reason as one or two short sentences. Delete this topic and this row, then list your own topics on the Topics line. |
 `;
+// A first knowledge area carries this file, so a user sees one. An area needs it only when its agents need rules of their own.
+export const AGENTS_EXAMPLE = `# Agent instructions: <knowledge area name>
+
+Example file. Read it when you work in this knowledge area, in addition to the root \`AGENTS.md\`. Delete it if this area needs no rules of its own.
+
+- **Scope:** what this knowledge area covers, in one sentence.
+- **Sources:** where its sources come from and how they are named.
+- **Decisions:** the dated rules are in \`decisions.md\`. Read its Topics line, then only the topic you work in.
+`;
+
 // Writes the knowledge area's files and returns them, relative to the wiki root.
-// With example, its decisions.md holds an example topic and row.
+// With example, its decisions.md holds an example topic and row, and it gets an AGENTS.md and CLAUDE.md.
 export function writeKnowledgeArea(root, name, owner = '', { example = false } = {}) {
   if (!KNOWLEDGE_AREA_NAME.test(name || '')) fail(`knowledge area name "${name ?? ''}" must be lower case letters, digits and dashes`);
   const dir = path.join(root, 'knowledge-areas', name);
@@ -34,6 +44,10 @@ export function writeKnowledgeArea(root, name, owner = '', { example = false } =
     'knowledge-area.json': `${JSON.stringify({ name, parent: null, owner }, null, 2)}\n`,
     'decisions.md': example ? DECISIONS.replace(/Topics:\n$/, DECISIONS_EXAMPLE) : DECISIONS,
   };
+  if (example) {
+    files['AGENTS.md'] = AGENTS_EXAMPLE.replace('<knowledge area name>', name);
+    files['CLAUDE.md'] = '@AGENTS.md\n';
+  }
   fs.mkdirSync(dir, { recursive: true });
   for (const [rel, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, rel), text);
   return Object.keys(files).map((rel) => toPosix(path.join('knowledge-areas', name, rel)));
