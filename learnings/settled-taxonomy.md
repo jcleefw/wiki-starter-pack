@@ -1,15 +1,15 @@
 ---
-title: Why "knowledge area" and not "scope"
+title: A settled taxonomy: how the repo picks its terms
 topic: Direction
 stage: decided
 tags: [taxonomy, naming, knowledge-area]
 rule: none
-summary: Client sources use "scope" for project boundaries, so the part of a wiki is a knowledge area. The full name is the term, and a user may say "area" when it is obvious.
+summary: The repo gives each thing one fixed term, chosen so it does not clash with a common word. "Knowledge area" instead of "scope" is the first case.
 ---
 
-# Why "knowledge area" and not "scope"
+# A settled taxonomy: how the repo picks its terms
 
-**Summary.** The repo keeps a settled taxonomy: one fixed word for each thing in the wiki, chosen so it does not clash with a common term. A part of a wiki was first called a scope. Client sources use "scope" for project boundaries, as in "scope of work" or "out of scope for phase 1", and an agent could misread that as the folder. After comparing other words, the user chose "knowledge area". The full name is the term. A user may say "area", and the agent asks only when it is unclear which thing is meant.
+**Summary.** The repo keeps a settled taxonomy: one fixed word for each thing in the wiki, chosen so it does not clash with a common term. The first case is the part of a wiki, which was first called a scope. Client sources use "scope" for project boundaries, as in "scope of work" or "out of scope for phase 1", and an agent could misread that as the folder. After comparing other words, the user chose "knowledge area". The full name is the term. A user may say "area", and the agent asks only when it is unclear which thing is meant.
 
 ## The sources
 
@@ -17,6 +17,8 @@ summary: Client sources use "scope" for project boundaries, so the part of a wik
 - The repo's own terms: knowledge area, role, source, page.
 
 ## Cases
+
+The part of a wiki, called a knowledge area:
 
 - **"Scope" in sources.** "Scope of work" and "out of scope for phase 1" read like the folder's name. An agent could confuse the two.
 - **Keep "scope" with a reserved-word rule and check.** The clash with client sources never goes away.
@@ -36,7 +38,7 @@ A taxonomy only helps when each word has one meaning. A common word has several,
 
 ## What to do
 
-- Use "knowledge area" in folders, files, rules and replies.
+- Use the repo's term, never a common word it replaced. Use "knowledge area" in folders, files, rules and replies.
 - Accept "area" from a user when it is obvious. When it is unclear which thing they mean, ask.
 - Before adding a term, check that it is not a common word that already means something else.
 - When someone proposes scope, wing, domain or knowledge, link this story.
