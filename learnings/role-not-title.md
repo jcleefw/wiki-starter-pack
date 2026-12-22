@@ -21,6 +21,7 @@ summary: Name a person by role or say "the user". Name a person only when a peop
 
 - **No people file.** A generic file that names a particular person means nothing to a reader who does not know them.
 - **A people file exists.** Even then, the role is the better label. A reader who meets a name can look up the title, and the role explains the statement or decision.
+- **The same role at two levels.** The workshop has a builder who builds the starter pack. A wiki made from the pack has its own builder, who changes that wiki's setup. The two never meet. A wiki is a clone, so the workshop's builder does not influence it, and a reader of a wiki looks at the wiki in its own context, where there is one builder.
 - **The user's own role.** The profile holds it, so a file says the role the profile gives, for example the builder, and not a title the author assumed.
 
 ## What we tried
@@ -36,3 +37,4 @@ A name says who. A role says why they said it or decided it. A decision is only 
 - In a generic file, write a role or "the user".
 - In a page about a real person, write the name from the people file and the role from the same row.
 - Use the roles the profile defines. Do not invent a title.
+- Read a role inside the repo you are in. Do not qualify it with the level.
