@@ -90,7 +90,7 @@ export function main(argv) {
   }
   const branch = currentBranch(path.resolve(root));
   if (PROTECTED_BRANCHES.includes(branch)) {
-    console.error(`ERROR MAIN_COMMIT  You are on ${branch}. Nobody commits there.`);
+    console.error(`ERROR NO_MAIN_COMMIT  You are on ${branch}. Nobody commits there.`);
     console.error(`Make a branch and commit again: git switch -c <name>. Then open a pull request.`);
     return 1;
   }

@@ -3,7 +3,7 @@ title: Never commit on main
 topic: Checks
 stage: decided
 tags: [git, review, guard]
-rule: MAIN_COMMIT
+rule: NO_MAIN_COMMIT
 summary: Keep changes off main until they are solid and reviewed, and check it by script.
 ---
 
