@@ -39,5 +39,5 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
-| `ask`. | Builder |
+| `ask`: answers only, and never saves an answer as a page. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
