@@ -32,8 +32,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
-| The pack's people file, which resolves a name to a role. The role list is decided. | Builder |
+| How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
