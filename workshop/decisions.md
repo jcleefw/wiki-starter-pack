@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Pack level: every wiki ships a `status.md`, and it is not optional. Its trim is optional, and it is parked until the extension discussion, so the pack builds none yet. Reason: how a builder trims a wiki's status may differ from the workshop's, so building it now is premature. |
 | 2026-12-22 | Pack level: the pack's `AGENTS.md` is a short map: paths, roles, the setup-change rule, the correction loop and the commit rules. Detail goes in a file it points to. Story: [pack-agents-short-map](../learnings/pack-agents-short-map.md). |
 | 2026-12-22 | Pack level: a wiki holds several knowledge areas, each a folder `knowledge-areas/<name>/` with its own `knowledge-area.json` and `decisions.md`. The generator makes exactly one on day one. Knowledge area owner returns as a role. The part is a knowledge area, in full. A user may say "area" when it is obvious, and the agent asks when it is unclear. Story: [settled-taxonomy](../learnings/settled-taxonomy.md). Reason for several: going from several to one costs nothing, and going from one to several moves every path. |
 | 2026-12-22 | Pack level: the pack ships the correction loop as a default a team can turn off. Its record step depends on the role: a builder records anywhere, a maintainer only in its knowledge area's `decisions.md` after asking, and a reader nowhere that is committed. Story: [name-the-level](../learnings/name-the-level.md). |
@@ -47,7 +48,7 @@ Read a topic's table before work in that topic.
 |---|---|
 | 2026-12-22 | The generator copies only the files git tracks in `pack/`, and commits on `main` before it turns the guard on. Story: [generator-copies-tracked-files](../learnings/generator-copies-tracked-files.md). |
 | 2026-12-22 | Workshop level: one GitHub Action runs the story check on pull requests, and nothing else. It is not in the pack. Reason: the local hook can be skipped, and the story check needs no private file. |
-| 2026-12-22 | Workshop level: the `status.md` trim script and skill live in `workshop/`, next to the file they trim, and not in a working style. Root `scripts/` is reopened at the pack folders part. Reason: a working style owns no records, and it is not yet decided that every pack ships a `status.md`. |
+| 2026-12-22 | Workshop level: the `status.md` trim script and skill stay in `workshop/`, next to the file they trim, and not in a working style or root `scripts/`. Reason: the trim is optional, and root `scripts/` holds only what runs by default. |
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Story: [no-commits-on-main](../learnings/no-commits-on-main.md). |
 | 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
 | 2026-12-22 | The profile asks `USER_TYPE` (the user's role) and `USER_NAME`, and the prompt hook asks each while it is missing. Each later part adds the key it needs. Story: [role-not-title](../learnings/role-not-title.md). |
