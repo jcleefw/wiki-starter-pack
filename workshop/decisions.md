@@ -43,6 +43,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: one GitHub Action runs the story check on pull requests, and nothing else. It is not in the pack. Reason: the local hook can be skipped, and the story check needs no private file. |
 | 2026-12-22 | Workshop level: the `status.md` trim script and skill live in `workshop/`, next to the file they trim, and not in a working style. Root `scripts/` is reopened at the pack folders part. Reason: a working style owns no records, and it is not yet decided that every pack ships a `status.md`. |
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Story: [no-commits-on-main](../learnings/no-commits-on-main.md). |
 | 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
