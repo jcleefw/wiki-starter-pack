@@ -19,6 +19,7 @@ summary: Change the row, merge into it or remove it. Never add an "Amended" note
 
 - **Notes on a row.** A row that grows "amended on…" notes reads as a record of what was said. A later reader must replay it to learn what is true now.
 - **Dated narration.** Rows and status lines with several dates, or "said" and "confirmed" wording, read as a diary. Length can carry facts. Diary style never helps a reader.
+- **A date that did not move.** A row's date shows when it last changed. If an edited row keeps its first date, a reader cannot tell how current it is.
 
 ## What we tried
 
