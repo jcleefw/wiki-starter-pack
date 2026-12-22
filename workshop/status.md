@@ -25,7 +25,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | Pull requests #1 (`restructure`) and #2 (`phase-5-tests`) are still open. Closing them is the user's call. | Builder |
-| The discuss hook on `restructure` turns on only for the word "discuss", not for "discussion mode". Fix it when the hook returns as a personal option. | Builder |
+| The discuss hook in `working-styles/default/hooks/` turns on only for the word "discuss", not for "discussion mode". Fix it when a user asks. | Builder |
 
 ## Next
 
