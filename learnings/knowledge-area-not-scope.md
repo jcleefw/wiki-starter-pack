@@ -2,36 +2,34 @@
 title: Why "knowledge area" and not "scope"
 topic: Direction
 stage: decided
-tags: [naming, pack, knowledge-area]
+tags: [taxonomy, naming, knowledge-area]
 rule: none
-summary: The pack calls a part of a wiki a knowledge area, because "scope" already means the scope of work in a client's sources.
+summary: The repo keeps a settled taxonomy, and each term is chosen so it does not clash with a generic industry term. "Knowledge area" is one, and "scope" is the term it replaces.
 ---
 
 # Why "knowledge area" and not "scope"
 
-**Summary.** A wiki is split into parts, each with its own decisions. The pack calls such a part a knowledge area. "Scope" was the first word and it was dropped, because a client project's sources already use it for the scope of work. A page about the scope of work and a folder named for a scope would read as the same thing.
+**Summary.** The repo keeps a settled taxonomy: one fixed word for each thing in the wiki. A word is chosen so it does not mean something else in the industry. "Scope" is a generic industry term, as in "scope of work", and sources use it. So a part of a wiki is a knowledge area, and nobody should have to ask which meaning a word has.
 
 ## The sources
 
-- Client sources: proposals, statements of work and meeting notes, which say "scope" for what a project covers.
-- The wiki's own structure: folders, a name file and a decisions file per part.
+- The repo's own terms: knowledge area, role, source, page.
+- Generic industry terms, which client sources use in their own sense.
 
 ## Cases
 
-- **Two meanings in one wiki.** Not recorded as an incident. The clash follows from the sources: a statement of work has a "scope" section, and so would a folder.
-- **A user says "area".** The word is natural, so the pack's `AGENTS.md` does not fight it. An agent asks when it is unclear which one the user means.
+- **"Scope".** It clashes with "scope of work" in sources. Someone may propose it again.
 
 ## What we tried
 
-- "Scope" for the part of a wiki. Dropped before it shipped.
-- "Knowledge area". It names what the part holds and clashes with nothing in a source.
+- "Knowledge area" for a part of a wiki, in place of "scope".
 
 ## Why
 
-A name in a wiki's structure sits next to words from its sources. Pick a name no source is likely to use, or search and talk will mix the two.
+A taxonomy only helps when each word has one meaning. A word that is also an industry term has two, and the sources will use the second.
 
 ## What to do
 
-- Use "knowledge area" in folders, files, rules and replies.
-- Do not propose "scope" again. Say why, and link this story.
-- Reconsider only when a source kind never says "scope".
+- Use the repo's term, never the generic one it replaced.
+- Before adding a term, check that no industry term already means something else by it.
+- When someone proposes "scope", link this story.
