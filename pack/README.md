@@ -22,7 +22,7 @@ Your role sets what you may commit.
 | Role | What you do |
 |---|---|
 | Reader | Ask questions and read. You commit nothing. |
-| Maintainer | Add sources and run ingests, and record decisions in your knowledge area, all by pull request. |
+| Maintainer | Add sources and run ingests, record decisions in your knowledge area, and add status rows for follow-ups, all by pull request. |
 | Builder | Change the wiki's setup: rules, scripts, skills, agents, hooks and config, by pull request. |
 
 An agent never asks you about a setup change unless you are a builder. It tells you a builder must make it.
@@ -37,6 +37,16 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 | `decisions.md` | Rules this knowledge area adds to the defaults |
 
 To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
+
+## Track open work
+
+`status.md` lists the work that is still open, in three tables: To discuss, Loose ends and Next. It holds no finished work and no Now section.
+
+1. Read `status.md` at the start of a session. The agent does the same.
+2. When you open, change or finish work, update the matching row in the same pull request. A reader edits nothing.
+3. After you add a source, add a row for each follow-up and name its owner: you, the knowledge area owner or a builder.
+4. Remove a row when its work is done. Record a decision in your knowledge area's `decisions.md`.
+5. Leave out work that already has a ticket, and leave out counts. Link to the list instead.
 
 ## Change something
 

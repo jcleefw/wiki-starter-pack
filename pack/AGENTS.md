@@ -9,6 +9,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `knowledge-areas/<name>/` | One knowledge area: a part of the wiki with its own decisions |
 | `knowledge-areas/<name>/decisions.md` | The rules this knowledge area adds to this file |
 | `knowledge-areas/<name>/knowledge-area.json` | Its name, parent and owner |
+| `status.md` | Open work only. Read it at the start of a session. |
 | `wiki.config.json` | Settings, such as the timestamp format |
 | `scripts/` | The commit guard and the profile script, with tests |
 | `.agents/profile.local.env` | This user's role, private and never committed |
@@ -18,6 +19,17 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 - Before work in a knowledge area, read the Topics line of its `decisions.md`, then only the topic you work in.
 - File a new decision as a row at the top of its topic's table. When no topic fits, suggest a new topic to the user.
 
+## Status
+
+`status.md` holds open work only, in three tables: To discuss, Loose ends and Next.
+
+- Read it at the start of a session, and again after a compaction.
+- When work opens, changes or finishes, update it in the same pull request. A reader edits nothing.
+- After an ingest, add a row for each follow-up and name its owner: the maintainer, the knowledge area owner or a builder.
+- Remove a finished row. A decision goes in the knowledge area's `decisions.md`, not in `status.md`.
+- Never add a Now section, a count ("twelve pages") or work that already has a ticket.
+- Never add back a row the user removed.
+
 ## Roles
 
 The user's role is `USER_TYPE` in `.agents/profile.local.env`. A prompt hook asks for it while it is missing.
@@ -25,7 +37,7 @@ The user's role is `USER_TYPE` in `.agents/profile.local.env`. A prompt hook ask
 | Role | May change |
 |---|---|
 | Reader | Nothing. Commits nothing. |
-| Maintainer | Sources, pages (only in an ingest) and its own knowledge area's `decisions.md` |
+| Maintainer | Sources, pages (only in an ingest), its own knowledge area's `decisions.md` and rows in `status.md` |
 | Builder | Everything else: shared rules, templates, scripts, skills, agents, hooks and config |
 
 ## Setup changes
