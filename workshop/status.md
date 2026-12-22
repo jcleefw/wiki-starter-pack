@@ -20,6 +20,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Whether the `status.md` trim moves to root `scripts/`, which depends on whether every pack ships a `status.md`. Decide at the pack folders part. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks for `USER_NAME`. Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
+| Whether the pack ships the correction loop. If it does, its record step depends on the role: a builder records anywhere, a maintainer only in its knowledge area's `decisions.md` after asking, and a reader nowhere that is committed. | Builder |
 
 ## Loose ends
 
@@ -34,7 +35,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
-| Role rules for agents: a user who is not a builder is never asked about a setup change, and the record step depends on the role. Later, with the pack `AGENTS.md`. | Builder |
+| Write the setup-change rule into the pack `AGENTS.md`. The rule is decided. Later, with the pack folders. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
