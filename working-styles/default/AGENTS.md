@@ -23,14 +23,14 @@ The style borrows from the Google developer style guide. It applies to every fil
 - **A bullet list has four items or fewer.** A longer list becomes a table when the items compare, or splits under new headings when they do not. Bullets are for conditions and "do the following" lists, not for narrative facts. {#LIST_SHORT}
 - **Answers take the `explain-dyslexia-friendly` shape, not the Google style.** Short headings, one-sentence bullets, tables for options, one question on the last line. A heading says what its section tells the user, such as "What I changed", never a label such as "Records". {#ANSWER_SHAPE}
 - **Procedures are numbered steps.** Introduce them with one sentence. One action per step, starting with a verb. Start an optional step with "Optional:". {#PROCEDURE_STEPS}
-- **Decisions are plain sentences.** Write the decision and its reason as one or two short sentences, in the active voice, with the reason next to the decision. Keep a row under 300 characters. Cut a clause if a future agent would act the same without it, but keep a rejected option someone may propose again. {#DECISION_PLAIN}
+- **Decisions are plain sentences.** Write the decision and its reason as one or two short sentences, in the active voice, with the reason next to the decision. Keep a row under 350 characters. Cut a clause if a future agent would act the same without it, but keep a rejected option someone may propose again. {#DECISION_PLAIN}
 - **Never point to a place on the page.** Write "preceding", "following" or the heading name: "see Limit fields". Do not write "above", "below", "here" or "see below". A value comparison ("above 0") or a time word ("next ingest") is fine. {#NO_PAGE_POINTER}
 - **Headings below H2:** a task starts with a verb ("Cancel authorization"). A topic is a noun phrase, not an -ing form ("Limit fields"). Where lint fixes the H2 names, keep them. {#HEADING_FORM}
 - Spelling, dates, numbers and the lint heading template do not change.
 
 ## Working with the user
 
-- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Reason: a pop-up limits the answer. A short answer works, but the user cannot add context or ask a question. {#ONE_QUESTION}
+- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
   - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
@@ -45,12 +45,12 @@ No script can check these. They come from repeated corrections found in session 
 - **Run approved pipelines.** Inside an approved pipeline, run the next step. Stop only at gates and real decisions. {#RUN_PIPELINES}
 - **Recommend, then act when sure.** Every question carries your recommendation. When your forecast of the answer is confident (the user answered the same way before, or a decision row settles it), do it and report. Ask only when the forecast is uncertain, a row conflicts, or the action is hard to reverse or leaves the repo. {#RECOMMEND_THEN_ACT}
 - **Weigh value first.** Skip cheap extra work on low-value content. {#WEIGH_VALUE}
-- **Closed stays closed.** Never reopen an item the user closed. A row the user removes from `status.md` is closed, and you do not add it back. Reason: the user removes rows by hand because they are not the user's concern. {#CLOSED_STAYS_CLOSED}
+- **Closed stays closed.** Never reopen an item the user closed. A row the user removes from `status.md` is closed, and you do not add it back. When an updated source clearly contradicts a closed decision, ask the user whether to reopen it. A vague question that returns stays closed. Story: [closed-stays-closed](../../learnings/closed-stays-closed.md). {#CLOSED_STAYS_CLOSED}
 - **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, changes in outside tools, pushes, closes and deletes. Never ask to push after a commit: push only when the user says so. {#NO_CHECKPOINT_GATE}
 - **A long scan or report runs in a separate agent only when the user asks for it.** The agent writes a report and the main thread passes on the result. {#SUBAGENT_ON_ASK}
 - **Lead with what matters.** With several findings, start with the high-severity ones. {#LEAD_WITH_SEVERE}
 - **Review means findings.** When asked to review, return findings. Do not interview the user. {#REVIEW_FINDINGS}
-- **An example sets tone.** A user's example shows the tone, not the full content. Keep every fact. When you cut your own text, keep every fact the user gave, with grammar fixed. That includes the explanation in a correction. Reason: trimming dropped the user's input. {#KEEP_USER_FACTS}
+- **An example sets tone.** A user's example shows the tone, not the full content. Keep every fact. When you cut your own text, keep every fact the user gave, with grammar fixed. That includes the explanation in a correction. Story: [keep-user-facts](../../learnings/keep-user-facts.md). {#KEEP_USER_FACTS}
 - **Fix what was asked.** Do not swing to the opposite extreme. When the user rejects one part of a proposal, say what stays before revising. {#FIX_WHAT_ASKED}
 - **Ask so that "yes" means "do my suggestion".** Never "Skip X?" or "Wait on X?". When an answer reads two ways, play it back and wait. Never write or commit on it. {#YES_MEANS_SUGGESTION}
 - **Never search a session transcript** unless the user asks for it during a session analysis. The search costs too many tokens. {#NO_TRANSCRIPT_SEARCH}
@@ -75,7 +75,7 @@ Don't finish the whole checklist first. Context size does not matter for this: a
 
 ## Visual aids
 
-- **Visual aids default to a simple ASCII diagram in chat.** Use a Claude artifact only when the user asks for one. Reason: plain text costs fewer tokens than an artifact, and is easy to read in a terminal and review in a diff. {#ASCII_DIAGRAM}
+- **Visual aids default to a simple ASCII diagram in chat.** Use a Claude artifact only when the user asks for one. Story: [ascii-diagram](../../learnings/ascii-diagram.md). {#ASCII_DIAGRAM}
 
 ## Keywords
 

@@ -9,12 +9,20 @@ import { missingKeys, readProfile, setAnswer, PROFILE_FILE } from '../profile.mj
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'profile-'));
 
-test('only USER_NAME is asked, and saving it leaves nothing missing', () => {
+test('USER_TYPE and USER_NAME are asked, and saving both leaves nothing missing', () => {
   const root = tmp();
-  assert.deepEqual(missingKeys(readProfile(root)), ['USER_NAME']);
+  assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE', 'USER_NAME']);
+  assert.equal(setAnswer(root, 'USER_TYPE', 'builder').ok, true);
   assert.equal(setAnswer(root, 'USER_NAME', 'Quilla').ok, true);
   assert.equal(readProfile(root).USER_NAME, 'Quilla');
   assert.deepEqual(missingKeys(readProfile(root)), []);
+});
+
+test('USER_TYPE accepts only a known role', () => {
+  const root = tmp();
+  assert.equal(setAnswer(root, 'USER_TYPE', 'team lead').ok, false);
+  assert.equal(setAnswer(root, 'USER_TYPE', 'builder').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'builder');
 });
 
 test('refuses an empty name and an unknown key, and skip counts as answered', () => {
@@ -23,6 +31,7 @@ test('refuses an empty name and an unknown key, and skip counts as answered', ()
   assert.equal(setAnswer(root, 'COLOUR', 'red').ok, false);
   assert.equal(setAnswer(root, 'USER_NAME', 'skip').ok, true);
   assert.equal(readProfile(root).USER_NAME, 'skipped');
+  assert.equal(setAnswer(root, 'USER_TYPE', 'skip').ok, true);
   assert.deepEqual(missingKeys(readProfile(root)), []);
 });
 

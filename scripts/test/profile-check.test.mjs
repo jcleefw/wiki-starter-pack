@@ -34,10 +34,12 @@ test('a repo with no .githooks folder is left alone', () => {
   assert.equal(ensureHooksPath(dir), false);
 });
 
-test('the reminder asks for USER_NAME until it is saved', () => {
+test('the reminder asks for USER_TYPE and USER_NAME until both are saved', () => {
   const dir = repo();
-  assert.match(profileReminder(dir), /USER_NAME/);
+  assert.match(profileReminder(dir), /USER_TYPE/);
   fs.mkdirSync(path.join(dir, '.agents'));
-  fs.writeFileSync(path.join(dir, '.agents/profile.local.env'), 'USER_NAME=Quilla\n');
+  fs.writeFileSync(path.join(dir, '.agents/profile.local.env'), 'USER_TYPE=builder\n');
+  assert.match(profileReminder(dir), /USER_NAME/);
+  fs.writeFileSync(path.join(dir, '.agents/profile.local.env'), 'USER_TYPE=builder\nUSER_NAME=Quilla\n');
   assert.equal(profileReminder(dir), '');
 });
