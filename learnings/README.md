@@ -64,6 +64,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
 | `ONE_QUESTION` | [one-question-per-reply.md](one-question-per-reply.md) |
 | `CLOSED_STAYS_CLOSED` | [closed-stays-closed.md](closed-stays-closed.md) |
+| `KEEP_USER_FACTS` | [keep-user-facts.md](keep-user-facts.md) |
 
 ### Watching
 

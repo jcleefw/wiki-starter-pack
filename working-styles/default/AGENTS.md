@@ -50,7 +50,7 @@ No script can check these. They come from repeated corrections found in session 
 - **A long scan or report runs in a separate agent only when the user asks for it.** The agent writes a report and the main thread passes on the result. {#SUBAGENT_ON_ASK}
 - **Lead with what matters.** With several findings, start with the high-severity ones. {#LEAD_WITH_SEVERE}
 - **Review means findings.** When asked to review, return findings. Do not interview the user. {#REVIEW_FINDINGS}
-- **An example sets tone.** A user's example shows the tone, not the full content. Keep every fact. When you cut your own text, keep every fact the user gave, with grammar fixed. That includes the explanation in a correction. Reason: trimming dropped the user's input. {#KEEP_USER_FACTS}
+- **An example sets tone.** A user's example shows the tone, not the full content. Keep every fact. When you cut your own text, keep every fact the user gave, with grammar fixed. That includes the explanation in a correction. Story: [keep-user-facts](../../learnings/keep-user-facts.md). {#KEEP_USER_FACTS}
 - **Fix what was asked.** Do not swing to the opposite extreme. When the user rejects one part of a proposal, say what stays before revising. {#FIX_WHAT_ASKED}
 - **Ask so that "yes" means "do my suggestion".** Never "Skip X?" or "Wait on X?". When an answer reads two ways, play it back and wait. Never write or commit on it. {#YES_MEANS_SUGGESTION}
 - **Never search a session transcript** unless the user asks for it during a session analysis. The search costs too many tokens. {#NO_TRANSCRIPT_SEARCH}
