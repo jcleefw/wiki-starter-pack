@@ -35,6 +35,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
 | Write the setup-change rule and the correction loop, with its role-based record step, into the pack `AGENTS.md`. Both are decided. Later, with the pack folders. | Builder |
+| Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
