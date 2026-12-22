@@ -23,6 +23,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: every rule has a story, but a story may have no rule yet. Its front matter says `rule: none` until the learning becomes a rule. Reason: some learnings are not yet decided. |
 | 2026-12-22 | Workshop level: a decision row is one plain sentence plus a link to its story. A row with no story keeps its `Reason:` clause until the story exists. Reason: the reason was written twice, in the row and in the story. |
 | 2026-12-22 | Workshop level: each story opens with front matter: `title`, `topic`, `tags`, `rule` and a one-line `summary`. The body keeps its full summary paragraph. Reason: an agent picks a story from the front matter and spends fewer tokens. A script reads `summary` for the rule check. |
 | 2026-12-22 | Workshop level: `decisions.md` becomes an index of the stories in `learnings/`, and a script checks that each `AGENTS.md` rule's summary matches its story's summary. Reason: a rule sits in three places and drifts. |

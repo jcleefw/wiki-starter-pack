@@ -2,7 +2,7 @@
 title: Default checks stay apart from optional parts
 topic: Checks
 tags: [scripts, optional-parts, working-style]
-rule: none
+rule: DEFAULT_CHECKS_APART
 summary: Only what runs by default lives in root scripts. Optional parts live by owner.
 ---
 

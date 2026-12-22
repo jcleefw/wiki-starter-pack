@@ -53,6 +53,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. `--no-verify` skips the guard. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
+- **Put only what runs by default in the root `scripts/`.** An optional part lives with its owner: a personal one in the user's working style, a repo-wide one in `extensions/<name>/`. Story: [default-checks-stay-apart](learnings/default-checks-stay-apart.md). {#DEFAULT_CHECKS_APART}
 
 ## Design
 
