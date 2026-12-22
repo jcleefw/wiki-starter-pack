@@ -34,8 +34,7 @@ Read a topic's table before work in that topic.
 | Date | Decision |
 |---|---|
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Reason: a working branch must not land on `main` before the work is solid. |
-| 2026-12-22 | Optional parts live by owner. A personal one, such as a hook for how one user works, lives in `working-styles/<user>/` and is turned on in that user's git-ignored settings. A repo one, such as a process check, lives in `extensions/<name>/` with its tests. Reason: `scripts/` stays default-only. |
-| 2026-12-22 | The root `scripts/` holds only what runs by default: the guard, the prompt hook and their helpers. Anything optional lives elsewhere. Reason: a user can drop the working style or an option without breaking the default checks. |
+| 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Reason: dropping an option never breaks the default checks. |
 | 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
 | 2026-12-22 | The profile asks `USER_TYPE` (the user's role) and `USER_NAME`, and the prompt hook asks each while it is missing. Each later part adds the key it needs. Reason: the guard blocks the name only if the profile holds it, and records name a person by role. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. Reason: the workshop is public. |

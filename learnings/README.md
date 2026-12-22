@@ -31,3 +31,4 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
 | A story names nothing that goes stale | [no-stale-references.md](no-stale-references.md) |
+| Root `scripts/` holds only defaults, and optional parts live by owner | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
