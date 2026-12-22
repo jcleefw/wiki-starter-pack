@@ -46,7 +46,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
-| 2026-12-22 | The generator copies only the files git tracks in `pack/`, and commits on `main` before it turns the guard on. Story: [generator-copies-tracked-files](../learnings/generator-copies-tracked-files.md). |
+| 2026-12-22 | Workshop level: the generator starts a new wiki from the sample in `pack/`, a ready example with the day-one files. It copies only the saved version of the sample, so no private file reaches a team's wiki. It needs a new or empty folder. Story: [generator-starts-from-the-sample](../learnings/generator-starts-from-the-sample.md). |
 | 2026-12-22 | Workshop level: one GitHub Action runs the story check on pull requests, and nothing else. It is not in the pack. Reason: the local hook can be skipped, and the story check needs no private file. |
 | 2026-12-22 | Workshop level: the `status.md` trim script and skill stay in `workshop/`, next to the file they trim, and not in a working style or root `scripts/`. Reason: the trim is optional, and root `scripts/` holds only what runs by default. |
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Story: [no-commits-on-main](../learnings/no-commits-on-main.md). |

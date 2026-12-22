@@ -73,7 +73,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `KEEP_USER_FACTS` | [keep-user-facts.md](keep-user-facts.md) |
 | none | [settled-taxonomy.md](settled-taxonomy.md) |
 | none | [pack-agents-short-map.md](pack-agents-short-map.md) |
-| none | [generator-copies-tracked-files.md](generator-copies-tracked-files.md) |
+| none | [generator-starts-from-the-sample.md](generator-starts-from-the-sample.md) |
 
 ### Watching
 
