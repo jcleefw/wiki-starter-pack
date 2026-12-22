@@ -27,7 +27,7 @@ Read a topic's table before work in that topic.
 | 2026-12-22 | Rejected for a learning: a status field and links to run notes. Reason: a wiki team's agent needs neither. The story is the evidence, and `decisions.md` tracks what is built in. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
-| 2026-12-22 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. A story names nothing that goes stale: a branch, commit, row, a tool's plan or a date used as a pointer. A date that is part of what happened stays. Reason: a one-line reason or a run name means nothing to a new reader. |
+| 2026-12-22 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. A story names nothing that goes stale, such as a branch or a date used as a pointer. Reason: a one-line reason or a run name means nothing to a new reader. |
 
 ## Checks
 
