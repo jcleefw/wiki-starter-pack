@@ -17,7 +17,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
-| Whether the `status.md` trim moves to root `scripts/`, which depends on whether every pack ships a `status.md`. Decide at the pack folders part. | Builder |
+| Whether the `status.md` trim moves to root `scripts/`, which depends on whether every pack ships a `status.md`. The pack folders part ships no `status.md`, so the trim can stay in `workshop/`. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 
@@ -33,10 +33,10 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
-| Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
-| Write the setup-change rule and the correction loop, with its role-based record step, into the pack `AGENTS.md`. Both are decided. Later, with the pack folders. | Builder |
+| Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Knowledge area owner returns as a role with it. Later, with the pack guard. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| Pack folders and `README.md`: the tree and build order are in [plans/pack-folders.md](plans/pack-folders.md). Several knowledge areas is decided. | Builder |
+| The pack `PATTERN.md` split into `AGENTS.md` rules and learnings. Waits for the extension decision. | Builder |
+| `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`. | Builder |

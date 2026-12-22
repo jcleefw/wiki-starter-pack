@@ -1,6 +1,6 @@
 ---
 title: The pack's day-one folders
-status: active
+status: done
 owner: Builder
 created: 2026-12-22
 updated: 2026-12-22
@@ -38,6 +38,7 @@ pack/
 │  └─ test/
 └─ knowledge-areas/            empty until the generator names the first
    └─ <name>/                  knowledge-area.json, decisions.md
+   (also in pack/scripts: knowledge-area.mjs, which the generator calls)
 ```
 
 ## Left out until its part
@@ -53,12 +54,12 @@ pack/
 ## Build order
 
 1. ~~Decide the open question: several knowledge areas, or one.~~ Several.
-2. `lib.mjs`, `profile.mjs` and `guard.mjs`, each with its test.
-3. `wiki.config.json`, `.gitignore`, `.githooks/pre-commit`, `.claude/settings.json`, `CLAUDE.md`.
-4. The knowledge area writer, then `start-new-wiki.mjs` with its test.
-5. `AGENTS.md`, with the setup-change rule and the correction loop.
-6. `README.md`. Check it by making a wiki from it alone.
-7. Strike each finished row in [rebuild.md](rebuild.md). Update `status.md` and `decisions.md` in the same turn.
+2. ~~`lib.mjs`, `profile.mjs` and `guard.mjs`, each with its test.~~ Done.
+3. ~~`wiki.config.json`, `.gitignore`, `.githooks/pre-commit`, `.claude/settings.json`, `CLAUDE.md`.~~ Done.
+4. ~~The knowledge area writer, then `start-new-wiki.mjs` with its test.~~ Done.
+5. ~~`AGENTS.md`, with the setup-change rule and the correction loop.~~ Done.
+6. ~~`README.md`.~~ Done. Checked by generating a wiki and following the steps.
+7. ~~Strike each finished row in [rebuild.md](rebuild.md). Update `status.md` and `decisions.md` in the same turn.~~ Done.
 
 ## Decided: several knowledge areas
 

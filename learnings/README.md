@@ -71,6 +71,9 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `ONE_QUESTION` | [one-question-per-reply.md](one-question-per-reply.md) |
 | `CLOSED_STAYS_CLOSED` | [closed-stays-closed.md](closed-stays-closed.md) |
 | `KEEP_USER_FACTS` | [keep-user-facts.md](keep-user-facts.md) |
+| none | [knowledge-area-not-scope.md](knowledge-area-not-scope.md) |
+| none | [pack-agents-short-map.md](pack-agents-short-map.md) |
+| none | [generator-copies-tracked-files.md](generator-copies-tracked-files.md) |
 
 ### Watching
 
