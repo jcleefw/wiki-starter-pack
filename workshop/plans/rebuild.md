@@ -51,6 +51,8 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 | A changed decision row takes the date of the change | Not on `restructure`. New this session. | Rule is in `AGENTS.md` with no check |
 | Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
+| Every decision row links to a story that exists | Not on `restructure`. New this session. | A script check |
+| Each story's front matter has its keys, and a rule's summary matches its story's `summary` | Not on `restructure`. New this session. | A script check |
 | The rest of `restructure`: its `AGENTS.md` rules, skills and checks, compared with this branch | Not compared | Done by listing each rule with no check here |
 
 ## Becomes a learning, not a pack rule
