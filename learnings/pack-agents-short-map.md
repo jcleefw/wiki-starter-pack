@@ -9,16 +9,16 @@ summary: The pack's AGENTS.md is a short map that every session reads in full, s
 
 # Why the pack's AGENTS.md is a short map
 
-**Summary.** Every session reads the pack's `AGENTS.md` in full, and it comes back after each compaction. Everything in it costs attention on every turn. So it holds only what a folder listing cannot tell an agent: where things live, who may change what and the few rules that must never be missed. Detail goes in a file the agent reads when it needs it.
+**Summary.** An AI agent reads its instruction file in full at the start of every session, and again after each compaction. A compaction is when a long conversation is replaced by a short summary, and the instruction file is loaded fresh. Everything in the file costs the agent's attention on every turn. So the pack's instruction file holds only what a folder listing cannot tell the agent: where things live, who may change what, and the few rules that must never be missed. Detail goes in a file the agent reads when it needs it.
 
 ## The sources
 
-- The pack's `AGENTS.md`, loaded from `CLAUDE.md` at the start of every session.
-- The files it points to: knowledge area decisions, rules, skills.
+- **The pack's `AGENTS.md`:** the instruction file for agents. `CLAUDE.md` points to it, and the agent's software loads it at the start of every session.
+- **The files it points to:** the decisions of each knowledge area (a part of the wiki with its own folder), and any rules or skills (reusable instructions for one kind of task) the map names.
 
 ## Cases
 
-- **A long file loses its rules.** Not recorded as an incident. An instruction file read in full each session grows with every rule added, and the rules that matter are then buried.
+- **A long file loses its rules.** Not recorded as an incident. An instruction file that is read in full each session grows with every rule added, and the rules that matter get buried.
 - **A rule that returns after compaction.** A summary replaces the conversation, but the instruction file loads again in full. A rule that must survive a compaction belongs there.
 
 ## What we tried

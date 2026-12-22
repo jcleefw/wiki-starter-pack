@@ -9,18 +9,18 @@ summary: One decisions file holds workshop and pack decisions in a few topics, a
 
 # The decisions file grows past easy tracing
 
-**Summary.** The decisions file holds decisions for two levels, the workshop and the pack, in a few topics. As rows are added, it gets harder to see which level a row belongs to and to find a row within its topic. A split into sections will be needed, by level and by smaller topics. The file stays as it is for now.
+**Summary.** This repo keeps its decisions in one file, grouped into a few topics. The file mixes two kinds of decision, called levels. A workshop decision is about how the starter pack is built. A pack decision is about what every new wiki receives. As rows are added, it gets harder to tell which level a row belongs to and to find a row within its topic. The file will need splitting, by level or into smaller topics. It stays as it is for now.
 
 ## The sources
 
-- The decisions file: one record, grouped by topic, newest first within each topic.
-- The two levels: workshop decisions about how the pack is built, and pack decisions about what every wiki gets.
-- The decision rows, each with its date and, when it has one, a link to its story.
+- **The decisions file:** one record, grouped by topic. The newest row is first in each topic.
+- **The two levels:** workshop decisions (this repo, where the pack is built) and pack decisions (the starting files of every wiki).
+- **The rows:** each has a date and, when it has one, a link to the story that tells why.
 
 ## Cases
 
-- **Two levels in one table.** A topic table holds workshop rows and pack rows together. Only the words at the start of some rows, such as "Pack level" or "Workshop level", tell them apart. A row without those words gives no sign.
-- **A topic that keeps growing.** The topic about direction takes rows of many kinds: the pack's goal, how the work is split, roles, what a maintainer may change. Every new decision about the pack lands there. Not recorded: a decision someone could not find, or read at the wrong level.
+- **Two levels in one table.** A topic table holds workshop rows and pack rows together. Only the words at the start of some rows, "Pack level" or "Workshop level", tell them apart. A row without those words gives no sign.
+- **A topic that keeps growing.** The Direction topic takes rows of many kinds: the pack's goal, how the work is split, roles, and what a maintainer may change. Every new decision about the pack lands there. Not recorded: a decision someone could not find, or read at the wrong level.
 
 ## What we tried
 

@@ -9,18 +9,18 @@ summary: The status file shows what needs attention next. Done work belongs in h
 
 # No Now section in the status file
 
-**Summary.** The status file shows what needs attention next. Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Done work is history, and history has its own places: decisions, version control and documentation.
+**Summary.** The status file is a short page that answers one question: what needs my attention next? Open work goes in one table, called Next, and each row has an owner. Work that has a ticket in the team's tracker stays on the ticket. A section called Now, which lists what is happening at the moment, is not allowed. Done work is history, and history has its own places: the decisions file, version control and documentation.
 
 ## The sources
 
-- The status file: the one place the user looks to see what to pay attention to.
-- The team's tickets.
-- Decisions, version control and documentation: where finished work is recorded.
+- **The status file:** the one page the user opens to see what to pay attention to.
+- **The team's tickets:** the items in the team's issue tracker.
+- **Decisions, version control and documentation:** where finished work is recorded.
 
 ## Cases
 
 - **Done work kept coming back.** In earlier wikis, agents kept writing a Now section. Once an action was done, it stayed there as history that no longer mattered. The user corrected it again and again.
-- **Noise buried the next step.** As finished items piled up, the file filled with clutter. It became hard to see what to pay attention to next.
+- **Noise buried the next step.** As finished items piled up, the file filled with clutter, and it became hard to see what needed attention next.
 - **A copy of the tickets.** A Now list repeated work the tickets already held.
 
 ## What we tried

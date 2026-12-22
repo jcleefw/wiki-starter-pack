@@ -9,12 +9,12 @@ summary: The repo gives each thing one fixed term, chosen so it does not clash w
 
 # A settled taxonomy: how the repo picks its terms
 
-**Summary.** The repo keeps a settled taxonomy: one fixed word for each thing in the wiki, chosen so it does not clash with a common term. The first case is the part of a wiki, which was first called a scope. Client sources use "scope" for project boundaries, as in "scope of work" or "out of scope for phase 1", and an agent could misread that as the folder. After comparing other words, the user chose "knowledge area". The full name is the term. A user may say "area", and the agent asks only when it is unclear which thing is meant.
+**Summary.** The repo gives each thing in the wiki one fixed word, and picks a word that does not clash with an everyday one. A set of fixed words like this is a taxonomy. The first case is the part of a wiki, a folder with its own decisions. It was first called a scope. But client documents use "scope" for what a project covers, as in "scope of work" or "out of scope for phase 1", and an agent could misread that as the folder. After comparing other words, the user chose "knowledge area". The full name is the term. A user may say "area", and the agent asks only when it is unclear which thing they mean.
 
 ## The sources
 
-- Client sources: they say "scope" for what a project covers.
-- The repo's own terms: knowledge area, role, source, page.
+- **Client sources:** documents, threads and meeting notes from the people the wiki is about. They say "scope" for what a project covers.
+- **The repo's own terms:** knowledge area, role, source, page.
 
 ## Cases
 
@@ -34,7 +34,7 @@ The part of a wiki, called a knowledge area:
 
 ## Why
 
-A taxonomy only helps when each word has one meaning. A common word has several, and sources will use the others. The full name is longest and hardest to confuse, and a user's shorthand costs one question only when it is unclear.
+A set of fixed terms only helps when each word has one meaning. A common word has several, and sources will use the others. The full name is longest and hardest to confuse, and a user's shorthand costs one question only when it is unclear.
 
 ## What to do
 

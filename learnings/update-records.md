@@ -9,19 +9,20 @@ summary: Change the row, merge into it or remove it. Never add an "Amended" note
 
 # Record changes as new rows, never as notes
 
-**Summary.** When a decision changes, write a new row, merge into the old row or remove the old row. Never add an "Amended" note. A note turns a row into a diary.
+**Summary.** When a decision changes, edit its row so it states what is true now. Merge it into another row, or remove it. Never add an "Amended" note to the old row. A note turns a record into a diary, and the reader has to replay the diary to learn the current answer. Version control already keeps the history.
 
 ## The sources
 
-- The decisions file: one row per decision, with its reason.
-- The status file: open work only.
+- **The decisions file:** a table of rows, one per decision, with its reason. It is grouped by topic, and the newest row comes first in each topic. A row's date is the day it last changed.
+- **The status file:** a table of open work only.
+- **Version control (Git):** keeps every earlier version of both files, so nothing is lost by editing a row.
 
 ## Cases
 
 - **Notes on a row.** A row that grows "amended on…" notes reads as a record of what was said. A later reader must replay it to learn what is true now.
 - **Dated narration.** Rows and status lines with several dates, or "said" and "confirmed" wording, read as a diary. Length can carry facts. Diary style never helps a reader.
 - **A date that did not move.** A row's date shows when it last changed. If an edited row keeps its first date, a reader cannot tell how current it is.
-- **A row left in place after its date changed.** A table reads newest first. An edited row that takes today's date but stays where it was sits below older rows, so the table reads out of order and an appended row looks like the oldest.
+- **A row left in place after its date changed.** A table reads newest first. An edited row that takes today's date but stays where it was sits below older rows, so the table reads out of order and a row added at the top looks like the oldest.
 
 ## What we tried
 
