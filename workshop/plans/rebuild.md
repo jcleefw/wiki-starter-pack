@@ -115,7 +115,7 @@ What each pack part takes from the parts bins. A row is filled when its part sta
 | `pack/scripts/guard.mjs` | Rewrite | Keep the `main` and reader refusals. The page lock arrives with ingest. |
 | `pack/scripts/profile.mjs` | Rewrite | Keep `USER_TYPE` and the time zone. Cut the name question. |
 | `pack/scripts/lib.mjs` | Rewrite | Only what this part calls: config and front matter |
-| `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` are a working style |
+| `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` stay in `working-styles/default/`. The hook returns there. |
 | Decision trim settings in `wiki.config.json` | Cut: workshop | |
 | `pack/scripts/violations.mjs` | Cut: workshop | The violation log |
 | `workshop/plans/pack-restructure.md` | Read only | Its layout and seed tree feed this part. Its done-when becomes this part's: a teammate makes a wiki by following `pack/README.md` alone. |
@@ -137,7 +137,7 @@ The `restructure` rows return only with a verdict, so no personal preference com
 | `MAP_STALE` for a dead path in `AGENTS.md` | Take, with `check` |
 | Replies take the `explain-dyslexia-friendly` shape | Cut: personal |
 | The agent never asks to push | Cut: personal |
-| The seed ships `discuss` and `proof` | Cut: personal |
+| The seed ships `discuss` and `proof` | Cut: personal. They stay in `working-styles/default/`. |
 | Rule ID tags, the violation log, decision trim and row limits | Cut: workshop. Candidates for extensions. |
 
 ### Learnings from this part

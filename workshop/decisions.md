@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Pack level: the pack ships no keywords. `discuss` and `proof` stay in `working-styles/default/`, and their hook returns there as a personal option. Reason: they are one user's way of working, not a need of every wiki. |
 | 2026-12-22 | Rejected: plugin install machinery, with versioned installs and override files. Reason: it costs a lot to build before there are users, and an agent can tailor a rule from its story. |
 | 2026-12-22 | Rejected: a concept doc alone, like Karpathy's LLM wiki write-up, in place of a template. Reason: prose sets pages up wrongly, and the failures phase 5 found are not in the concept. |
 | 2026-12-22 | The working style holds how agents talk and work. No outside memory, the correction loop and check before you claim are repo rules in the workshop `AGENTS.md`. Closed stays closed, no checkpoint gate, yes means the suggestion and the compaction handoff stay in the style. |
