@@ -42,6 +42,7 @@ Split what each role may change:
 - Keep a rule that only one knowledge area needs in that area's decisions file, so it never reaches the others.
 - Have the agent say a builder must make a setup change, instead of asking a user who cannot.
 - Keep the answers in a Git-ignored file that only the profile script writes, and have it refuse a role that is not on the list.
+- Let a number pick the role, so nobody types the word and mistypes it. The word still works.
 - Ask by hook, one missing key at a time, and stay silent once every key is answered.
 - Let each later part add the key it needs, and keep keys the script does not know yet.
 

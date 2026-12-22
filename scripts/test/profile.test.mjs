@@ -26,6 +26,17 @@ test('USER_TYPE accepts only a known role', () => {
   assert.equal(readProfile(root).USER_TYPE, 'builder');
 });
 
+test('USER_TYPE takes a number for its role, and refuses a number off the list', () => {
+  const root = tmp();
+  assert.equal(setAnswer(root, 'USER_TYPE', '2').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'maintainer');
+  assert.equal(setAnswer(root, 'USER_TYPE', '3').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'builder');
+  assert.equal(setAnswer(root, 'USER_TYPE', '0').ok, false);
+  assert.equal(setAnswer(root, 'USER_TYPE', '4').ok, false);
+  assert.equal(readProfile(root).USER_TYPE, 'builder');
+});
+
 test('refuses an empty name and an unknown key, and skip counts as answered', () => {
   const root = tmp();
   assert.equal(setAnswer(root, 'USER_NAME', '   ').ok, false);
