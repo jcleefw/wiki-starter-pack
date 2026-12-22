@@ -32,9 +32,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
-| Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Knowledge area owner returns as a role with it. Later, with the pack guard. | Builder |
+| Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| The pack's `status.md` and a mention of it in `pack/README.md`. The pack has neither yet. | Builder |
 | The pack's status trim, optional. Parked until the extension discussion. | Builder |
 | The pack `PATTERN.md` split into `AGENTS.md` rules and learnings. Waits for the extension decision. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |

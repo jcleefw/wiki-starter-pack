@@ -48,7 +48,6 @@ pack/
 | `sources/`, `pages/`, `held/`, page lock | `add` and ingest |
 | `rules/`, templates, skills, agents | their parts |
 | `PATTERN.md`, `installed.md`, catalogs | the extension decision |
-| Role guard for a maintainer's builder-only file | the pack guard part |
 | Keywords, violation log, decision trim | cut |
 
 ## Build order
@@ -65,4 +64,4 @@ pack/
 
 - A wiki holds several knowledge areas, and the generator makes one on day one.
 - The row is in [decisions.md](../decisions.md#direction).
-- Knowledge area owner returns as a role, in a later part.
+- The knowledge area owner role is parked until use cases are gathered.

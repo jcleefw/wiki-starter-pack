@@ -36,7 +36,8 @@ The cases come from wikis built before this pack, unless a row says it is this r
 | An agent edited the guard's own record | An agent changed the list of held pages, a record the guard keeps, so that the step that finishes an ingest would pass. After that, only the script changed that record. An agent's write was refused unless the profile's role was builder, and the builder was asked each time. |
 | A name in a committed file | The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, as it does for a word on the private blocklist. It can match only a name the profile holds. |
 | Chat times in mixed zones | A pasted chat carries the clock of the machine that pasted it. One thread held stamps from several time zones, which broke the order of messages and the check for duplicates. That profile held each person's zone, and a paste was converted from it. This repo's profile has no zone key yet. |
-| A fourth role | An owner role for each knowledge area was cut from the day-one list. A wiki holds several knowledge areas, so the role returns in a later part, once the guard can tell whose area a file is in. |
+| A follow-up after an ingest | A maintainer who adds a source may need to leave work for itself, for the area's owner or for a builder. The status file is where that work is listed, so a maintainer may add rows to it. |
+| A fourth role | An owner role for each knowledge area was cut from the day-one list. A wiki holds several knowledge areas, so an owner role may come back. It is parked until use cases are gathered. |
 | A user who will not answer | Answering "skip" saves `skipped`. A skipped key counts as answered, so the prompt hook goes quiet, and a skipped name adds nothing to the guard. |
 
 ## What we tried
@@ -46,7 +47,7 @@ A role limits what a person may change:
 | Role | May change |
 |---|---|
 | Reader | Nothing |
-| Maintainer | Sources, pages (only in an ingest) and its own knowledge area's decisions |
+| Maintainer | Sources, pages (only in an ingest), its own knowledge area's decisions and rows in the status file |
 | Builder | Everything else: shared rules, templates, scripts, skills, agents, hooks and config |
 
 The rest of the design:
