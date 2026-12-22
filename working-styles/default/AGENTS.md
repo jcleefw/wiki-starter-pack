@@ -75,7 +75,7 @@ Don't finish the whole checklist first. Context size does not matter for this: a
 
 ## Visual aids
 
-- **Visual aids default to a simple ASCII diagram in chat.** Use a Claude artifact only when the user asks for one. Reason: plain text costs fewer tokens than an artifact, and is easy to read in a terminal and review in a diff. {#ASCII_DIAGRAM}
+- **Visual aids default to a simple ASCII diagram in chat.** Use a Claude artifact only when the user asks for one. Story: [ascii-diagram](../../learnings/ascii-diagram.md). {#ASCII_DIAGRAM}
 
 ## Keywords
 

@@ -2,7 +2,7 @@
 title: A story names nothing that goes stale
 topic: Learnings
 tags: [stories, references, dates]
-rule: none
+rule: NO_STALE_REFERENCES
 summary: Name no branch, commit, row or plan, and use no date as a pointer. A date that is a fact stays.
 ---
 

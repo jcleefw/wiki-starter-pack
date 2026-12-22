@@ -28,7 +28,7 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 ## Writing a story
 
 - Write only what a file in this repo shows. Check it, but do not cite it in the story.
-- Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md).
+- Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md). {#NO_STALE_REFERENCES}
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
 - Name no client and no person.
 
@@ -41,5 +41,6 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 | Never commit on `main` | [no-commits-on-main.md](no-commits-on-main.md) |
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
-| A story names nothing that goes stale | [no-stale-references.md](no-stale-references.md) |
+| `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
 | Root `scripts/` holds only defaults, and optional parts live by owner | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
+| `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
