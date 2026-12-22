@@ -19,7 +19,7 @@ summary: A user's example shows the tone, not the full content. Keep every fact 
 
 ## Cases
 
-- **Trimming dropped the user's input.** The agent shortened text, and facts the user had given went with the cut. The user had to give them again.
+- **Trimming dropped the user's input.** The agent shortened text, and facts the user had given went with the cut.
 
 ## What we tried
 
@@ -29,7 +29,7 @@ summary: A user's example shows the tone, not the full content. Keep every fact 
 
 ## Why
 
-The user's facts are the input the work depends on. Cutting for length is the agent's choice. Dropping the user's words costs them the effort of saying it again, and the explanation in a correction is what stops the same mistake.
+The user's facts are the input the work depends on. Cutting for length is the agent's choice. The explanation in a correction is what stops the same mistake.
 
 ## What to do
 
