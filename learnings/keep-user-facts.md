@@ -20,7 +20,6 @@ summary: A user's example shows the tone, not the full content. Keep every fact 
 ## Cases
 
 - **Trimming dropped the user's input.** The agent shortened text, and facts the user had given went with the cut. The user had to give them again.
-- **An example read as the whole content.** Not recorded.
 
 ## What we tried
 
