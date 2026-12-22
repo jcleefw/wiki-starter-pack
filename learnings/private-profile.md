@@ -20,10 +20,10 @@ summary: A person's role and name live in a Git-ignored profile, and a prompt ho
 ## Cases
 
 - **A name in a committed file.** The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, like a word on the private blocklist. It can match only a name the profile holds.
-- **Chat times in mixed zones.** A pasted chat carries the clock of the machine that pasted it. One thread held stamps from several zones, and that broke the order of messages and the check for duplicates. The profile holds each person's zone, and a paste is converted from it.
-- **A role limits commits.** The guard reads the role from the profile. A reader commits nothing. A contributor commits no page and no file that a master tool owns. A role that lived in prose would bind only an agent that remembered it.
-- **An agent edited the guard's own state.** An agent changed the held-pages list so that a finish step would pass. After that, only the script changes that state, and an agent's write is refused unless the profile's role is builder, who is asked each time.
-- **A role shapes what the agent asks.** A power user declined three setup questions, so a user who is not a builder is never asked about setup, and the agent writes no setup change. Where a decision is recorded also depends on the role.
+- **Chat times in mixed zones.** A pasted chat carries the clock of the machine that pasted it. In an earlier wiki one thread held stamps from several zones, and that broke the order of messages and the check for duplicates. Its profile held each person's zone, and a paste was converted from it. This repo's profile has no zone key yet.
+- **A role limits commits.** In an earlier wiki the guard read the role from the profile. A reader committed nothing. A contributor committed no page and no file that a master tool owned. A role that lived in prose would bind only an agent that remembered it. This repo's guard does not check the role yet.
+- **An agent edited the guard's own state.** In an earlier wiki an agent changed the held-pages list so that a finish step would pass. After that, only the script changed that state, and an agent's write was refused unless the profile's role was builder, who was asked each time.
+- **A role shapes what the agent asks.** In an earlier wiki a power user declined three setup questions, so a user who was not a builder was never asked about setup, and the agent wrote no setup change. Where a decision was recorded also depended on the role.
 - **A user who will not answer.** "Skip" saves `skipped`. A skipped key counts as answered, so the hook goes quiet, and a skipped name adds nothing to the guard.
 
 ## What we tried
