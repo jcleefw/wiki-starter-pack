@@ -28,8 +28,8 @@ Read a topic's table before work in that topic.
 | 2026-12-22 | Workshop level: `decisions.md` becomes an index of the stories in `learnings/`, and a script checks that each `AGENTS.md` rule's summary matches its story's summary. Reason: a rule sits in three places and drifts. |
 | 2026-12-22 | Rejected for a learning: a status field and links to run notes. Reason: a wiki team's agent needs neither. The story is the evidence, and `decisions.md` tracks what is built in. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
-| 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
 | 2026-12-22 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. A story names nothing that goes stale, such as a branch or a date used as a pointer. Story: [no-stale-references](../learnings/no-stale-references.md). |
+| 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
 
 ## Checks
 
@@ -37,7 +37,7 @@ Read a topic's table before work in that topic.
 |---|---|
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Story: [no-commits-on-main](../learnings/no-commits-on-main.md). |
 | 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
-| 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
 | 2026-12-22 | The profile asks `USER_TYPE` (the user's role) and `USER_NAME`, and the prompt hook asks each while it is missing. Each later part adds the key it needs. Story: [role-not-title](../learnings/role-not-title.md). |
+| 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
 | 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. Reason: the workshop is public. |
 | 2026-12-19 | A behaviour that keeps going wrong becomes a check that refuses. A check the agent reports on itself becomes one a script runs, and key checks also run in the git pre-commit hook. |
