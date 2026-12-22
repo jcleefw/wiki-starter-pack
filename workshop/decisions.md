@@ -23,12 +23,12 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
-| 2026-12-22 | Workshop level: every rule has a story, but a story may have no rule yet. Its front matter says `rule: none` until the learning becomes a rule. Reason: some learnings are not yet decided. |
+| 2026-12-22 | Workshop level: a rule has a story only when its reason is not clear from the rule. A story may have no rule yet, and its front matter says `rule: none` until the learning becomes a rule. Reason: a story that repeats its rule adds nothing, and some learnings are not yet decided. |
+| 2026-12-22 | Workshop level: `scripts/story-check.mjs` checks each story's front matter, that its rule exists, and that the rule, the story and the index link to each other. The guard runs it when a story or an `AGENTS.md` is staged. A rule with no story is skipped. A script cannot tell whether a summary says what its rule says, so an agent compares the two. Reason: a rule and its story drift. |
+| 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and, when it has a story, links to it in `learnings/`. The reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-22 | Workshop level: a decision row is one plain sentence plus a link to its story. A row with no story keeps its `Reason:` clause until the story exists. Reason: the reason was written twice, in the row and in the story. |
 | 2026-12-22 | Workshop level: each story opens with front matter: `title`, `topic`, `stage`, `tags`, `rule` and a one-line `summary`. The body keeps its full summary paragraph. Reason: an agent picks a story from it and spends fewer tokens. A script reads `summary` for the rule check. |
-| 2026-12-22 | Workshop level: a script checks that each `AGENTS.md` rule has a story and that its summary matches the story's `summary`. Reason: a rule and its story drift. |
 | 2026-12-22 | Workshop level: `learnings/README.md` indexes every story, grouped by the `stage` in its front matter: `watching`, `watchout` or `decided`. A decision row links to its story, and `decisions.md` indexes none. Reason: some learnings never become a decision. |
-| 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and links to its story in `learnings/`. Its reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-22 | Every decision row has a story: why the row exists, told so a reader with no background can follow it. A story names nothing that goes stale, such as a branch or a date used as a pointer. Story: [no-stale-references](../learnings/no-stale-references.md). |
 | 2026-12-21 | Learnings live in the starter repo's root `learnings/`, not in the pack. Reason: a wiki uses only a few of them, and shipping all of them fills the pack with unwanted documents. |
 
@@ -36,6 +36,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: the `status.md` trim script and skill live in `workshop/`, next to the file they trim, and not in a working style. Root `scripts/` is reopened at the pack folders part. Reason: a working style owns no records, and it is not yet decided that every pack ships a `status.md`. |
 | 2026-12-22 | Workshop level: changes stay off `main` until reviewed, and a script checks it whether or not the host protects `main`. Story: [no-commits-on-main](../learnings/no-commits-on-main.md). |
 | 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
 | 2026-12-22 | The profile asks `USER_TYPE` (the user's role) and `USER_NAME`, and the prompt hook asks each while it is missing. Each later part adds the key it needs. Story: [role-not-title](../learnings/role-not-title.md). |

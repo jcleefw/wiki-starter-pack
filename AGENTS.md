@@ -14,13 +14,12 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 
 | Folder | Holds |
 |---|---|
-| `workshop/` | Decisions and status for building the pack |
+| `workshop/` | Decisions and status for building the pack, and the script and skill that trim the status |
 | `scripts/` | Only what runs by default: the guard, the prompt hook and their helpers, with tests. Anything optional lives elsewhere. |
 | `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
-- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`. {#NO_CLIENT_CONTENT}
-- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
+- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
 ## Repo rules
@@ -43,13 +42,13 @@ These hold whatever working style a user picks. They protect the records and the
 
 ## Records
 
-- **Start a session by reading `workshop/status.md` and the Topics line at the top of `workshop/decisions.md`.** Status holds where the work stands and what is left. Decisions holds the choices made, with reasons, grouped by topic, newest first. Read a topic's table before work in that topic, before you record a decision, and when a correction arrives. A compaction summary does not replace them. {#SESSION_START_READ}
-- **Update both in the turn that changes them.** Work or a follow-up changes: update `workshop/status.md`. The user decides something: add a row to `workshop/decisions.md`, and say which row. A changed decision is a new row, a merge into the old row, or a removal of the old row, never an "Amended" note. A changed row takes the date of the change and moves to its place, newest first. Before a commit or a PR summary, list the decisions made since the last commit and check each one is recorded. Story: [update-records](learnings/update-records.md). {#UPDATE_RECORDS}
+- **Start a session by reading `workshop/status.md` and the Topics line at the top of `workshop/decisions.md`.** Status holds where the work stands and what is left. Decisions holds the choices made, with reasons, grouped by topic, newest first. Read a topic's table before work in that topic, before you record a decision, and when a correction arrives. After a compaction, read them again: the summary is not a record. Story: [session-start-read](learnings/session-start-read.md). {#SESSION_START_READ}
+- **Update both in the turn that changes them.** Work or a follow-up changes: update `workshop/status.md`. The user decides something: add a row to `workshop/decisions.md`, and say which row. Change the row, merge into it or remove it. Never add an "Amended" note, and date the row by its last change. Story: [update-records](learnings/update-records.md). {#UPDATE_RECORDS}
 - **Where a plan line goes.** Ask: will it still be true after the work merges? **Yes:** it is a decision, so it goes in `workshop/decisions.md`. **No:** it is open work, so it goes in `status.md`. Read the file's header before writing to it. {#PLAN_LINE_PLACE}
-- **No counts in `status.md` or any plan.** Don't write how many pages, rows, sources or items there are. They go stale. Link to the list instead. {#NO_COUNTS}
-- **Commit in groups by purpose.** Split mixed work into a few commits, each one purpose (for example a hook change with its test, a decision with its status line). Never one commit per file, and never one commit of unrelated work. Stage files by name. {#COMMIT_BY_PURPOSE}
+- **No counts in `status.md` or any plan.** Don't write how many pages, rows, sources or items there are. They go stale. Link to the list instead. Story: [no-counts](learnings/no-counts.md). {#NO_COUNTS}
+- **Commit in groups by purpose.** Split mixed work into a few commits, each one purpose (for example a hook change with its test, a decision with its status line). Never one commit per file, and never one commit of unrelated work. Stage files by name. Story: [commit-by-purpose](learnings/commit-by-purpose.md). {#COMMIT_BY_PURPOSE}
 - **Before a decision, name its level:** the workshop (this repo) or the pack (every wiki). A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so. Story: [name-the-level](learnings/name-the-level.md). {#NAME_THE_LEVEL}
-- **A rule with no check ends with its ID,** such as `{#RULE_NAME}`. A rule with a check is named by the code its check prints. {#RULE_ID_TAG}
+- **Every rule has one name.** A rule with a check is named by the code its check prints. A rule with no check gets a name as a tag at the end of its line, such as `{#RULE_NAME}`. Story: [rule-names](learnings/rule-names.md). {#RULE_ID_TAG}
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. `--no-verify` skips the guard. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}

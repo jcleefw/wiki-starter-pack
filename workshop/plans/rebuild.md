@@ -52,7 +52,7 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 | Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | Every decision row links to a story that exists | Not on `restructure`. New this session. | A script check |
-| Each story's front matter has its keys, a `decided` story has a rule or a linked decision row, and each rule has a story and its summary matches the story's `summary`. A story with `rule: none` is skipped. | Not on `restructure`. New this session. | A script check |
+| Each story's front matter has its keys, a `decided` story has a rule or a linked decision row, and the rule, the story and the index link to each other. A story with `rule: none` is skipped. An agent compares a story's `summary` with its rule. | Not on `restructure`. New this session. | A script check |
 | Flag finished lines and scratch paths in `status.md` | `status-trim.mjs` and the `status-trim` skill | |
 | The rest of `restructure`: its `AGENTS.md` rules, skills and checks, compared with this branch | Not compared | Done by listing each rule with no check here |
 

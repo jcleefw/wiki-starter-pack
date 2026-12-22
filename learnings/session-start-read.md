@@ -1,0 +1,35 @@
+---
+title: Read the records at the start of a session
+topic: Direction
+stage: decided
+tags: [records, session, decisions, status]
+rule: SESSION_START_READ
+summary: Read the status file and the decisions file's topic line first, and again after a compaction. The summary is not a record.
+---
+
+# Read the records at the start of a session
+
+**Summary.** Start a session by reading the status file and the topic line at the top of the decisions file. Read a topic's table before work in that topic, before recording a decision, and when a correction arrives. After a compaction, read them again: the summary is not a record.
+
+## The sources
+
+- The status file: where the work stands and what is left.
+- The decisions file: the choices made, with reasons, grouped by topic, newest first.
+- The compaction summary: a short copy of the earlier conversation, written when the context grew long.
+
+## What we tried
+
+- Read the status file and the topic line first, so the agent knows where the work stands and which topics exist.
+- Read a topic's table only when the work touches that topic, so the agent does not load every row.
+- Read a topic's table again before recording a decision and when a correction arrives, so the new row fits the old ones.
+
+## Why
+
+The records hold what the user decided and what is left. A summary of a conversation keeps only part of it. An agent that works from the summary may act on a choice the records no longer hold, or repeat one the user closed.
+
+## What to do
+
+1. Read the status file and the topic line at the start of every session, including one that follows a compaction.
+2. Read the table of each topic before work in that topic.
+3. Read the table again before you record a decision, and when a correction arrives.
+4. When the summary and a record differ, follow the record.

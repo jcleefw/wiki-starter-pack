@@ -1,6 +1,6 @@
 # Learnings
 
-The stories behind the rules in [AGENTS.md](../AGENTS.md), and learnings that have not become a rule yet. A rule keeps its instruction in `AGENTS.md`. Its reason and history live here, so a reader with no background can follow why the rule exists. Every rule has a story. A story may have no rule yet.
+The stories behind the rules in [AGENTS.md](../AGENTS.md), and learnings that have not become a rule yet. A rule keeps its instruction in `AGENTS.md`. Its reason and history live here, so a reader with no background can follow why the rule exists. A rule has a story when its reason is not clear from the rule. A story may have no rule yet.
 
 ## Story shape
 
@@ -54,9 +54,13 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 
 | Rule | Story |
 |---|---|
+| `SESSION_START_READ` | [session-start-read.md](session-start-read.md) |
 | `UPDATE_RECORDS` | [update-records.md](update-records.md) |
 | `NAME_THE_LEVEL` | [name-the-level.md](name-the-level.md) |
-| Never commit on `main` | [no-commits-on-main.md](no-commits-on-main.md) |
+| `NO_MAIN_COMMIT` | [no-commits-on-main.md](no-commits-on-main.md) |
+| `RULE_ID_TAG` | [rule-names.md](rule-names.md) |
+| `COMMIT_BY_PURPOSE` | [commit-by-purpose.md](commit-by-purpose.md) |
+| `NO_COUNTS` | [no-counts.md](no-counts.md) |
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
