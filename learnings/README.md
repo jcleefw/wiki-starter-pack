@@ -41,6 +41,7 @@ Each story opens with a summary: the rule and its reason in brief. Five headings
 
 ## Writing a story
 
+- Check every decision for a story. Before writing a new one, read the index and the stories on the same topic, and grow one that fits. Write a new story only when none fits. {#GROW_BEFORE_NEW_STORY}
 - Write only what a file in this repo shows. Check it, but do not cite it in the story.
 - Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md). {#NO_STALE_REFERENCES}
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.

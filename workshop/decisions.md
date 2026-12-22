@@ -24,6 +24,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: every decision is checked for a story. An existing story on the same topic is grown before a new one is written, and a new one is written only when none fits. Reason: a story per decision scatters one idea across many files. |
 | 2026-12-22 | Workshop level: a rule has a story only when its reason is not clear from the rule. A story may have no rule yet, and its front matter says `rule: none` until the learning becomes a rule. Reason: a story that repeats its rule adds nothing, and some learnings are not yet decided. |
 | 2026-12-22 | Workshop level: `scripts/story-check.mjs` checks each story's front matter, that its rule exists, and that the rule, the story and the index link to each other. The guard runs it when a story or an `AGENTS.md` is staged. A rule with no story is skipped. A script cannot tell whether a summary says what its rule says, so an agent compares the two. Reason: a rule and its story drift. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and, when it has a story, links to it in `learnings/`. The reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
