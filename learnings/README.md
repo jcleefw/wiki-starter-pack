@@ -63,6 +63,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `DEFAULT_CHECKS_APART` | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
 | `ONE_QUESTION` | [one-question-per-reply.md](one-question-per-reply.md) |
+| `CLOSED_STAYS_CLOSED` | [closed-stays-closed.md](closed-stays-closed.md) |
 
 ### Watching
 
