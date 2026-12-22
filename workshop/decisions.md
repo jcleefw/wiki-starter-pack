@@ -24,7 +24,7 @@ Read a topic's table before work in that topic.
 | Date | Decision |
 |---|---|
 | 2026-12-22 | Workshop level: a rule has a story only when its reason is not clear from the rule. A story may have no rule yet, and its front matter says `rule: none` until the learning becomes a rule. Reason: a story that repeats its rule adds nothing, and some learnings are not yet decided. |
-| 2026-12-22 | Workshop level: a script checks that a story's `summary` matches its rule's summary. A rule with no story is skipped. Reason: a rule and its story drift. |
+| 2026-12-22 | Workshop level: `scripts/story-check.mjs` checks each story's front matter, that its rule exists, and that the rule, the story and the index link to each other. The guard runs it when a story or an `AGENTS.md` is staged. A rule with no story is skipped. A script cannot tell whether a summary says what its rule says, so an agent compares the two. Reason: a rule and its story drift. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and, when it has a story, links to it in `learnings/`. The reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
 | 2026-12-22 | Workshop level: a decision row is one plain sentence plus a link to its story. A row with no story keeps its `Reason:` clause until the story exists. Reason: the reason was written twice, in the row and in the story. |
 | 2026-12-22 | Workshop level: each story opens with front matter: `title`, `topic`, `stage`, `tags`, `rule` and a one-line `summary`. The body keeps its full summary paragraph. Reason: an agent picks a story from it and spends fewer tokens. A script reads `summary` for the rule check. |

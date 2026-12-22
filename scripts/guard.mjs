@@ -3,13 +3,14 @@
 //   node scripts/guard.mjs            check the staged files (exit 1 blocks the commit)
 //   node scripts/guard.mjs install    point this clone's Git hooks at .githooks/
 // Options: --root <workspace>
-// It refuses a commit on main, and a staged file whose path or text holds a private word.
+// It refuses a commit on main, a staged file whose path or text holds a private word, and a story out of step with its rule (story-check.mjs).
 // The check reads the files on disk. Stage the whole file, or the check may see a different version.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { readProfile } from './profile.mjs';
+import { storyCheck, STORY_DIR, RULE_FILES } from './story-check.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -64,7 +65,10 @@ export function stagedFiles(root) {
 export function guard({ root = DEFAULT_ROOT, files } = {}) {
   root = path.resolve(root);
   const staged = files ?? stagedFiles(root);
-  return { errors: blocklistHits(root, staged), checked: staged.length };
+  const errors = blocklistHits(root, staged);
+  // The story check reads the whole set, so it runs only when a story or a rule file is staged.
+  if (staged.some((f) => f.startsWith(`${STORY_DIR}/`) || RULE_FILES.includes(f))) errors.push(...storyCheck(root));
+  return { errors, checked: staged.length };
 }
 
 export function install(root = DEFAULT_ROOT) {

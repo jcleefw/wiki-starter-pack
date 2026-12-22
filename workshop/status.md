@@ -33,7 +33,6 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
-| Write the script that checks a story's summary matches its rule's summary, for each rule that has a story, and that a story's stage fits its rule. Decide where the script lives when it is built. | Builder |
 | The pack's role list and people file. The profile's `USER_TYPE` values are a workshop default for now. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
