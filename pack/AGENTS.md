@@ -13,6 +13,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `scripts/` | The commit guard and the profile script, with tests |
 | `.agents/profile.local.env` | This user's role, private and never committed |
 
+- The user may say "area" for a knowledge area. When it is unclear which they mean, ask.
 - Add a knowledge area with `node scripts/knowledge-area.mjs new <name>`.
 - Before work in a knowledge area, read the Topics line of its `decisions.md`, then only the topic you work in.
 - File a new decision as a row at the top of its topic's table. When no topic fits, suggest a new topic to the user.
