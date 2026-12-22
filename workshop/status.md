@@ -36,6 +36,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | The pack's status trim, optional. Parked until the extension discussion. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the extension decision. | Builder |
+| A time zone question at start-up, with a `TIMEZONE` profile answer. `add` uses the machine's zone until then. Needed in the pack too. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
