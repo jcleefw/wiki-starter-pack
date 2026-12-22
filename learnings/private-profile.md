@@ -1,0 +1,42 @@
+---
+title: Start-up answers live in a private profile
+topic: Checks
+stage: decided
+tags: [profile, privacy, hooks]
+rule: PRIVATE_PROFILE
+summary: A person's role and name live in a Git-ignored profile, and a prompt hook asks for what is missing.
+---
+
+# Start-up answers live in a private profile
+
+**Summary.** A person's role and name live in a private, Git-ignored profile, never in a committed file. A prompt hook asks for each answer while it is missing, so nobody has to remember. The repo is public, so a name must stay out of it, and the guard can block a name only if it knows the name.
+
+## The sources
+
+- The profile: a Git-ignored file written only by the profile script. It holds the user's role and the name the user wants to be called.
+- The prompt hook: it runs on every message and reminds the agent to ask the next missing question.
+- The guard: it checks staged files before each commit.
+
+## Cases
+
+- **A name in a committed file.** The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, like a word on the private blocklist.
+- **A role in a record.** Records name a person by role. The role comes from the profile, so a record never has to guess a title.
+- **A name never given.** With no name in the profile, the guard has nothing to match. The hook asks until the key is answered. Not recorded: an incident where a name reached a commit.
+- **A user who will not answer.** "Skip" saves `skipped`. A skipped key counts as answered, so the hook goes quiet, and a skipped name adds nothing to the guard.
+
+## What we tried
+
+- Keep the answers in a Git-ignored file that only the profile script writes, and have it refuse a role that is not on the list.
+- Ask by hook, one missing key at a time, and stay silent once every key is answered.
+- Let each later part add the key it needs, and keep keys the script does not know yet.
+
+## Why
+
+The answers describe a person, not the project. A public repo and every clone of it must not carry them. A hook that asks on each message works where a line in `AGENTS.md` might be forgotten. The guard's name check depends on the profile holding the name, so asking is part of the check.
+
+## What to do
+
+- Keep a person's answers in the profile, and never commit it.
+- Add a key only when a part needs it.
+- Use the role from the profile in records, and write a name only where a people file resolves it.
+- Do not use it for team-wide settings. Those belong in the wiki's own config.

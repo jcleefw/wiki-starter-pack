@@ -63,6 +63,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `NO_COUNTS` | [no-counts.md](no-counts.md) |
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
+| `PRIVATE_PROFILE` | [private-profile.md](private-profile.md) |
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
 | `DEFAULT_CHECKS_APART` | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |

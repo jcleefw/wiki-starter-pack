@@ -19,7 +19,8 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
-- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
+- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.
+- **Your role and name live in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for each while it is missing. Pasted chat times follow the pasting machine's zone. To change one, run `node scripts/profile.mjs set <KEY> <value>`. The guard refuses a commit that names your `USER_NAME`. Story: [private-profile](learnings/private-profile.md). {#PRIVATE_PROFILE}
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
 ## Repo rules
