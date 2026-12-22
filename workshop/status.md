@@ -17,6 +17,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
+| Whether the `status.md` trim moves to root `scripts/`, which depends on whether every pack ships a `status.md`. Decide at the pack folders part. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks for `USER_NAME`. Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 

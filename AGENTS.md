@@ -14,7 +14,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 
 | Folder | Holds |
 |---|---|
-| `workshop/` | Decisions and status for building the pack |
+| `workshop/` | Decisions and status for building the pack, and the script and skill that trim the status |
 | `scripts/` | Only what runs by default: the guard, the prompt hook and their helpers, with tests. Anything optional lives elsewhere. |
 | `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
