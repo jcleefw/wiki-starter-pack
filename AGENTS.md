@@ -19,8 +19,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
-- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`. {#NO_CLIENT_CONTENT}
-- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
+- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.- **Your name lives in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for it while it is missing. Pasted chat times follow the pasting machine's zone. To change it, run `node scripts/profile.mjs set USER_NAME <value>`. The guard refuses a commit that names your `USER_NAME`.
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
 ## Repo rules
@@ -49,7 +48,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **No counts in `status.md` or any plan.** Don't write how many pages, rows, sources or items there are. They go stale. Link to the list instead. Story: [no-counts](learnings/no-counts.md). {#NO_COUNTS}
 - **Commit in groups by purpose.** Split mixed work into a few commits, each one purpose (for example a hook change with its test, a decision with its status line). Never one commit per file, and never one commit of unrelated work. Stage files by name. {#COMMIT_BY_PURPOSE}
 - **Before a decision, name its level:** the workshop (this repo) or the pack (every wiki). A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so. Story: [name-the-level](learnings/name-the-level.md). {#NAME_THE_LEVEL}
-- **A rule with no check ends with its ID,** such as `{#RULE_NAME}`. A rule with a check is named by the code its check prints. {#RULE_ID_TAG}
+- **Every rule has one name.** A rule with a check is named by the code its check prints. A rule with no check gets a name as a tag at the end of its line, such as `{#RULE_NAME}`. Story: [rule-names](learnings/rule-names.md). {#RULE_ID_TAG}
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. `--no-verify` skips the guard. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
