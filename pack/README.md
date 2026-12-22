@@ -1,6 +1,6 @@
 # Team wiki
 
-This repo is the start of a team's client-project wiki. Every fact in it should trace to its source, and nothing in it should be unsafe to share. Today it holds the folders, the roles and the commit guard. Sources and pages arrive in later parts of the starter pack.
+This repo is the start of a team's client-project wiki. Every fact in it should trace to its source, and nothing in it should be unsafe to share. Today it holds the knowledge area folders, the roles, the commit guard and `status.md`. The steps that fill `sources/` and `pages/` (add, ingest, ask and check) arrive in later parts of the starter pack. [PATTERN.md](PATTERN.md) describes the whole model.
 
 You work with it through an agent session, such as Claude Code, opened in this folder.
 
@@ -34,6 +34,8 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 | In a knowledge area | Holds |
 |---|---|
 | `knowledge-area.json` | Its name, parent and owner |
+| `sources/` | The files your team adds, as they were added. Empty at the start. |
+| `pages/` | The pages written from those sources, in `subjects/`, `concepts/` and `how-to/`. Empty at the start. |
 | `decisions.md` | Rules this knowledge area adds to the defaults |
 | `AGENTS.md` and `CLAUDE.md` | Optional. Rules for agents that work only in this knowledge area. The first one has an example. |
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Adds a knowledge area: its folder, knowledge-area.json and a decisions.md with an empty Topics line.
+// Adds a knowledge area: its folder, knowledge-area.json, a decisions.md with an empty Topics line, and the empty source and page folders.
 // The generator uses the same writer for a new wiki's first knowledge area.
 //   node scripts/knowledge-area.mjs new <name> [--owner <name>]
 // It writes files and commits nothing. Stage the files it lists, on a branch.
@@ -7,6 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, KNOWLEDGE_AREA_NAME, toPosix, fail } from './lib.mjs';
+
+// The folders a knowledge area starts with. Each holds a .gitkeep, so git keeps the empty folder.
+// index.md and log.md are not written here: the first ingest writes them.
+export const KEEP_FILE = '.gitkeep';
+export const PAGE_FOLDERS = ['subjects', 'concepts', 'how-to'];
 
 export const DECISIONS = `# Decisions
 
@@ -48,8 +53,11 @@ export function writeKnowledgeArea(root, name, owner = '', { example = false } =
     files['AGENTS.md'] = AGENTS_EXAMPLE.replace('<knowledge area name>', name);
     files['CLAUDE.md'] = '@AGENTS.md\n';
   }
-  fs.mkdirSync(dir, { recursive: true });
-  for (const [rel, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, rel), text);
+  for (const sub of ['sources', ...PAGE_FOLDERS.map((f) => `pages/${f}`)]) files[`${sub}/${KEEP_FILE}`] = '';
+  for (const [rel, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    fs.writeFileSync(path.join(dir, rel), text);
+  }
   return Object.keys(files).map((rel) => toPosix(path.join('knowledge-areas', name, rel)));
 }
 
