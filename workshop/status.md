@@ -35,7 +35,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | The pack's status trim, optional. Parked until the extension discussion. | Builder |
-| The pack `PATTERN.md` split into `AGENTS.md` rules and learnings. Waits for the extension decision. | Builder |
+| The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the extension decision. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
