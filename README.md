@@ -6,16 +6,27 @@ The idea of a wiki that a model writes and keeps up comes from Andrej Karpathy's
 
 ## Status
 
-Work in progress. The repo is being rebuilt one part per pull request. This first part holds the workshop: its records, working style and pre-commit guard. The pack follows. See [workshop/status.md](workshop/status.md).
+Work in progress. The repo is being rebuilt one part per pull request. The workshop holds its records, working style and pre-commit guard. The pack has its day-one folders, the roles and a generator. Sources, pages and the ingest loop follow. See [workshop/status.md](workshop/status.md).
 
 ## Folders
 
 | Folder | Holds |
 |---|---|
 | `workshop/` | Decisions and status for building the pack |
-| `scripts/` | What runs by default: the pre-commit guard and the prompt hook |
+| `pack/` | A new wiki's day-one files, copied by the generator |
+| `scripts/` | What runs by default: the pre-commit guard, the prompt hook and the generator `start-new-wiki.mjs` |
 | `working-styles/` | How agents write and work while building the pack |
 | `.githooks/` | The pre-commit hook |
+
+## Start a new wiki
+
+Run the generator from a clone of this repo. It copies only the files git tracks in `pack/`, adds the first knowledge area and commits it on `main`:
+
+```sh
+node scripts/start-new-wiki.mjs ../my-wiki --knowledge-area <name>
+```
+
+Then follow the new wiki's `README.md`.
 
 ## Work on the repo
 
