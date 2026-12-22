@@ -9,7 +9,7 @@ summary: Ask one question per reply, in plain text. Never use a pop-up question 
 
 # Ask one question per reply, in plain text
 
-**Summary.** Ask one question per reply, in plain text. Do not use a pop-up question tool. A pop-up limits the answer. A short answer works in plain text, and the user can also add context or ask a question back.
+**Summary.** Ask one question per reply, in plain text. Do not use a pop-up question tool. One question keeps the context on that question and keeps the user focused on what it needs to be answered. A pop-up limits the answer. A short answer works in plain text, and the user can also add context or ask a question back.
 
 ## The sources
 
@@ -19,16 +19,16 @@ summary: Ask one question per reply, in plain text. Never use a pop-up question 
 ## Cases
 
 - **A pop-up question.** The user can only choose from the options shown. They cannot add context to their answer, and they cannot ask a question before they answer.
-- **Several questions in one reply.** Not recorded.
+- **Several questions in one reply.** Agents tend to ask many questions at once. When they sit in the same realm, the user can still manage. When they spread across different realms, they are hard to answer together. The user answers the one that stands out most, so one or a few get answered and some are missed.
 
 ## What we tried
 
 - Ask in plain text.
-- Ask one question, so the answer stays clear.
+- Ask one question, so the context stays on it and no question is missed.
 
 ## Why
 
-An answer is more than a pick. The user may want to qualify it, point at something the options missed, or ask what a term means. Plain text leaves room for all of that. A pop-up closes it.
+A user answers what stands out first, so questions spread across realms get lost. One question at a time keeps the context to the question itself and keeps the user focused on what it needs. An answer is also more than a pick. The user may want to qualify it, point at something the options missed, or ask what a term means. Plain text leaves room for all of that. A pop-up closes it.
 
 ## What to do
 
