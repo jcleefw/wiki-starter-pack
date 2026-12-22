@@ -41,6 +41,7 @@ Each story opens with a summary: the rule and its reason in brief. Five headings
 
 ## Writing a story
 
+- Check every decision for a story. Before writing a new one, read the index and the stories on the same topic, and grow one that fits. Write a new story only when none fits. {#GROW_BEFORE_NEW_STORY}
 - Write only what a file in this repo shows. Check it, but do not cite it in the story.
 - Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md). {#NO_STALE_REFERENCES}
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
@@ -63,6 +64,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `NO_COUNTS` | [no-counts.md](no-counts.md) |
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
+| `PRIVATE_PROFILE` | [private-profile.md](private-profile.md) |
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
 | `DEFAULT_CHECKS_APART` | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
@@ -72,7 +74,9 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 
 ### Watching
 
-None yet.
+| Rule | Story |
+|---|---|
+| none | [decisions-file-growth.md](decisions-file-growth.md) |
 
 ### Watchout
 

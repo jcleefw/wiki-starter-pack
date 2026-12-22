@@ -20,6 +20,7 @@ summary: Only what runs by default lives in root scripts. Optional parts live by
 
 - **Defaults inside a working style.** The default checks once lived inside the working style. A user who dropped or swapped the style would have lost the checks with it.
 - **Options mixed in with defaults.** Not recorded.
+- **A personal hook shipped in the pack.** An earlier pack shipped a keyword hook for `discuss` and `proof`, and listed the words in the pack's config. They are a personal way of working, not a need of every wiki. They stay in the default working style, and their hook returns there as a personal option.
 
 ## What we tried
 

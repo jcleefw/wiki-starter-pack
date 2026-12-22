@@ -21,7 +21,19 @@ test('USER_TYPE and USER_NAME are asked, and saving both leaves nothing missing'
 test('USER_TYPE accepts only a known role', () => {
   const root = tmp();
   assert.equal(setAnswer(root, 'USER_TYPE', 'team lead').ok, false);
+  assert.equal(setAnswer(root, 'USER_TYPE', 'knowledge-area-owner').ok, false);
   assert.equal(setAnswer(root, 'USER_TYPE', 'builder').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'builder');
+});
+
+test('USER_TYPE takes a number for its role, and refuses a number off the list', () => {
+  const root = tmp();
+  assert.equal(setAnswer(root, 'USER_TYPE', '2').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'maintainer');
+  assert.equal(setAnswer(root, 'USER_TYPE', '3').ok, true);
+  assert.equal(readProfile(root).USER_TYPE, 'builder');
+  assert.equal(setAnswer(root, 'USER_TYPE', '0').ok, false);
+  assert.equal(setAnswer(root, 'USER_TYPE', '4').ok, false);
   assert.equal(readProfile(root).USER_TYPE, 'builder');
 });
 

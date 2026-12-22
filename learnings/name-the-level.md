@@ -20,6 +20,7 @@ summary: Say whether a decision is for the workshop or the pack before recording
 
 - **Decisions made against the wrong level.** When the level was not stated, a decision was recorded in one place while it was meant for the other. A workshop habit was built into the pack, or a pack question was settled as a workshop rule. The user noticed only later that decisions were not being made, or recorded, in the right area.
 - **Workshop habits shipped as pack defaults.** Some checks began as the builder's own habits and went into the pack unasked. Later they had to be listed as options for the pack's user to decide.
+- **A workshop rule offered to the pack.** The correction loop is a workshop rule that protects the records. A wiki keeps records too, in each knowledge area's decisions file, and not every role may change them. The user agreed to ship it as a default a team can turn off, with a record step that depends on the role.
 
 ## What we tried
 

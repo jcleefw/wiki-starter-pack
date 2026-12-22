@@ -11,6 +11,12 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Pack level: the pack ships the correction loop as a default a team can turn off. Its record step depends on the role: a builder records anywhere, a maintainer only in its knowledge area's `decisions.md` after asking, and a reader nowhere that is committed. Story: [name-the-level](../learnings/name-the-level.md). |
+| 2026-12-22 | Pack level: an agent never asks a user who is not a builder about a setup change, and writes none. It says a builder must make it. Setup is every file only a builder may change. Story: [private-profile](../learnings/private-profile.md). |
+| 2026-12-22 | Pack level: a maintainer changes sources, pages (only in an ingest) and its own knowledge area's `decisions.md`. A builder changes everything else: shared rules, templates, scripts, skills, agents, hooks and config. Story: [private-profile](../learnings/private-profile.md). |
+| 2026-12-22 | Pack level: the people file, which resolves a name to a role, is an extension and ships off. A wiki without it names people by role or says "the user". Reason: not every wiki needs one, and a default file would hold names the team has not chosen to record. |
+| 2026-12-22 | Pack level: the roles are reader, maintainer and builder. A reader commits nothing, a maintainer adds sources and runs ingests, and a builder changes rules, scripts, skills and agents, all by pull request. Knowledge area owner returns when the several-knowledge-areas question settles. Story: [private-profile](../learnings/private-profile.md). |
+| 2026-12-22 | Pack level: the pack ships no keywords. `discuss` and `proof` stay in `working-styles/default/`, and their hook returns there as a personal option. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
 | 2026-12-22 | Rejected: plugin install machinery, with versioned installs and override files. Reason: it costs a lot to build before there are users, and an agent can tailor a rule from its story. |
 | 2026-12-22 | Rejected: a concept doc alone, like Karpathy's LLM wiki write-up, in place of a template. Reason: prose sets pages up wrongly, and the failures phase 5 found are not in the concept. |
 | 2026-12-22 | The working style holds how agents talk and work. No outside memory, the correction loop and check before you claim are repo rules in the workshop `AGENTS.md`. Closed stays closed, no checkpoint gate, yes means the suggestion and the compaction handoff stay in the style. |
@@ -23,6 +29,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: every decision is checked for a story. An existing story on the same topic is grown before a new one is written, and a new one is written only when none fits. Reason: a story per decision scatters one idea across many files. |
 | 2026-12-22 | Workshop level: a rule has a story only when its reason is not clear from the rule. A story may have no rule yet, and its front matter says `rule: none` until the learning becomes a rule. Reason: a story that repeats its rule adds nothing, and some learnings are not yet decided. |
 | 2026-12-22 | Workshop level: `scripts/story-check.mjs` checks each story's front matter, that its rule exists, and that the rule, the story and the index link to each other. The guard runs it when a story or an `AGENTS.md` is staged. A rule with no story is skipped. A script cannot tell whether a summary says what its rule says, so an agent compares the two. Reason: a rule and its story drift. |
 | 2026-12-22 | Each `AGENTS.md` rule keeps its full instruction and, when it has a story, links to it in `learnings/`. The reason moves to the story, which opens with a short summary. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded. |
@@ -41,5 +48,5 @@ Read a topic's table before work in that topic.
 | 2026-12-22 | Root `scripts/` holds only what runs by default. An optional part lives by owner: personal in `working-styles/<user>/`, turned on in that user's git-ignored settings, or repo-wide in `extensions/<name>/` with its tests. Story: [default-checks-stay-apart](../learnings/default-checks-stay-apart.md). |
 | 2026-12-22 | The profile asks `USER_TYPE` (the user's role) and `USER_NAME`, and the prompt hook asks each while it is missing. Each later part adds the key it needs. Story: [role-not-title](../learnings/role-not-title.md). |
 | 2026-12-21 | The prompt hook `profile-check.mjs` turns on the guard in a clone where it is off, by setting `core.hooksPath`. Reason: Git never runs a repo's committed hooks by itself, and nobody remembers `guard.mjs install`. |
-| 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. Reason: the workshop is public. |
+| 2026-12-20 | The workshop guard refuses a staged file whose path or text holds the profile's `USER_NAME`, like a blocklist word. Story: [private-profile](../learnings/private-profile.md). |
 | 2026-12-19 | A behaviour that keeps going wrong becomes a check that refuses. A check the agent reports on itself becomes one a script runs, and key checks also run in the git pre-commit hook. |
