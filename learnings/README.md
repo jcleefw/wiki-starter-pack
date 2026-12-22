@@ -1,6 +1,6 @@
 # Learnings
 
-The stories behind the rules in [AGENTS.md](../AGENTS.md), and learnings that have not become a rule yet. A rule keeps its instruction in `AGENTS.md`. Its reason and history live here, so a reader with no background can follow why the rule exists. Every rule has a story. A story may have no rule yet.
+The stories behind the rules in [AGENTS.md](../AGENTS.md), and learnings that have not become a rule yet. A rule keeps its instruction in `AGENTS.md`. Its reason and history live here, so a reader with no background can follow why the rule exists. A rule has a story when its reason is not clear from the rule. A story may have no rule yet.
 
 ## Story shape
 
