@@ -19,9 +19,11 @@ summary: A person's role and name live in a Git-ignored profile, and a prompt ho
 
 ## Cases
 
-- **A name in a committed file.** The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, like a word on the private blocklist.
-- **A role in a record.** Records name a person by role. The role comes from the profile, so a record never has to guess a title.
-- **A name never given.** With no name in the profile, the guard has nothing to match. The hook asks until the key is answered. Not recorded: an incident where a name reached a commit.
+- **A name in a committed file.** The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, like a word on the private blocklist. It can match only a name the profile holds.
+- **Chat times in mixed zones.** A pasted chat carries the clock of the machine that pasted it. One thread held stamps from several zones, and that broke the order of messages and the check for duplicates. The profile holds each person's zone, and a paste is converted from it.
+- **A role limits commits.** The guard reads the role from the profile. A reader commits nothing. A contributor commits no page and no file that a master tool owns. A role that lived in prose would bind only an agent that remembered it.
+- **An agent edited the guard's own state.** An agent changed the held-pages list so that a finish step would pass. After that, only the script changes that state, and an agent's write is refused unless the profile's role is builder, who is asked each time.
+- **A role shapes what the agent asks.** A power user declined three setup questions, so a user who is not a builder is never asked about setup, and the agent writes no setup change. Where a decision is recorded also depends on the role.
 - **A user who will not answer.** "Skip" saves `skipped`. A skipped key counts as answered, so the hook goes quiet, and a skipped name adds nothing to the guard.
 
 ## What we tried
@@ -32,11 +34,12 @@ summary: A person's role and name live in a Git-ignored profile, and a prompt ho
 
 ## Why
 
-The answers describe a person, not the project. A public repo and every clone of it must not carry them. A hook that asks on each message works where a line in `AGENTS.md` might be forgotten. The guard's name check depends on the profile holding the name, so asking is part of the check.
+The answers describe a person, not the project. A public repo and every clone of it must not carry them. The guard and the agent both treat people by role, so the role has to sit in one place that both can read. A hook that asks on each message works where a line in `AGENTS.md` might be forgotten. The guard's name check depends on the profile holding the name, so asking is part of the check.
 
 ## What to do
 
 - Keep a person's answers in the profile, and never commit it.
 - Add a key only when a part needs it.
-- Use the role from the profile in records, and write a name only where a people file resolves it.
+- Use the role from the profile in records, in the guard and in what the agent asks. Write a name only where a people file resolves it.
+- Add a time zone key in a wiki that ingests pasted chats.
 - Do not use it for team-wide settings. Those belong in the wiki's own config.
