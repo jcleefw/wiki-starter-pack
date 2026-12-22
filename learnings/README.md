@@ -58,6 +58,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `UPDATE_RECORDS` | [update-records.md](update-records.md) |
 | `NAME_THE_LEVEL` | [name-the-level.md](name-the-level.md) |
 | Never commit on `main` | [no-commits-on-main.md](no-commits-on-main.md) |
+| `NO_COUNTS` | [no-counts.md](no-counts.md) |
 | `NO_NOW_SECTION` | [no-now-section.md](no-now-section.md) |
 | `ROLE_NOT_TITLE` | [role-not-title.md](role-not-title.md) |
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
