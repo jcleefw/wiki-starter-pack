@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/guard.mjs\" hint --root \"$CLAUDE_PROJECT_DIR\"" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/profile.mjs\" hook --root \"$CLAUDE_PROJECT_DIR\"" }
+        ]
+      }
+    ]
+  }
+}

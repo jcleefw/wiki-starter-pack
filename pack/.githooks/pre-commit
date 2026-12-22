@@ -1,0 +1,4 @@
+#!/bin/sh
+# Check the staged files before each commit. Turn on once per clone:
+#   node scripts/guard.mjs install
+exec node scripts/guard.mjs
