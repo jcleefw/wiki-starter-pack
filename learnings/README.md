@@ -46,6 +46,10 @@ Each story opens with a summary: the rule and its reason in brief. Five headings
 - Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md). {#NO_STALE_REFERENCES}
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
 - Name no client and no person.
+- **Write for a reader who has never opened this repo.** The summary must make sense to them. State the lesson in general words first, then show this repo's case as an example of it. {#STORY_PLAIN_CONTEXT}
+  - Define each repo term the first time the story uses it, in one plain phrase. A short table under "The sources" works for several terms.
+  - Make each case something a stranger can picture: what the agent or user did, and what went wrong. Say what "an earlier wiki" was, or write "Not recorded".
+  - Use no word you made up and no word that belongs to one tool. Say what the thing does.
 
 ## Stories
 

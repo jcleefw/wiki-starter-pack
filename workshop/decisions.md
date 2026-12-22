@@ -32,6 +32,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | Workshop level: a story is written for a reader who has never opened this repo. It states the lesson in general words, defines each repo term on first use, and gives cases a stranger can picture. Reason: stories written for people who already work in the repo lost their readers, and a rule's reason is what the story is for. |
 | 2026-12-22 | Workshop level: every decision is checked for a story. An existing story on the same topic is grown before a new one is written, and a new one is written only when none fits. Reason: a story per decision scatters one idea across many files. |
 | 2026-12-22 | Workshop level: a rule has a story only when its reason is not clear from the rule. A story may have no rule yet, and its front matter says `rule: none` until the learning becomes a rule. Reason: a story that repeats its rule adds nothing, and some learnings are not yet decided. |
 | 2026-12-22 | Workshop level: `scripts/story-check.mjs` checks each story's front matter, that its rule exists, and that the rule, the story and the index link to each other. The guard runs it when a story or an `AGENTS.md` is staged. A rule with no story is skipped. A script cannot tell whether a summary says what its rule says, so an agent compares the two. Reason: a rule and its story drift. |
