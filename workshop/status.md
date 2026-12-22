@@ -33,7 +33,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
-| Pack guard for roles: refuse a reader's commit, and keep a maintainer off setup files. Later, with the pack guard. | Builder |
+| Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
 | Role rules for agents: a user who is not a builder is never asked about a setup change, and the record step depends on the role. Later, with the pack `AGENTS.md`. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
