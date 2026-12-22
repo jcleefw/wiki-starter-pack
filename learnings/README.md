@@ -74,7 +74,9 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 
 ### Watching
 
-None yet.
+| Rule | Story |
+|---|---|
+| none | [decisions-file-growth.md](decisions-file-growth.md) |
 
 ### Watchout
 
