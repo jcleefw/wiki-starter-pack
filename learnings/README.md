@@ -17,7 +17,7 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 ## Writing a story
 
 - Write only what a file in this repo shows. Check it, but do not cite it in the story.
-- Name nothing that goes stale: a branch, a commit, a row, a line number, a tool's plan or a date used as a pointer. A date that is part of what happened stays. Tell the context instead, so a reader years later can follow. Story: [no-stale-references](no-stale-references.md).
+- Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md).
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
 - Name no client and no person.
 
