@@ -1,3 +1,11 @@
+---
+title: Never commit on main
+topic: Checks
+tags: [git, review, guard]
+rule: MAIN_COMMIT
+summary: Keep changes off main until they are solid and reviewed, and check it by script.
+---
+
 # Never commit on main
 
 **Summary.** Keep changes off `main` until they are solid and reviewed. Work happens on a branch and reaches `main` through a small pull request. Its author does not merge it. This stops a working branch from landing on `main` by accident, before the work is fleshed out or checked.

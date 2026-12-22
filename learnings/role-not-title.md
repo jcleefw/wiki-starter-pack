@@ -1,3 +1,11 @@
+---
+title: Name a person by role, not by name
+topic: Direction
+tags: [people, roles, profile]
+rule: ROLE_NOT_TITLE
+summary: Name a person by role or say "the user". Name a person only when a people file resolves it.
+---
+
 # Name a person by role, not by name
 
 **Summary.** Instruction and record files name a person by role, or say "the user". They name a person only when a people file resolves the name, and then they give the role too. A role tells the reader why someone said or decided something. A name alone does not.

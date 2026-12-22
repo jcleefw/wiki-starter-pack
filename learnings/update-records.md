@@ -1,3 +1,11 @@
+---
+title: Record changes as new rows, never as notes
+topic: Direction
+tags: [records, decisions, status]
+rule: UPDATE_RECORDS
+summary: Change the row, merge into it or remove it. Never add an "Amended" note, and date the row by its last change.
+---
+
 # Record changes as new rows, never as notes
 
 **Summary.** When a decision changes, write a new row, merge into the old row or remove the old row. Never add an "Amended" note. A note turns a row into a diary.

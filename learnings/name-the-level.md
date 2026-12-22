@@ -1,3 +1,11 @@
+---
+title: Name the level before a decision
+topic: Direction
+tags: [decisions, workshop, pack]
+rule: NAME_THE_LEVEL
+summary: Say whether a decision is for the workshop or the pack before recording it.
+---
+
 # Name the level before a decision
 
 **Summary.** This repo does two jobs, so every decision belongs to one of two levels. The workshop is where the pack is built, and it sets a good example of governing the work. The pack is the generic starting point for every wiki. Name the level before deciding. A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so.

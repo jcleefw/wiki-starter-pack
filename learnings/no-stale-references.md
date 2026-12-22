@@ -1,3 +1,11 @@
+---
+title: A story names nothing that goes stale
+topic: Learnings
+tags: [stories, references, dates]
+rule: none
+summary: Name no branch, commit, row or plan, and use no date as a pointer. A date that is a fact stays.
+---
+
 # A story names nothing that goes stale
 
 **Summary.** A story names no branch, commit, row, line number or tool plan, and uses no date as a pointer. It tells the context in words instead. Those names point into a repo that keeps moving, so a later reader has nothing to follow. A date that is part of what happened stays.

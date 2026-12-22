@@ -1,3 +1,11 @@
+---
+title: Default checks stay apart from optional parts
+topic: Checks
+tags: [scripts, optional-parts, working-style]
+rule: none
+summary: Only what runs by default lives in root scripts. Optional parts live by owner.
+---
+
 # Default checks stay apart from optional parts
 
 **Summary.** What runs by default lives in one place, and nothing optional lives there. An optional part lives by its owner: a personal one in that user's working style, turned on in their own private settings, and a repo-wide one in an extension folder with its tests. Dropping an option then never breaks the default checks.

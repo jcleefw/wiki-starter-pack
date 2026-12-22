@@ -4,6 +4,17 @@ The stories behind the rules in [AGENTS.md](../AGENTS.md). A rule keeps its inst
 
 ## Story shape
 
+A story opens with front matter. An agent reads it to pick a story without reading the body.
+
+| Key | Holds |
+|---|---|
+| `title` | The story's name |
+| `topic` | A decision topic: Direction, Learnings or Checks |
+| `tags` | A few free words |
+| `rule` | The `AGENTS.md` rule ID, or `none` |
+| `summary` | One line. The body keeps its full summary paragraph. |
+
+
 Each story opens with a summary: the rule and its reason in brief. Six headings follow.
 
 | Heading | Holds |

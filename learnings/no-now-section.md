@@ -1,3 +1,11 @@
+---
+title: No Now section in the status file
+topic: Direction
+tags: [status, records]
+rule: NO_NOW_SECTION
+summary: The status file shows what needs attention next. Done work belongs in history.
+---
+
 # No Now section in the status file
 
 **Summary.** The status file shows what needs attention next. Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Done work is history, and history has its own places: decisions, version control and documentation.
