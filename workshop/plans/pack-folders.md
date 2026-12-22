@@ -52,7 +52,7 @@ pack/
 
 ## Build order
 
-1. Decide the open question: several knowledge areas, or one (see next section).
+1. ~~Decide the open question: several knowledge areas, or one.~~ Several.
 2. `lib.mjs`, `profile.mjs` and `guard.mjs`, each with its test.
 3. `wiki.config.json`, `.gitignore`, `.githooks/pre-commit`, `.claude/settings.json`, `CLAUDE.md`.
 4. The knowledge area writer, then `start-new-wiki.mjs` with its test.
@@ -60,12 +60,8 @@ pack/
 6. `README.md`. Check it by making a wiki from it alone.
 7. Strike each finished row in [rebuild.md](rebuild.md). Update `status.md` and `decisions.md` in the same turn.
 
-## Open question: one knowledge area or several
+## Decided: several knowledge areas
 
-| Option | Effect |
-|---|---|
-| Several | Paths are `knowledge-areas/<name>/`. A maintainer's scope is one area. Knowledge area owner returns as a role. |
-| One | Paths are flat. No `knowledge-areas/` folder. A wiki that outgrows it must move every path. |
-
-- **Suggestion:** several. Going from several to one costs nothing. Going from one to several moves every path.
-- No test run needed more than one, so the pack starts a wiki with exactly one.
+- A wiki holds several knowledge areas, and the generator makes one on day one.
+- The row is in [decisions.md](../decisions.md#direction).
+- Knowledge area owner returns as a role, in a later part.

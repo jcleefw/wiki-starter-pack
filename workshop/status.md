@@ -36,7 +36,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
 | Write the setup-change rule and the correction loop, with its role-based record step, into the pack `AGENTS.md`. Both are decided. Later, with the pack folders. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| Pack folders and `README.md`: the tree and build order are in [plans/pack-folders.md](plans/pack-folders.md). The several-knowledge-areas question is the first step. | Builder |
+| Pack folders and `README.md`: the tree and build order are in [plans/pack-folders.md](plans/pack-folders.md). Several knowledge areas is decided. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`. | Builder |
