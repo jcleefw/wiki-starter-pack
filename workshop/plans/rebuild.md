@@ -87,6 +87,69 @@ A worked example, for the date rule:
 >
 > **What to do.** Use the rule for conversations: meetings, threads, emails. Keep the date for sources whose date is part of what they are: proposals, specs, releases.
 
+## Pack picks
+
+What each pack part takes from the parts bins. A row is filled when its part starts. Paths are on `restructure` unless a row says otherwise. Each part is written new: a file listed here is read for ideas and is never copied whole.
+
+| Verdict | Means |
+|---|---|
+| Take | Keep the idea as it is |
+| Rewrite | Keep part of it, named in the note |
+| Cut: personal | One user's way of working. It may return as an extension a wiki turns on. |
+| Cut: workshop | Serves building the pack, not a wiki |
+
+### Pack folders
+
+| Item | Verdict | Note |
+|---|---|---|
+| `pack/CLAUDE.md` | Take | Points to `AGENTS.md` only |
+| `pack/.githooks/pre-commit` | Take | Runs the guard |
+| `scripts/start-new-wiki.mjs` (root) and its test | Take | Copies only tracked files, keeps links, and commits on `main` before the guard turns on |
+| `pack/scripts/knowledge-area.mjs` and the `knowledge-areas/` layout | Take | Open: several knowledge areas per wiki, from the Strip-back sketch |
+| `pack/README.md` | Rewrite | Keep set-up, roles and knowledge areas. Cut sections for parts not built yet. |
+| `pack/AGENTS.md` | Rewrite | Keep the short-map shape. Cut the keywords table and `RULE_ID_TAG`. |
+| `pack/PATTERN.md` | Rewrite | Split into `AGENTS.md` and learnings. Stages, catalogs and evolve wait for the extension decision. |
+| `pack/wiki.config.json` | Rewrite | Keep `timestamps` and `subjectKind`. `sources` arrives with `add`. |
+| `pack/.gitignore` | Rewrite | Keep `.agents/*.local.*`. The `held/` and lock lines arrive with their parts. |
+| `pack/.claude/settings.json` | Rewrite | Keep the guard hint and the profile hook |
+| `pack/scripts/guard.mjs` | Rewrite | Keep the `main` and reader refusals. The page lock arrives with ingest. |
+| `pack/scripts/profile.mjs` | Rewrite | Keep `USER_TYPE` and the time zone. Cut the name question. |
+| `pack/scripts/lib.mjs` | Rewrite | Only what this part calls: config and front matter |
+| `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` are a working style |
+| Decision trim settings in `wiki.config.json` | Cut: workshop | |
+| `pack/scripts/violations.mjs` | Cut: workshop | The violation log |
+| `workshop/plans/pack-restructure.md` | Read only | Its layout and seed tree feed this part. Its done-when becomes this part's: a teammate makes a wiki by following `pack/README.md` alone. |
+| `workshop/plans/project-overview-from-scratch.md` | Read only | Superseded, and its examples follow the benchmark wiki. Its "extension point" term feeds the extension decision. |
+
+### Restructure decision rows for this part
+
+The `restructure` rows return only with a verdict, so no personal preference comes back by accident.
+
+| Row on `restructure` | Verdict |
+|---|---|
+| `pack/` is a new wiki's root, and each person's answers stay in a git-ignored file | Take |
+| One timestamp format, set in `wiki.config.json` | Take |
+| The roles: Reader, Maintainer, Builder, Knowledge area owner | Take, with the role list row in Next |
+| A project starts by cloning the starter repo and running the generator. Rejected: a template repo. | Take |
+| A knowledge area: name, flat folders, parent in `knowledge-area.json`, Topics line in `decisions.md` | Take |
+| The pack's `AGENTS.md` is a short map | Take |
+| The guard refuses every commit for a reader | Take |
+| `MAP_STALE` for a dead path in `AGENTS.md` | Take, with `check` |
+| Replies take the `explain-dyslexia-friendly` shape | Cut: personal |
+| The agent never asks to push | Cut: personal |
+| The seed ships `discuss` and `proof` | Cut: personal |
+| Rule ID tags, the violation log, decision trim and row limits | Cut: workshop. Candidates for extensions. |
+
+### Learnings from this part
+
+A story is written only when the reason is not clear from the rule.
+
+| Candidate story | Reason it holds |
+|---|---|
+| Why "knowledge area" and not "scope" | "Scope" clashes with "scope of work" in sources. Someone may propose it again. |
+| Why the pack's `AGENTS.md` is a short map | Every session reads it in full, and it returns after a compaction |
+| Why the generator copies only tracked files | No local or private file reaches a new wiki |
+
 ## Strip-back sketch
 
 A first guess from the file list on `restructure`. Check each file when its part is built.
