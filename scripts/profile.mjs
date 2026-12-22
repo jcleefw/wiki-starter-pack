@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT } from './lib.mjs';
 
 export const PROFILE_FILE = '.agents/profile.local.env';
-export const ROLES = ['reader', 'maintainer', 'builder', 'knowledge-area-owner'];
+export const ROLES = ['reader', 'maintainer', 'builder'];
 
 export const KEYS = {
   USER_TYPE: { check: (v) => ROLES.includes(v), hint: `one of ${ROLES.join(', ')}` },
