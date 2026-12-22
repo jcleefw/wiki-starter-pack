@@ -15,14 +15,24 @@ Rules this knowledge area adds to the pack's defaults. Each topic is a \`## \` h
 Topics:
 `;
 
+// A first knowledge area carries this example, so a user sees a filled topic. A team deletes it.
+export const DECISIONS_EXAMPLE = `Topics: Example topic
+
+## Example topic
+
+| Date | Decision |
+|---|---|
+| YYYY-MM-DD | Example row: write the decision and its reason as one or two short sentences. Delete this topic and this row, then list your own topics on the Topics line. |
+`;
 // Writes the knowledge area's files and returns them, relative to the wiki root.
-export function writeKnowledgeArea(root, name, owner = '') {
+// With example, its decisions.md holds an example topic and row.
+export function writeKnowledgeArea(root, name, owner = '', { example = false } = {}) {
   if (!KNOWLEDGE_AREA_NAME.test(name || '')) fail(`knowledge area name "${name ?? ''}" must be lower case letters, digits and dashes`);
   const dir = path.join(root, 'knowledge-areas', name);
   if (fs.existsSync(dir)) fail(`knowledge-areas/${name}/ already exists`);
   const files = {
     'knowledge-area.json': `${JSON.stringify({ name, parent: null, owner }, null, 2)}\n`,
-    'decisions.md': DECISIONS,
+    'decisions.md': example ? DECISIONS.replace(/Topics:\n$/, DECISIONS_EXAMPLE) : DECISIONS,
   };
   fs.mkdirSync(dir, { recursive: true });
   for (const [rel, text] of Object.entries(files)) fs.writeFileSync(path.join(dir, rel), text);

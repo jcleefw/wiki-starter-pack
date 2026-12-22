@@ -25,3 +25,14 @@ test('a bad name and a repeat are refused', () => {
   writeKnowledgeArea(root, 'one');
   assert.throws(() => writeKnowledgeArea(root, 'one'), /already exists/);
 });
+
+test('an example knowledge area holds an example topic and row, a plain one holds none', () => {
+  const root = tmp();
+  const [, plain] = writeKnowledgeArea(root, 'plain');
+  const [, withExample] = writeKnowledgeArea(root, 'shown', '', { example: true });
+  assert.doesNotMatch(fs.readFileSync(path.join(root, plain), 'utf8'), /Example topic/);
+  const text = fs.readFileSync(path.join(root, withExample), 'utf8');
+  assert.match(text, /^Topics: Example topic$/m);
+  assert.match(text, /^## Example topic$/m);
+  assert.match(text, /\| YYYY-MM-DD \| Example row/);
+});

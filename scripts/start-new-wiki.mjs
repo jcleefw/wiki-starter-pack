@@ -57,7 +57,7 @@ export function startNewWiki({ target, knowledgeArea, owner = '' }) {
 
   fs.mkdirSync(root, { recursive: true });
   copyPack(root);
-  writeKnowledgeArea(root, knowledgeArea, owner);
+  writeKnowledgeArea(root, knowledgeArea, owner, { example: true });
   run(root, 'git', ['init', '-q', '-b', 'main']);
   run(root, 'git', ['add', '--all']);
   run(root, 'git', ['commit', '-q', '-m', 'Start the wiki from the starter pack']);
