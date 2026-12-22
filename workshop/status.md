@@ -32,11 +32,10 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. Decide when the first one arrives. | Builder |
-| On branch `rebuild-2`: move the `Reason:` clauses of the four working-style rules into stories in `learnings/`. Fill each story's "Not recorded" headings with the real history from the user. | Builder |
 | Write the script that checks each `AGENTS.md` rule has a story with a matching summary, and that a story's stage fits its rule. Decide where the script lives when it is built. | Builder |
 | The pack's role list and people file. The profile's `USER_TYPE` values are a workshop default for now. | Builder |
 | Pack folders and `README.md`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`. | Builder |
-| `learnings/` with the first stories, written from the phase 5 run notes on `phase-5-tests`. | Builder |
+| Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
