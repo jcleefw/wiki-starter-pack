@@ -26,6 +26,7 @@ summary: A role tells the guard and the agent what a person may change. The role
 - **An agent edited the guard's own state.** In an earlier wiki an agent changed the held-pages list so that a finish step would pass. After that, only the script changed that state, and an agent's write was refused unless the profile's role was builder, who was asked each time.
 - **A name in a committed file.** The repo is public, and nothing in it is named for a person. The guard refuses a staged file whose path or text holds the name in the profile, like a word on the private blocklist. It can match only a name the profile holds.
 - **Chat times in mixed zones.** A pasted chat carries the clock of the machine that pasted it. In an earlier wiki one thread held stamps from several zones, and that broke the order of messages and the check for duplicates. Its profile held each person's zone, and a paste was converted from it. This repo's profile has no zone key yet.
+- **A fourth role.** An owner role for each knowledge area was cut from the day-one list. The seed has one knowledge area, which a maintainer covers. The role returns when the question of several knowledge areas settles.
 - **A user who will not answer.** "Skip" saves `skipped`. A skipped key counts as answered, so the hook goes quiet, and a skipped name adds nothing to the guard.
 
 ## What we tried
