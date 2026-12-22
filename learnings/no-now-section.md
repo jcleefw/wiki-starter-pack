@@ -1,6 +1,7 @@
 ---
 title: No Now section in the status file
 topic: Direction
+stage: decided
 tags: [status, records]
 rule: NO_NOW_SECTION
 summary: The status file shows what needs attention next. Done work belongs in history.

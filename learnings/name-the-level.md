@@ -1,6 +1,7 @@
 ---
 title: Name the level before a decision
 topic: Direction
+stage: decided
 tags: [decisions, workshop, pack]
 rule: NAME_THE_LEVEL
 summary: Say whether a decision is for the workshop or the pack before recording it.

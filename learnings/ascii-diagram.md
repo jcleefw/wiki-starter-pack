@@ -1,6 +1,7 @@
 ---
 title: Draw visual aids as ASCII in chat
 topic: Direction
+stage: decided
 tags: [visuals, ascii, working-style]
 rule: ASCII_DIAGRAM
 summary: A visual aid defaults to a simple ASCII diagram in chat. An artifact only when the user asks.

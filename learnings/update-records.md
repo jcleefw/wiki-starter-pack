@@ -1,6 +1,7 @@
 ---
 title: Record changes as new rows, never as notes
 topic: Direction
+stage: decided
 tags: [records, decisions, status]
 rule: UPDATE_RECORDS
 summary: Change the row, merge into it or remove it. Never add an "Amended" note, and date the row by its last change.

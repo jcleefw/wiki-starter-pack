@@ -10,12 +10,26 @@ A story opens with front matter. An agent reads it to pick a story without readi
 |---|---|
 | `title` | The story's name |
 | `topic` | A decision topic: Direction, Learnings or Checks |
+| `stage` | `watching`, `watchout` or `decided` |
 | `tags` | A few free words |
 | `rule` | The `AGENTS.md` rule ID, or `none` while the learning has no rule |
 | `summary` | One line. The body keeps its full summary paragraph. |
 
+## Stages
 
-Each story opens with a summary: the rule and its reason in brief. Six headings follow.
+A learning is not always a decision. The stage says where it stands.
+
+| Stage | Meaning | Next |
+|---|---|---|
+| `watching` | Too few cases to act on. It may become a decision. | Add cases as they occur. Graduate it when the action is clear. |
+| `watchout` | Too unpredictable to become an action | None |
+| `decided` | A rule or a decision row exists | None |
+
+The `rule` key is `none` until the stage is `decided`.
+
+## Story body
+
+Each story opens with a summary: the rule and its reason in brief. Five headings follow.
 
 | Heading | Holds |
 |---|---|
@@ -34,6 +48,10 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 
 ## Stories
 
+The index of every story, grouped by stage. Add a row here when a story is written, and move it when its stage changes.
+
+### Decided
+
 | Rule | Story |
 |---|---|
 | `UPDATE_RECORDS` | [update-records.md](update-records.md) |
@@ -44,3 +62,11 @@ Each story opens with a summary: the rule and its reason in brief. Six headings 
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
 | `DEFAULT_CHECKS_APART` | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
+
+### Watching
+
+None yet.
+
+### Watchout
+
+None yet.

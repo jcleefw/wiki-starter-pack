@@ -1,6 +1,7 @@
 ---
 title: Name a person by role, not by name
 topic: Direction
+stage: decided
 tags: [people, roles, profile]
 rule: ROLE_NOT_TITLE
 summary: Name a person by role or say "the user". Name a person only when a people file resolves it.
