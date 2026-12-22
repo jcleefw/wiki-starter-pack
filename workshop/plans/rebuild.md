@@ -113,7 +113,7 @@ What each pack part takes from the parts bins. A row is filled when its part sta
 | `pack/.gitignore` | Rewrite | Keep `.agents/*.local.*`. The `held/` and lock lines arrive with their parts. |
 | `pack/.claude/settings.json` | Rewrite | Keep the guard hint and the profile hook |
 | `pack/scripts/guard.mjs` | Rewrite | Keep the `main` and reader refusals. The page lock arrives with ingest. |
-| `pack/scripts/profile.mjs` | Rewrite | Keep `USER_TYPE` and the time zone. Cut the name question. |
+| `pack/scripts/profile.mjs` | Rewrite | Keep `USER_TYPE`. Cut the name question. The time zone arrives with conversation sources, which are not in the seed. |
 | `pack/scripts/lib.mjs` | Rewrite | Only what this part calls: config and front matter |
 | `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` stay in `working-styles/default/`. The hook returns there. |
 | Decision trim settings in `wiki.config.json` | Cut: workshop | |
