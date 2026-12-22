@@ -62,6 +62,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `NO_STALE_REFERENCES` | [no-stale-references.md](no-stale-references.md) |
 | `DEFAULT_CHECKS_APART` | [default-checks-stay-apart.md](default-checks-stay-apart.md) |
 | `ASCII_DIAGRAM` | [ascii-diagram.md](ascii-diagram.md) |
+| `ONE_QUESTION` | [one-question-per-reply.md](one-question-per-reply.md) |
 
 ### Watching
 

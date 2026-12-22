@@ -30,7 +30,7 @@ The style borrows from the Google developer style guide. It applies to every fil
 
 ## Working with the user
 
-- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Reason: a pop-up limits the answer. A short answer works, but the user cannot add context or ask a question. {#ONE_QUESTION}
+- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
   - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
