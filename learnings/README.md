@@ -42,10 +42,14 @@ Each story opens with a summary: the rule and its reason in brief. Five headings
 ## Writing a story
 
 - Check every decision for a story. Before writing a new one, read the index and the stories on the same topic, and grow one that fits. Write a new story only when none fits. {#GROW_BEFORE_NEW_STORY}
-- Write only what a file in this repo shows. Check it, but do not cite it in the story.
+- Write only what a source shows: a file in this repo, or a ruling the user gave. Before you write a Cases bullet, name its source to yourself. If you cannot, write "Not recorded". Do not cite the source in the story.
 - Name nothing that goes stale. Story: [no-stale-references](no-stale-references.md). {#NO_STALE_REFERENCES}
 - Where the history is not recorded, write "Not recorded" under the heading. Never invent an incident.
 - Name no client and no person.
+- **Write for a reader who has never opened this repo.** The summary must make sense to them. State the lesson in general words first, then show this repo's case as an example of it. {#STORY_PLAIN_CONTEXT}
+  - Define each repo term the first time the story uses it, in one plain phrase. A short table under "The sources" works for several terms.
+  - Make each case something a stranger can picture: what the agent or user did, and what went wrong. Say what "an earlier wiki" was, or write "Not recorded".
+  - Use no word you made up and no word that belongs to one tool. Say what the thing does.
 
 ## Stories
 
@@ -71,6 +75,9 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `ONE_QUESTION` | [one-question-per-reply.md](one-question-per-reply.md) |
 | `CLOSED_STAYS_CLOSED` | [closed-stays-closed.md](closed-stays-closed.md) |
 | `KEEP_USER_FACTS` | [keep-user-facts.md](keep-user-facts.md) |
+| none | [settled-taxonomy.md](settled-taxonomy.md) |
+| none | [pack-agents-short-map.md](pack-agents-short-map.md) |
+| none | [generator-starts-from-the-sample.md](generator-starts-from-the-sample.md) |
 
 ### Watching
 

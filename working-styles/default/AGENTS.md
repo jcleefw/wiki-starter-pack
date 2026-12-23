@@ -84,3 +84,5 @@ Don't finish the whole checklist first. Context size does not matter for this: a
 | "clear?" | Play back your understanding as bullet points {#KEYWORD_CLEAR} |
 | "proof" | Show the evidence: quote the source and the line. Change nothing. Counts only at the start of a message ("proof", "prove") or as "show me the proof". {#KEYWORD_PROOF} |
 | "discuss" | Start a discussion. Approving one item only queues it as a checklist. Implement nothing until the user says "go". {#KEYWORD_DISCUSS} |
+
+Optional hook: `working-styles/default/hooks/discuss-mode.mjs` blocks file changes while discuss or proof mode is on. It is a personal option. Turn it on in your git-ignored `.claude/settings.local.json`, on `UserPromptSubmit` and on `PreToolUse` with the matcher `Edit|Write|NotebookEdit|Bash`. Tests: `node --test working-styles/default/hooks/test/`.

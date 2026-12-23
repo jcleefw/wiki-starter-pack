@@ -3,7 +3,7 @@ title: Status
 status: active
 owner: Builder
 updated: 2026-12-22
-plans: [workshop/plans/rebuild.md]
+plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
 ---
 
 # Status
@@ -17,7 +17,6 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
-| Whether the `status.md` trim moves to root `scripts/`, which depends on whether every pack ships a `status.md`. Decide at the pack folders part. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 
@@ -26,17 +25,18 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Item | Owner |
 |---|---|
 | Pull requests #1 (`restructure`) and #2 (`phase-5-tests`) are still open. Closing them is the user's call. | Builder |
-| The discuss hook on `restructure` turns on only for the word "discuss", not for "discussion mode". Fix it when the hook returns as a personal option. | Builder |
+| The discuss hook in `working-styles/default/hooks/` turns on only for the word "discuss", not for "discussion mode". Fix it when a user asks. | Builder |
 
 ## Next
 
 | Step | Owner |
 |---|---|
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
-| Pack guard for roles: refuse a reader's commit, and refuse a maintainer's commit of a file only a builder may change. Later, with the pack guard. | Builder |
-| Write the setup-change rule and the correction loop, with its role-based record step, into the pack `AGENTS.md`. Both are decided. Later, with the pack folders. | Builder |
+| Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| Pack folders and `README.md`. | Builder |
+| The pack's status trim, optional. Parked until the extension discussion. | Builder |
+| The pack `PATTERN.md` split into `AGENTS.md` rules and learnings. Waits for the extension decision. | Builder |
+| `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`. | Builder |

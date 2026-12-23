@@ -1,0 +1,64 @@
+# Team wiki
+
+This repo is the start of a team's client-project wiki. Every fact in it should trace to its source, and nothing in it should be unsafe to share. Today it holds the folders, the roles and the commit guard. Sources and pages arrive in later parts of the starter pack.
+
+You work with it through an agent session, such as Claude Code, opened in this folder.
+
+## Set up your copy
+
+Do this once, after you clone the repo.
+
+1. Install Node.js 20 or later and git.
+2. Turn on the commit guard: `node scripts/guard.mjs install`.
+3. Open an agent session in the repo folder.
+4. Answer the start-up question the agent asks: your role.
+
+Your answer stays in `.agents/profile.local.env` on your machine. Git never sees that file. To change it later, run `node scripts/profile.mjs set USER_TYPE <role>`. A number works too: 1 reader, 2 maintainer, 3 builder.
+
+## Roles
+
+Your role sets what you may commit.
+
+| Role | What you do |
+|---|---|
+| Reader | Ask questions and read. You commit nothing. |
+| Maintainer | Add sources and run ingests, record decisions in your knowledge area, and add status rows for follow-ups, all by pull request. |
+| Builder | Change the wiki's setup: rules, scripts, skills, agents, hooks and config, by pull request. |
+
+An agent never asks you about a setup change unless you are a builder. It tells you a builder must make it.
+
+## Knowledge areas
+
+The wiki is split into knowledge areas, such as a team, an epic or the whole project. Each one is a folder in `knowledge-areas/`.
+
+| In a knowledge area | Holds |
+|---|---|
+| `knowledge-area.json` | Its name, parent and owner |
+| `decisions.md` | Rules this knowledge area adds to the defaults |
+| `AGENTS.md` and `CLAUDE.md` | Optional. Rules for agents that work only in this knowledge area. The first one has an example. |
+
+To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
+
+## Track open work
+
+`status.md` lists the work that is still open, in three tables: To discuss, Loose ends and Next. It holds no finished work and no Now section.
+
+1. Read `status.md` at the start of a session. The agent does the same.
+2. When you open, change or finish work, update the matching row in the same pull request. A reader edits nothing.
+3. After you add a source, add a row for each follow-up and name its owner: you, the knowledge area owner or a builder.
+4. Remove a row when its work is done. Record a decision in your knowledge area's `decisions.md`.
+5. Leave out work that already has a ticket, and leave out counts. Link to the list instead.
+
+## Change something
+
+1. Create a branch: `git switch -c <name>`.
+2. Make your change and commit it.
+3. Open a pull request.
+
+The guard refuses a commit on `main`, and every commit for a reader. Its message names the problem. Never skip it with `--no-verify`.
+
+## Run the tests
+
+```sh
+node --test scripts/test/
+```

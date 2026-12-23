@@ -1,0 +1,128 @@
+// Shared helpers for the wiki scripts: errors, git, knowledge areas, config and front matter.
+// No dependencies: Node built-ins only. A later part adds a helper when a script calls it.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+export const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+export const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '..'); // scripts -> wiki root
+export const CONFIG_FILE = 'wiki.config.json';
+export const KNOWLEDGE_AREA_NAME = /^[a-z0-9][a-z0-9-]*$/;
+
+export const toPosix = (p) => p.split(path.sep).join('/');
+
+// An error a script prints as one line, without a stack trace.
+export function fail(message) {
+  const e = new Error(message);
+  e.userFacing = true;
+  throw e;
+}
+
+// Runs git in the wiki root. A failure becomes a one-line error.
+export function git(root, args) {
+  const r = spawnSync('git', args, { cwd: root, encoding: 'utf8' });
+  if (r.status !== 0) fail(`git ${args.join(' ')}: ${(r.stderr || r.stdout).trim()}`);
+  return r.stdout;
+}
+
+// The folder of a knowledge area. Refuses a bad name or a folder without knowledge-area.json.
+export function knowledgeAreaDir(root, name) {
+  if (!KNOWLEDGE_AREA_NAME.test(name || '')) fail(`knowledge area name "${name}" must be lower case letters, digits and dashes`);
+  const dir = path.join(root, 'knowledge-areas', name);
+  if (!fs.existsSync(path.join(dir, 'knowledge-area.json'))) fail(`no knowledge area "${name}": knowledge-areas/${name}/knowledge-area.json is missing`);
+  return dir;
+}
+
+// ---------- Config ----------
+
+// The values a wiki gets when its config leaves a key out.
+export const DEFAULT_CONFIG = Object.freeze({
+  timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
+  subjectKind: 'subject',
+});
+
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+// Format tokens. Any other character in a format is written as it stands.
+const TOKEN_RE = /YYYY|MM|DD|HH|mm|ss/g;
+
+// A format must name the date in full. Letters outside the tokens are refused, so a typo such as "hh:mm" is caught.
+export function formatProblems(format) {
+  const problems = [];
+  for (const need of ['YYYY', 'MM', 'DD']) if (!format.includes(need)) problems.push(`needs ${need}`);
+  const letters = format.replace(TOKEN_RE, '').match(/[A-Za-z]/g);
+  if (letters) problems.push(`unknown letters "${[...new Set(letters)].join('')}", use YYYY MM DD HH mm ss`);
+  return problems;
+}
+
+// Lists what is wrong with a config. An empty list means it is fine.
+export function configProblems(config) {
+  const problems = [];
+  const format = config.timestamps?.format;
+  if (typeof format !== 'string' || !format.trim()) problems.push('timestamps.format must be a non-empty string');
+  else problems.push(...formatProblems(format).map((p) => `timestamps.format: ${p}`));
+  if (typeof config.subjectKind !== 'string' || !config.subjectKind.trim()) problems.push('subjectKind must be a non-empty string');
+  return problems;
+}
+
+// Reads wiki.config.json from the wiki root, fills the keys it leaves out and checks it.
+// A missing file gives the defaults. A broken file throws, naming the problem.
+export function loadConfig(root = DEFAULT_ROOT) {
+  const file = path.join(root, CONFIG_FILE);
+  let raw = {};
+  if (fs.existsSync(file)) {
+    try {
+      raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+    } catch (e) {
+      throw new Error(`${CONFIG_FILE} is not valid JSON: ${e.message}`);
+    }
+    if (!isPlainObject(raw)) throw new Error(`${CONFIG_FILE} must hold one JSON object`);
+  }
+  const config = {
+    timestamps: { ...DEFAULT_CONFIG.timestamps, ...(isPlainObject(raw.timestamps) ? raw.timestamps : {}) },
+    subjectKind: raw.subjectKind ?? DEFAULT_CONFIG.subjectKind,
+  };
+  const problems = configProblems(config);
+  if (problems.length) throw new Error(`${CONFIG_FILE}: ${problems.join(', ')}`);
+  return config;
+}
+
+// ---------- Front matter ----------
+
+function scalar(raw) {
+  let s = raw.trim();
+  if (/^"(.*)"$/.test(s) || /^'(.*)'$/.test(s)) return s.slice(1, -1);
+  s = s.replace(/\s+#.*$/, '').trim();
+  if (s === 'true') return true;
+  if (s === 'false') return false;
+  if (s.startsWith('[') && s.endsWith(']')) return s.slice(1, -1).split(',').map((x) => scalar(x)).filter((x) => x !== '');
+  return s;
+}
+
+// Reads the small YAML subset used in front matter: `key: value`, and `key:` followed by `- item` lines.
+// Returns { data, body }, plus `error` when the block cannot be read. A file with no front matter has data null.
+export function parseFrontMatter(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  if (lines[0].trim() !== '---') return { data: null, body: text };
+  const end = lines.findIndex((l, i) => i > 0 && l.trim() === '---');
+  if (end === -1) return { data: null, body: text, error: 'front matter is not closed with ---' };
+  const data = {};
+  let key = null;
+  for (let i = 1; i < end; i++) {
+    const raw = lines[i];
+    if (!raw.trim() || raw.trim().startsWith('#')) continue;
+    const item = raw.match(/^\s*-\s+(.*)$/);
+    if (item) {
+      if (!key) return { data: null, body: text, error: `line ${i + 1}: list item without a key` };
+      if (!Array.isArray(data[key])) data[key] = [];
+      data[key].push(scalar(item[1]));
+      continue;
+    }
+    const kv = raw.match(/^([A-Za-z_][\w-]*):(?:\s+(.*))?$/);
+    if (!kv) return { data: null, body: text, error: `line ${i + 1}: cannot read "${raw.trim()}"` };
+    key = kv[1];
+    data[key] = (kv[2] ?? '').trim() === '' ? [] : scalar(kv[2]);
+  }
+  return { data, body: lines.slice(end + 1).join('\n') };
+}
