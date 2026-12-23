@@ -40,4 +40,4 @@ Open work, in the order to do it. Each row is one step with one owner. Remove a 
 
 | Step | Owner |
 |---|---|
-| Placeholder: add the first source to the knowledge area. Delete this row. | Maintainer |
+| Placeholder: add the first source with the `add` skill. Delete this row. | Maintainer |

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir } from '../lib.mjs';
+import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir, formatTimestamp } from '../lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lib-'));
 
@@ -47,4 +47,10 @@ test('front matter reads scalars and lists, and a file without it has none', () 
 test('knowledgeAreaDir refuses a bad name and a missing area', () => {
   assert.throws(() => knowledgeAreaDir(tmp(), 'Bad Name'), /lower case/);
   assert.throws(() => knowledgeAreaDir(tmp(), 'ghost'), /no knowledge area "ghost"/);
+});
+
+test('formatTimestamp: writes a moment in a format and a time zone', () => {
+  const d = new Date(Date.UTC(2026, 2, 2, 23, 5, 9));
+  assert.equal(formatTimestamp(d, 'YYYY-MM-DD HH:mm', 'UTC'), '2026-03-02 23:05');
+  assert.equal(formatTimestamp(d, 'YYYY-MM-DD HH:mm:ss', 'Asia/Singapore'), '2026-03-03 07:05:09');
 });

@@ -37,6 +37,7 @@ knowledge-areas/<name>/
 ├─ knowledge-area.json    name, parent and owner
 ├─ decisions.md           rules this knowledge area adds
 ├─ sources/               the files the team added
+│  └─ ADDED.md            when and where each non-Markdown source came from
 ├─ pages/
 │  ├─ subjects/           one page per main thing the wiki is about
 │  ├─ concepts/           an idea several subjects share
@@ -50,6 +51,57 @@ The first ingest writes `index.md` and `log.md`. Scripts write both.
 ## Sources
 
 A source is any file the wiki is built from. It sits in a knowledge area's `sources/` folder, and the wiki never edits it. To change a fact, add a new source or replace the old one.
+
+## Keep an answer
+
+Ask writes nothing. An answer worth keeping comes in as a source, so a page still holds only what a source states.
+
+```
+ask ──► answer in chat
+          │  the user asks to keep it
+          ▼
+       add ──► redaction ──► gate ──► sources/answer-<date>-<topic>.md
+                                          │
+                                       ingest
+                                          ▼
+                                        pages
+```
+
+1. The agent writes the answer to a file, with its footnotes.
+2. A person reads each new claim, and confirms it or leaves it unconfirmed.
+3. A maintainer brings the file in with add, like any source: redaction, then the gate. A reader commits nothing, so a reader asks a maintainer.
+4. The next ingest writes its facts onto pages.
+
+An answer file starts with front matter:
+
+```
+---
+kind: answer
+question: "Do site A and site B share a quota?"
+confirmed-by: maintainer
+added: 2026-12-23 10:15
+---
+```
+
+| Field | Holds |
+|---|---|
+| `kind` | `answer`, so ingest and readers know the file came from the wiki |
+| `question` | What was asked |
+| `confirmed-by` | The role of the person who confirmed the new claims |
+
+Ingest treats each claim in an answer by what backs it:
+
+| Claim | On the page |
+|---|---|
+| A fact the answer footnoted | Cites the original source, not the answer |
+| A new claim a person confirmed | Cites the answer file, marked `(answer)` |
+| A new claim nobody confirmed | An open question, not a fact |
+
+```
+Site A and site B share no quota.[^2]
+
+[^2]: sources/answer-2026-12-23-site-limits.md (answer)
+```
 
 ## Pages
 

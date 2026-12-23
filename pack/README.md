@@ -1,6 +1,6 @@
 # Team wiki
 
-This repo is the start of a team's client-project wiki. Every fact in it should trace to its source, and nothing in it should be unsafe to share. Today it holds the knowledge area folders, the roles, the commit guard and `status.md`. The steps that fill `sources/` and `pages/` (add, ingest, ask and check) arrive in later parts of the starter pack. [PATTERN.md](PATTERN.md) describes the whole model.
+This repo is the start of a team's client-project wiki. Every fact in it should trace to its source, and nothing in it should be unsafe to share. Today it holds the knowledge area folders, the roles, the commit guard and `status.md`. You can add sources today. The steps that write `pages/` and answer questions (ingest, ask and check) arrive in later parts of the starter pack. [PATTERN.md](PATTERN.md) describes the whole model.
 
 You work with it through an agent session, such as Claude Code, opened in this folder.
 
@@ -40,6 +40,17 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 | `AGENTS.md` and `CLAUDE.md` | Optional. Rules for agents that work only in this knowledge area. The first one has an example. |
 
 To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
+
+## Add a source
+
+A maintainer adds a text file to a knowledge area. Say "add <file>" in an agent session.
+
+1. The agent copies the file into the knowledge area's `sources/` and replaces keys, passwords, emails and phone numbers with `[removed: <kind>]`.
+2. A second agent reads the copy for private details a pattern cannot see, such as a home address or a complaint, and removes them.
+3. The file is committed on a branch, or it is held back in the Git-ignored `held/` folder with a reason. You decide what happens to a held file.
+4. Open a pull request for the branch. Binary files are not supported yet.
+
+What counts as private is in [rules/redaction.md](rules/redaction.md). A knowledge area's own redaction rules go in its `decisions.md`.
 
 ## Track open work
 

@@ -2,7 +2,7 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-22
+updated: 2026-12-23
 plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
 ---
 
@@ -19,6 +19,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
+| Ingest claim check for answer files: ingest may summarize an answer and drop a claim. A script could check that each confirmed claim lands in a page footnote or open question, with the reviewer judging meaning. Settle it in the ingest part. | Builder |
 
 ## Loose ends
 
@@ -36,8 +37,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | The pack's status trim, optional. Parked until the extension discussion. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the extension decision. | Builder |
+| A time zone question at start-up, with a `TIMEZONE` profile answer. `add` uses the machine's zone until then. Needed in the pack too. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
-| `add` and redaction. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |

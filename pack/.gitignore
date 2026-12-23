@@ -1,2 +1,5 @@
 # Each person's private start-up answers and local files.
 .agents/*.local.*
+
+# Sources held back by the add gate. Git never sees them, so they cannot be committed by accident.
+knowledge-areas/*/held/

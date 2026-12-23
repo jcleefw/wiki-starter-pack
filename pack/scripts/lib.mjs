@@ -88,6 +88,35 @@ export function loadConfig(root = DEFAULT_ROOT) {
   return config;
 }
 
+// ---------- Timestamps ----------
+
+// What each format token reads from a moment, and how wide it is written.
+const TOKENS = {
+  YYYY: { part: 'year', width: 4 },
+  MM: { part: 'month', width: 2 },
+  DD: { part: 'day', width: 2 },
+  HH: { part: 'hour', width: 2 },
+  mm: { part: 'minute', width: 2 },
+  ss: { part: 'second', width: 2 },
+};
+
+// The date and time of a moment in a time zone, as numbers.
+function partsIn(date, timeZone) {
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+  const parts = {};
+  for (const p of fmt.formatToParts(date)) if (p.type !== 'literal') parts[p.type] = Number(p.value);
+  return parts;
+}
+
+// Writes a moment in the given format and time zone. The zone defaults to UTC.
+export function formatTimestamp(date, format, timeZone = 'UTC') {
+  const parts = partsIn(date, timeZone);
+  return format.replace(TOKEN_RE, (tok) => String(parts[TOKENS[tok].part]).padStart(TOKENS[tok].width, '0'));
+}
+
 // ---------- Front matter ----------
 
 function scalar(raw) {
