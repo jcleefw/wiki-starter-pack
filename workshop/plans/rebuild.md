@@ -108,7 +108,7 @@ What each pack part takes from the parts bins. A row is filled when its part sta
 | ~~`pack/scripts/knowledge-area.mjs` and the `knowledge-areas/` layout~~ | ~~Take~~ | ~~Open: several knowledge areas per wiki, from the Strip-back sketch~~ |
 | ~~`pack/README.md`~~ | ~~Rewrite~~ | ~~Keep set-up, roles and knowledge areas. Cut sections for parts not built yet.~~ |
 | ~~`pack/AGENTS.md`~~ | ~~Rewrite~~ | ~~Keep the short-map shape. Cut the keywords table and `RULE_ID_TAG`.~~ |
-| `pack/PATTERN.md` | Rewrite | Split into `AGENTS.md` and learnings. Stages, catalogs and evolve wait for the extension decision. |
+| `pack/PATTERN.md` | Rewrite | A trimmed model doc ships with the layout part. Stages, catalogs and evolve wait for the extension decision, and so does the split into `AGENTS.md` rules and learnings. |
 | ~~`pack/wiki.config.json`~~ | ~~Rewrite~~ | ~~Keep `timestamps` and `subjectKind`. `sources` arrives with `add`.~~ |
 | ~~`pack/.gitignore`~~ | ~~Rewrite~~ | ~~Keep `.agents/*.local.*`. The `held/` and lock lines arrive with their parts.~~ |
 | ~~`pack/.claude/settings.json`~~ | ~~Rewrite~~ | ~~Keep the guard hint and the profile hook~~ |

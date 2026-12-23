@@ -10,10 +10,13 @@ import { knowledgeAreaDir } from '../lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ka-'));
 
-test('a new knowledge area gets its json and a decisions file, and no more', () => {
+test('a new knowledge area gets its json, a decisions file and the empty source and page folders', () => {
   const root = tmp();
   const files = writeKnowledgeArea(root, 'billing', 'a-lead');
-  assert.deepEqual(files, ['knowledge-areas/billing/knowledge-area.json', 'knowledge-areas/billing/decisions.md']);
+  assert.deepEqual(files.slice(0, 2), ['knowledge-areas/billing/knowledge-area.json', 'knowledge-areas/billing/decisions.md']);
+  assert.deepEqual(files.slice(2), ['sources', 'pages/subjects', 'pages/concepts', 'pages/how-to'].map((d) => `knowledge-areas/billing/${d}/.gitkeep`));
+  assert.ok(!fs.existsSync(path.join(root, 'knowledge-areas/billing/pages/answers')), 'no answers folder');
+  assert.ok(!fs.existsSync(path.join(root, 'knowledge-areas/billing/index.md')), 'index.md waits for the first ingest');
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root, files[0]), 'utf8')), { name: 'billing', parent: null, owner: 'a-lead' });
   assert.match(fs.readFileSync(path.join(root, files[1]), 'utf8'), /^Topics:$/m);
   assert.doesNotThrow(() => knowledgeAreaDir(root, 'billing'));
