@@ -37,6 +37,7 @@ knowledge-areas/<name>/
 ├─ knowledge-area.json    name, parent and owner
 ├─ decisions.md           rules this knowledge area adds
 ├─ sources/               the files the team added
+│  └─ ADDED.md            when and where each non-Markdown source came from
 ├─ pages/
 │  ├─ subjects/           one page per main thing the wiki is about
 │  ├─ concepts/           an idea several subjects share
