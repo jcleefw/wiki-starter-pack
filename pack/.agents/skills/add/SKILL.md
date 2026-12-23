@@ -24,6 +24,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 4. Give the redaction checker the source path and the pattern hits that start printed.
 5. Run `node scripts/add.mjs finish <path> --verdict <verdict>`. For a hold, add `--reason "<reason>"` from the agent's report.
 6. If finish refuses a clean verdict because a pattern still matches, run start again on the original with `--replace`, then repeat from step 4.
+   - If finish refuses a hold because a file with that name is already held, tell the user. The held file waits for a person first. To hold this one too, run start again with `--name <new name>`.
 7. Report to the user, as in "Report".
 
 ## Report

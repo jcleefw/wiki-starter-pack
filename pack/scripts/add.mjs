@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
 import { KEEP_FILE } from './knowledge-area.mjs';
 
@@ -44,7 +45,9 @@ const placeholder = (kind) => `[removed: ${kind}]`;
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 
 // Replaces every pattern match with a placeholder.
-// Returns the new text and one hit per match: { kind, line } in the original text.
+// Returns the new text and one hit per match: { kind, line }. A line is counted after the
+// earlier patterns ran, so it matches the redacted copy. The one exception: in a file with
+// two private keys, the second key's line is counted before the first key shrank.
 export function redact(text) {
   const hits = [];
   let out = text;
@@ -80,9 +83,12 @@ const cell = (v) => String(v ?? '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').t
 // Reads the rows of a knowledge area's ADDED.md: { file, added, origin } each.
 export function readAdded(sourcesDir) {
   const file = path.join(sourcesDir, ADDED_FILE);
-  if (!fs.existsSync(file)) return [];
+  return fs.existsSync(file) ? parseAdded(fs.readFileSync(file, 'utf8')) : [];
+}
+
+function parseAdded(text) {
   const rows = [];
-  for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
+  for (const line of text.split('\n')) {
     if (!line.startsWith('| ') || line.startsWith('| File |')) continue;
     const cells = line.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
     if (cells.length >= 3) rows.push({ file: cells[0], added: cells[1], origin: cells[2] });
@@ -133,6 +139,10 @@ export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = ''
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const added = formatTimestamp(now, config.timestamps.format, zone);
   const { text, hits } = redact(fs.readFileSync(file, 'utf8'));
+  // The origin is committed too, in front matter or ADDED.md, so it is redacted the same way.
+  const cleanOrigin = redact(origin || '');
+  origin = cleanOrigin.text;
+  const originHits = cleanOrigin.hits.map(({ kind }) => ({ kind, in: 'origin' }));
   fs.mkdirSync(sources, { recursive: true });
 
   if (isMarkdown(base)) {
@@ -140,14 +150,20 @@ export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = ''
     // Front matter goes in at the top, so every hit moves down by the lines it added.
     const shift = out.split('\n').length - text.split('\n').length;
     fs.writeFileSync(target, out);
-    return { path: rel, hits: hits.map((h) => ({ ...h, line: h.line + shift })) };
+    return { path: rel, hits: [...originHits, ...hits.map((h) => ({ ...h, line: h.line + shift }))] };
   }
   fs.writeFileSync(target, text);
   writeAdded(sources, [...readAdded(sources).filter((r) => r.file !== base), { file: base, added, origin }]);
-  return { path: rel, hits, added: toPosix(path.relative(root, path.join(sources, ADDED_FILE))) };
+  return { path: rel, hits: [...originHits, ...hits], added: toPosix(path.relative(root, path.join(sources, ADDED_FILE))) };
 }
 
 // ---------- finish ----------
+
+// A file's text in the last commit, or null when the commit does not hold it.
+function inHead(root, rel) {
+  const r = spawnSync('git', ['show', `HEAD:${rel}`], { cwd: root, encoding: 'utf8' });
+  return r.status === 0 ? r.stdout : null;
+}
 
 export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' }) {
   const rel = toPosix(path.normalize(source || ''));
@@ -164,10 +180,18 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
   if (verdict === 'hold') {
     if (!reason.trim()) fail('a hold needs --reason, so the person deciding knows why');
     const heldDir = path.join(dir, 'held');
+    const heldRel = toPosix(path.join('knowledge-areas', knowledgeArea, 'held', name));
+    // A second hold of one name would overwrite the first, which still waits for a person.
+    if (fs.existsSync(path.join(heldDir, name))) fail(`${heldRel} is already waiting for a person: deal with it first, or add this file with --name`);
     fs.mkdirSync(heldDir, { recursive: true });
     fs.renameSync(full, path.join(heldDir, name));
     fs.appendFileSync(path.join(heldDir, 'HELD.md'), `- ${name}: ${reason.trim()}\n`);
-    if (rows.some((r) => r.file === name)) writeAdded(sources, rows.filter((r) => r.file !== name));
+    // A held --replace leaves the committed version in place: the hold stops the new one only.
+    const committed = inHead(root, rel);
+    if (committed !== null) fs.writeFileSync(full, committed);
+    const headRow = inHead(root, addedRel);
+    const keep = headRow === null ? undefined : parseAdded(headRow).find((r) => r.file === name);
+    if (rows.some((r) => r.file === name) || keep) writeAdded(sources, [...rows.filter((r) => r.file !== name), ...(keep && committed !== null ? [keep] : [])]);
     return { held: toPosix(path.join('knowledge-areas', knowledgeArea, 'held', name)) };
   }
   if (verdict !== 'clean') fail('--verdict must be clean or hold');
@@ -180,7 +204,10 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
     const { data, error } = parseFrontMatter(text);
     if (error || !data?.added) fail(`${rel} has no "added" in its front matter: run add start again`);
   } else {
-    if (!rows.some((r) => r.file === name && r.added)) fail(`${addedRel} has no row for ${name}: run add start again`);
+    const row = rows.find((r) => r.file === name && r.added);
+    if (!row) fail(`${addedRel} has no row for ${name}: run add start again`);
+    const inRow = redact(row.origin).hits;
+    if (inRow.length) fail(`${addedRel} still has ${inRow.map((h) => h.kind).join(', ')} in the origin of ${name}: run add start again`);
     paths.push(addedRel);
   }
 
@@ -210,7 +237,7 @@ function main() {
     if (cmd === 'start') {
       const r = addStart({ root, file: target, knowledgeArea: opts.knowledgeArea, origin: opts.origin, replace: opts.replace, name: opts.name });
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
-      if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} on line ${h.line}`);
+      if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
       else console.log('  no known formats found');
       console.log(`Next: the redaction-checker agent reads ${r.path}, then run add finish with its verdict.`);
     } else if (cmd === 'finish') {

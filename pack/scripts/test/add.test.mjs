@@ -196,3 +196,44 @@ test('redact: a role mailbox such as support@ stays, a personal address goes', (
   assert.doesNotMatch(text, /priya\.r@/);
   assert.deepEqual(hits.map((h) => h.kind), ['email']);
 });
+
+test('start: the origin is redacted too, in front matter and in ADDED.md', () => {
+  const { root, write } = makeWiki();
+  const md = addStart({ root, file: write('notes.md', 'Fact.\n'), knowledgeArea: 'demo', origin: 'email from jane@example.com', now: NOW, timeZone: 'UTC' });
+  assert.match(fs.readFileSync(path.join(root, md.path), 'utf8'), /origin: "email from \[removed: email\]"/);
+  assert.deepEqual(md.hits, [{ kind: 'email', in: 'origin' }]);
+  addStart({ root, file: write('usage.csv', 'site\n'), knowledgeArea: 'demo', origin: 'call +61 3 9000 1234', now: NOW, timeZone: 'UTC' });
+  assert.equal(readAdded(path.join(root, 'knowledge-areas/demo/sources'))[0].origin, 'call [removed: phone]');
+  assert.doesNotThrow(() => addFinish({ root, source: md.path, verdict: 'clean' }));
+});
+
+test('finish clean: refuses an ADDED.md row whose origin still has a private value', () => {
+  const { root, write } = makeWiki();
+  const { path: rel } = addStart({ root, file: write('usage.csv', 'site\n'), knowledgeArea: 'demo', origin: 'team drive', now: NOW });
+  const added = path.join(root, 'knowledge-areas/demo/sources/ADDED.md');
+  fs.writeFileSync(added, fs.readFileSync(added, 'utf8').replace('team drive', 'from jane@example.com'));
+  assert.throws(() => addFinish({ root, source: rel, verdict: 'clean' }), /ADDED\.md still has email in the origin of usage\.csv/);
+});
+
+test('finish hold: a held --replace leaves the committed version and its row in place', () => {
+  const { root, write } = makeWiki();
+  const sources = path.join(root, 'knowledge-areas/demo/sources');
+  const { path: rel } = addStart({ root, file: write('usage.csv', 'site\nnorth\n'), knowledgeArea: 'demo', origin: 'monday', now: NOW });
+  addFinish({ root, source: rel, verdict: 'clean' });
+  addStart({ root, file: write('usage.csv', 'site\nprivate\n'), knowledgeArea: 'demo', origin: 'friday', replace: true, now: NOW });
+  addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' });
+  assert.equal(fs.readFileSync(path.join(root, rel), 'utf8'), 'site\nnorth\n');
+  assert.equal(fs.readFileSync(path.join(root, 'knowledge-areas/demo/held/usage.csv'), 'utf8'), 'site\nprivate\n');
+  assert.deepEqual(readAdded(sources).map((r) => r.origin), ['monday']);
+  assert.equal(git(root, 'status', '--short').trim(), '');
+});
+
+test('finish hold: refuses a second hold of a name that is already held', () => {
+  const { root, write } = makeWiki();
+  const { path: rel } = addStart({ root, file: write('notes.md', 'Friday.\n'), knowledgeArea: 'demo', now: NOW });
+  addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' });
+  addStart({ root, file: write('notes.md', 'Saturday.\n'), knowledgeArea: 'demo', now: NOW });
+  assert.throws(() => addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' }), /held\/notes\.md is already waiting for a person/);
+  assert.match(fs.readFileSync(path.join(root, 'knowledge-areas/demo/held/notes.md'), 'utf8'), /Friday/);
+  assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /Saturday/);
+});
