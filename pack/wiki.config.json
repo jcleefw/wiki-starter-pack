@@ -1,5 +1,6 @@
 {
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
   "subjectKind": "subject",
-  "rules": { "on": [] }
+  "rules": { "on": [] },
+  "redaction": { "workEmailDomains": [], "internalHosts": [] }
 }

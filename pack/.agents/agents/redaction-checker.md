@@ -22,7 +22,7 @@ You are the **redaction checker**: pass 2 of the add step. The add script has al
 
 1. Read the source in full.
 2. Decide whether to hold it: it matches a case under "Hold" in the redaction rules. On a hold, edit nothing and return the verdict. The user sees the source as it arrived.
-3. Otherwise, find what the patterns missed, following "Remove" and "Keep" in the redaction rules.
+3. Otherwise, find what the patterns missed, following "Remove", "Keep" and "Options" in the redaction rules.
 4. Replace each find with `[removed: <kind>]`, using Edit. Change nothing else. The verdict is **clean**: the source is fit for the wiki now.
 
 ## Return
@@ -34,7 +34,7 @@ Removed:
 Verdict: clean
 ```
 
-For a hold, add one line: `Reason: <why, without the value>`.
+For a hold, add one line: `Reason: <why, without the value>`. When `REDACT_INTERNAL_LINK` is on and you removed a link to a host that pass 1 did not know, add one line: `New internal hosts: <host>, <host>`. A host is not a removed value: name the host only, never the link.
 
 ## Never
 

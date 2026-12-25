@@ -3,7 +3,8 @@
 //
 //   node scripts/add.mjs start <file> --knowledge-area <name> [--origin <where it came from>] [--replace | --name <new name>]
 //     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
-//     formats with [removed: <kind>]. A Markdown file gets its fields in front matter.
+//     formats with [removed: <kind>]. Two options change this pass: KEEP_WORK_EMAILS keeps an email
+//     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     It prints the redaction rules with only the options this wiki turned on, and refuses before
 //     copying when a required option is not picked yet.
@@ -24,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
 import { KEEP_FILE } from './knowledge-area.mjs';
-import { printRules } from './rules.mjs';
+import { printRules, readConfig, optionsOn } from './rules.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -46,16 +47,47 @@ export const PATTERNS = [
 
 const placeholder = (kind) => `[removed: ${kind}]`;
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// A host on a list, or a subdomain of one: "mail.example.com" is at "example.com".
+const atHost = (host, list) => list.some((h) => host === h || host.endsWith(`.${h}`));
+
+// The settings the redaction options give pass 1, read from wiki.config.json.
+//   keepEmailDomains: KEEP_WORK_EMAILS keeps an email at these domains.
+//   internalHosts: REDACT_INTERNAL_LINK removes a link to these hosts.
+// A list counts only while its option is on.
+export function redactionSettings(root = DEFAULT_ROOT) {
+  const { redaction } = loadConfig(root);
+  const on = optionsOn(readConfig(root));
+  if (on.has('KEEP_WORK_EMAILS') && !redaction.workEmailDomains.length) fail('KEEP_WORK_EMAILS is on, but redaction.workEmailDomains in wiki.config.json is empty: a builder lists the team\'s work domains');
+  return {
+    keepEmailDomains: on.has('KEEP_WORK_EMAILS') ? redaction.workEmailDomains : [],
+    internalHosts: on.has('REDACT_INTERNAL_LINK') ? redaction.internalHosts : [],
+  };
+}
+
+// A link to an internal host, with or without its scheme, up to the next space or closing mark.
+// A path never ends in punctuation, so the full stop after a link stays.
+// The lookbehind skips the host part of an email address.
+function internalLinkRe(hosts) {
+  const names = hosts.map(escapeRe).join('|');
+  return new RegExp(`(?<![\\w@.-])(?:https?:\\/\\/)?(?:[a-z0-9-]+\\.)*(?:${names})(?::\\d+)?(?![\\w.-]*[\\w-])(?:\\/(?:[^\\s<>()\\[\\]"'\`]*[^\\s<>()\\[\\]"'\`.,;:!?])?)?`, 'gi');
+}
 
 // Replaces every pattern match with a placeholder.
 // Returns the new text and one hit per match: { kind, line }. A line is counted after the
 // earlier patterns ran, so it matches the redacted copy. The one exception: in a file with
 // two private keys, the second key's line is counted before the first key shrank.
-export function redact(text) {
+// An internal link goes first and whole, so a key inside it is removed with it.
+export function redact(text, { keepEmailDomains = [], internalHosts = [] } = {}) {
+  const patterns = [
+    ...(internalHosts.length ? [{ kind: 'internal link', re: internalLinkRe(internalHosts) }] : []),
+    ...PATTERNS.map((p) => (p.kind === 'email' && keepEmailDomains.length ? { ...p, keep: (m) => atHost(m.split('@')[1].toLowerCase(), keepEmailDomains) } : p)),
+  ];
   const hits = [];
   let out = text;
-  for (const { kind, re } of PATTERNS) {
+  for (const { kind, re, keep } of patterns) {
     out = out.replace(re, (match, ...rest) => {
+      if (keep?.(match)) return match;
       const offset = rest.find((x) => typeof x === 'number');
       hits.push({ kind, line: lineOf(out, offset) });
       return placeholder(kind);
@@ -141,9 +173,10 @@ export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = ''
 
   const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const added = formatTimestamp(now, config.timestamps.format, zone);
-  const { text, hits } = redact(fs.readFileSync(file, 'utf8'));
+  const settings = redactionSettings(root);
+  const { text, hits } = redact(fs.readFileSync(file, 'utf8'), settings);
   // The origin is committed too, in front matter or ADDED.md, so it is redacted the same way.
-  const cleanOrigin = redact(origin || '');
+  const cleanOrigin = redact(origin || '', settings);
   origin = cleanOrigin.text;
   const originHits = cleanOrigin.hits.map(({ kind }) => ({ kind, in: 'origin' }));
   fs.mkdirSync(sources, { recursive: true });
@@ -200,7 +233,8 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
   if (verdict !== 'clean') fail('--verdict must be clean or hold');
 
   const text = fs.readFileSync(full, 'utf8');
-  const left = redact(text).hits;
+  const settings = redactionSettings(root);
+  const left = redact(text, settings).hits;
   if (left.length) fail(`${rel} still has ${left.map((h) => `${h.kind} on line ${h.line}`).join(', ')}: run add start again`);
   const paths = [rel];
   if (isMarkdown(name)) {
@@ -209,7 +243,7 @@ export function addFinish({ root = DEFAULT_ROOT, source, verdict, reason = '' })
   } else {
     const row = rows.find((r) => r.file === name && r.added);
     if (!row) fail(`${addedRel} has no row for ${name}: run add start again`);
-    const inRow = redact(row.origin).hits;
+    const inRow = redact(row.origin, settings).hits;
     if (inRow.length) fail(`${addedRel} still has ${inRow.map((h) => h.kind).join(', ')} in the origin of ${name}: run add start again`);
     paths.push(addedRel);
   }

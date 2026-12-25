@@ -22,7 +22,7 @@ const TABLE_LINE = /^\|/;
 const PICK_ONE = /^Pick one:\s*(.+)$/;
 const ids = (cell) => [...cell.matchAll(/`([A-Z0-9_]+)`/g)].map((m) => m[1]);
 
-function readConfig(root) {
+export function readConfig(root) {
   const file = path.join(root, CONFIG_FILE);
   if (!fs.existsSync(file)) return {};
   try {

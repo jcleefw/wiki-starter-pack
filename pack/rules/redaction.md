@@ -8,7 +8,7 @@ The add script runs the first pass, and an agent runs the second.
 
 | Pass | Who | Finds |
 |---|---|---|
-| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers |
+| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. |
 | 2 | Redaction checker agent | What a pattern cannot see: a detail that is private because of what it is about |
 
 ## Remove
@@ -27,14 +27,17 @@ These keep the wiki safe to share, so every wiki keeps them.
 
 ## Options
 
-Who reads the wiki decides how people are named, so a builder picks one in `rules.on` in `wiki.config.json` before the first add. The other options are a team's choice.
+Who reads the wiki decides how people are named, so a builder picks one in `rules.on` in `wiki.config.json` before the first add. The other options are a team's choice. Two of them read a host list from `redaction` in `wiki.config.json`.
 
 Pick one: `WIKI_PRIVATE`, `WIKI_PUBLIC`
 
 | Option | Builds on | Rules out | Rule |
 |---|---|---|---|
 | `WIKI_PRIVATE` | | `WIKI_PUBLIC` | Only the team reads the wiki. Keep a person's name where it is tied to a decision, an owner, a commitment or a question. |
-| `WIKI_PUBLIC` | | `WIKI_PRIVATE` | Anyone may read the wiki. Replace each person's name with their role, such as "the support lead". Remove links to internal hosts. |
+| `WIKI_PUBLIC` | `REDACT_INTERNAL_LINK`, `REDACT_CUSTOMER_IDS` | `WIKI_PRIVATE` | Anyone may read the wiki. Replace each person's name with their role, such as "the support lead". |
+| `KEEP_WORK_EMAILS` | `WIKI_PRIVATE` | | The wiki is a directory, so a person's work email stays. Pass 1 keeps an email at the domains in `redaction.workEmailDomains`. Remove a personal email at any other domain. |
+| `REDACT_INTERNAL_LINK` | | | Remove a link an outsider cannot open without the team's login, such as a ticket, a team wiki page or a shared drive file. Pass 1 removes links to the hosts in `redaction.internalHosts`. For each other internal host you find, name the host in your report, never the link, so a builder can add it to the list. |
+| `REDACT_CUSTOMER_IDS` | | | Remove an identifier that points to one customer, such as an account number, a device serial or a site ID. Judge it by what it points to, not by its format. Keep an ID for a product, a model or a test. A knowledge area's `decisions.md` may list the ID formats its sources use. |
 | `REDACT_CHAT_NOISE` | | | In a chat source, remove jokes and banter. Keep facts, decisions, questions, owners, dates and test results. |
 
 ## Placeholder

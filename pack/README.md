@@ -62,6 +62,7 @@ Some rules are a team's choice. A rules file lists them in an Options table, and
 
 - **Required before the first add:** `WIKI_PRIVATE` or `WIKI_PUBLIC`, from [rules/redaction.md](rules/redaction.md).
 - **Required before the first ingest:** `DATE_STATUS` or `DATE_DIARY`, from [rules/dates.md](rules/dates.md).
+- **Host lists:** `KEEP_WORK_EMAILS` reads `redaction.workEmailDomains`, and `REDACT_INTERNAL_LINK` reads `redaction.internalHosts`. Each list is host names, such as `example.com`, and covers their subdomains.
 - The guard refuses a commit where options clash, or where an option is on without the one it builds on.
 
 ## Track open work

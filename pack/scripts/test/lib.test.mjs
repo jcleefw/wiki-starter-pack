@@ -31,6 +31,15 @@ test('a broken config names the problem', () => {
   assert.throws(() => loadConfig(root), /needs DD.*unknown letters "h"/);
 });
 
+test('the redaction host lists default to empty and must hold host names', () => {
+  const root = tmp();
+  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: [] });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { internalHosts: ['wiki.example.com'] } }));
+  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: ['wiki.example.com'] });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { workEmailDomains: 'example.com', internalHosts: ['https://wiki.example.com/'] } }));
+  assert.throws(() => loadConfig(root), /workEmailDomains must be a list.*"https:\/\/wiki\.example\.com\/" is not a host name/);
+});
+
 test('a format must name the full date', () => {
   assert.deepEqual(formatProblems('YYYY-MM-DD HH:mm'), []);
   assert.deepEqual(formatProblems('YYYY-MM'), ['needs DD']);

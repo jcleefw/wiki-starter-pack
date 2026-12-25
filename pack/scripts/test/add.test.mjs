@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { redact, addStart, addFinish, readAdded } from '../add.mjs';
+import { redact, redactionSettings, addStart, addFinish, readAdded } from '../add.mjs';
 
 const NOW = new Date(Date.UTC(2026, 2, 2, 23, 5));
 
@@ -262,11 +262,77 @@ test('start refuses before copying when public or private is not picked', () => 
 });
 
 test('start prints the rules with only the picked options', () => {
-  const { write, run } = cliWiki(['WIKI_PUBLIC']);
+  const { write, run } = cliWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS']);
   const r = run(write('notes.md', '# Notes\n'));
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /Redaction rules for this wiki/);
   assert.match(r.stdout, /\{#REDACT_CONTACT\}/);
   assert.match(r.stdout, /name with their role.*\{#WIKI_PUBLIC\}/);
-  assert.doesNotMatch(r.stdout, /WIKI_PRIVATE|REDACT_CHAT_NOISE/);
+  assert.match(r.stdout, /\{#REDACT_INTERNAL_LINK\}/);
+  assert.match(r.stdout, /\{#REDACT_CUSTOMER_IDS\}/);
+  assert.doesNotMatch(r.stdout, /WIKI_PRIVATE|KEEP_WORK_EMAILS|REDACT_CHAT_NOISE/);
+});
+
+test('start refuses a public wiki without the options it builds on', () => {
+  const { run, write } = cliWiki(['WIKI_PUBLIC']);
+  const r = run(write('notes.md', '# Notes\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /WIKI_PUBLIC builds on REDACT_INTERNAL_LINK.*WIKI_PUBLIC builds on REDACT_CUSTOMER_IDS/);
+});
+
+// ---------- The options that change pass 1 ----------
+
+test('redact: KEEP_WORK_EMAILS keeps an email at a work domain or its subdomain, and removes the rest', () => {
+  const text = 'Ana: ana@team.example.com, Bo: bo@mail.team.example.com, Cy: cy@gmail.com, Di: di@team.example.com.au';
+  const { text: out, hits } = redact(text, { keepEmailDomains: ['team.example.com'] });
+  assert.equal(out, 'Ana: ana@team.example.com, Bo: bo@mail.team.example.com, Cy: [removed: email], Di: [removed: email]');
+  assert.equal(hits.length, 2);
+});
+
+test('redact: REDACT_INTERNAL_LINK removes a link to an internal host, with or without its scheme', () => {
+  const text = [
+    'See https://team.atlassian.example/browse/OPS-12 and wiki.corp.example/pages/42.',
+    'Docs at [the guide](https://docs.corp.example/setup?x=1).',
+    'Public: https://corp.example.com/about, https://notcorp.example/x, mail me@corp.example.',
+  ].join('\n');
+  const { text: out, hits } = redact(text, { internalHosts: ['team.atlassian.example', 'corp.example'] });
+  assert.equal(out, [
+    'See [removed: internal link] and [removed: internal link].',
+    'Docs at [the guide]([removed: internal link]).',
+    'Public: https://corp.example.com/about, https://notcorp.example/x, mail [removed: email].',
+  ].join('\n'));
+  assert.deepEqual(hits.map((h) => h.kind), ['internal link', 'internal link', 'internal link', 'email']);
+});
+
+test('redact: a key inside an internal link goes with the link, as one hit', () => {
+  const { text, hits } = redact('https://ci.corp.example/run?token=ghp_abcdefghijklmnopqrstuvwx', { internalHosts: ['corp.example'] });
+  assert.equal(text, '[removed: internal link]');
+  assert.deepEqual(hits, [{ kind: 'internal link', line: 1 }]);
+});
+
+function optionWiki(on, redaction) {
+  const { root, write } = makeWiki();
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ timestamps: { format: 'YYYY-MM-DD HH:mm' }, rules: { on }, redaction }));
+  return { root, write };
+}
+
+test('settings: a host list counts only while its option is on', () => {
+  const lists = { workEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] };
+  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE'], lists).root), { keepEmailDomains: [], internalHosts: [] });
+  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE', 'KEEP_WORK_EMAILS', 'REDACT_INTERNAL_LINK'], lists).root),
+    { keepEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] });
+});
+
+test('settings: KEEP_WORK_EMAILS with no work domains is refused', () => {
+  const { root } = optionWiki(['WIKI_PRIVATE', 'KEEP_WORK_EMAILS'], {});
+  assert.throws(() => redactionSettings(root), /KEEP_WORK_EMAILS is on, but redaction\.workEmailDomains .* is empty/);
+});
+
+test('start and finish: a kept work email passes the gate, an internal link is removed', () => {
+  const { root, write } = optionWiki(['WIKI_PRIVATE', 'KEEP_WORK_EMAILS', 'REDACT_INTERNAL_LINK'],
+    { workEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] });
+  const { path: rel, hits } = addStart({ root, file: write('notes.md', 'Ask ana@team.example.com. Ticket: https://jira.corp.example/OPS-1\n'), knowledgeArea: 'demo', now: NOW });
+  assert.deepEqual(hits.map((h) => h.kind), ['internal link']);
+  assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /Ask ana@team\.example\.com\. Ticket: \[removed: internal link\]/);
+  assert.deepEqual(addFinish({ root, source: rel, verdict: 'clean' }), { committed: rel });
 });
