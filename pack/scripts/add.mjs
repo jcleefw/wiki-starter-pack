@@ -5,7 +5,9 @@
 //     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
 //     formats with [removed: <kind>]. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
-//     Next, the redaction-checker agent reads the copy for names and context.
+//     It prints the redaction rules with only the options this wiki turned on, and refuses before
+//     copying when a required option is not picked yet.
+//     Next, the redaction-checker agent reads the copy for names and context, following those rules.
 //     A name already in sources/ is refused: --replace for a new version of that
 //     source, --name for a different file.
 //
@@ -22,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
 import { KEEP_FILE } from './knowledge-area.mjs';
+import { printRules } from './rules.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -235,11 +238,14 @@ function main() {
   const root = opts.root ? path.resolve(opts.root) : DEFAULT_ROOT;
   try {
     if (cmd === 'start') {
+      // The rules first: a wiki that has not picked its options copies nothing.
+      const rules = printRules({ root, topic: 'redaction' });
       const r = addStart({ root, file: target, knowledgeArea: opts.knowledgeArea, origin: opts.origin, replace: opts.replace, name: opts.name });
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
       if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
       else console.log('  no known formats found');
-      console.log(`Next: the redaction-checker agent reads ${r.path}, then run add finish with its verdict.`);
+      console.log(`Next: the redaction-checker agent reads ${r.path} and follows the rules that follow, then run add finish with its verdict.`);
+      console.log(`\n----- Redaction rules for this wiki -----\n${rules}`);
     } else if (cmd === 'finish') {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });
       console.log(r.committed ? `Committed ${r.committed}` : `Held at ${r.held}: not committed. A person decides what happens to it.`);

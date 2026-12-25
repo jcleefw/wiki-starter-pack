@@ -52,6 +52,18 @@ A maintainer adds a text file to a knowledge area. Say "add <file>" in an agent 
 
 What counts as private is in [rules/redaction.md](rules/redaction.md). A knowledge area's own redaction rules go in its `decisions.md`.
 
+## Pick the rule options
+
+Some rules are a team's choice. A rules file lists them in an Options table, and a builder turns them on in `wiki.config.json`, once per wiki:
+
+```json
+"rules": { "on": ["WIKI_PRIVATE", "DATE_STATUS"] }
+```
+
+- **Required before the first add:** `WIKI_PRIVATE` or `WIKI_PUBLIC`, from [rules/redaction.md](rules/redaction.md).
+- **Required before the first ingest:** `DATE_STATUS` or `DATE_DIARY`, from [rules/dates.md](rules/dates.md).
+- The guard refuses a commit where options clash, or where an option is on without the one it builds on.
+
 ## Track open work
 
 `status.md` lists the work that is still open, in three tables: To discuss, Loose ends and Next. It holds no finished work and no Now section.

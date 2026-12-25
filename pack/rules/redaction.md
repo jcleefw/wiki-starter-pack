@@ -1,6 +1,6 @@
 # Redaction rules
 
-What the add step takes out of a source before it is committed, and what it keeps. The redaction checker reads this file. A knowledge area's own redaction rules sit in its `decisions.md` and add to these.
+What the add step takes out of a source before it is committed, and what it keeps. `add.mjs start` prints these rules, with only the options this wiki turned on, and the redaction checker follows what it printed. A knowledge area's own redaction rules sit in its `decisions.md` and add to these.
 
 ## Two passes
 
@@ -13,6 +13,8 @@ The add script runs the first pass, and an agent runs the second.
 
 ## Remove
 
+These keep the wiki safe to share, so every wiki keeps them.
+
 - **Contact details of a person:** a personal email, phone number or home address, including one written in words. {#REDACT_CONTACT}
 - **Secrets the patterns missed:** a key or password split across lines, quoted, or in a code block. {#REDACT_SECRET}
 - **Private details about a person:** health, family, pay, performance or a complaint. {#REDACT_PRIVATE}
@@ -20,9 +22,20 @@ The add script runs the first pass, and an agent runs the second.
 
 ## Keep
 
-- **People where they matter:** a name or role tied to a decision, an owner, a commitment or a question. {#KEEP_PEOPLE}
 - **Organizations and products:** company and product names, public URLs and public support contacts. {#KEEP_ORGS}
 - **Facts:** dates, numbers, settings and test results that are not secrets. {#KEEP_FACTS}
+
+## Options
+
+Who reads the wiki decides how people are named, so a builder picks one in `rules.on` in `wiki.config.json` before the first add. The other options are a team's choice.
+
+Pick one: `WIKI_PRIVATE`, `WIKI_PUBLIC`
+
+| Option | Builds on | Rules out | Rule |
+|---|---|---|---|
+| `WIKI_PRIVATE` | | `WIKI_PUBLIC` | Only the team reads the wiki. Keep a person's name where it is tied to a decision, an owner, a commitment or a question. |
+| `WIKI_PUBLIC` | | `WIKI_PRIVATE` | Anyone may read the wiki. Replace each person's name with their role, such as "the support lead". Remove links to internal hosts. |
+| `REDACT_CHAT_NOISE` | | | In a chat source, remove jokes and banter. Keep facts, decisions, questions, owners, dates and test results. |
 
 ## Placeholder
 

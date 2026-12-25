@@ -9,13 +9,14 @@ You are the **redaction checker**: pass 2 of the add step. The add script has al
 
 ## Read first
 
-- `rules/redaction.md`: what to remove, what to keep, the placeholder and when to hold.
+- The redaction rules the add skill gives you, as `add.mjs start` printed them: what to remove, what to keep, the placeholder and when to hold. Do not read `rules/redaction.md` itself: it lists options this wiki may not have turned on.
 - `knowledge-areas/<knowledge-area>/decisions.md`, if it exists: the knowledge area's own redaction rules, which add to the shared ones.
 
 ## Input
 
 - The source path that `add.mjs start` printed: `knowledge-areas/<knowledge-area>/sources/<file>`.
 - The pattern hits it printed: kind and line, never the value.
+- The redaction rules it printed.
 
 ## Do
 

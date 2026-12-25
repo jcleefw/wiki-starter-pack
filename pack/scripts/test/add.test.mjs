@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { redact, addStart, addFinish, readAdded } from '../add.mjs';
 
 const NOW = new Date(Date.UTC(2026, 2, 2, 23, 5));
@@ -236,4 +237,36 @@ test('finish hold: refuses a second hold of a name that is already held', () => 
   assert.throws(() => addFinish({ root, source: rel, verdict: 'hold', reason: 'unsure' }), /held\/notes\.md is already waiting for a person/);
   assert.match(fs.readFileSync(path.join(root, 'knowledge-areas/demo/held/notes.md'), 'utf8'), /Friday/);
   assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /Saturday/);
+});
+
+// ---------- The command line prints the redaction rules ----------
+
+const ADD = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'add.mjs');
+const RULES = fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'rules', 'redaction.md'), 'utf8');
+
+function cliWiki(on) {
+  const { root, write } = makeWiki();
+  fs.mkdirSync(path.join(root, 'rules'));
+  fs.writeFileSync(path.join(root, 'rules', 'redaction.md'), RULES);
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ timestamps: { format: 'YYYY-MM-DD HH:mm' }, rules: { on } }));
+  const run = (file) => spawnSync(process.execPath, [ADD, 'start', file, '--knowledge-area', 'demo', '--root', root], { encoding: 'utf8' });
+  return { root, write, run };
+}
+
+test('start refuses before copying when public or private is not picked', () => {
+  const { root, write, run } = cliWiki([]);
+  const r = run(write('notes.md', '# Notes\n'));
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /nothing picked: a builder adds one of WIKI_PRIVATE, WIKI_PUBLIC/);
+  assert.equal(fs.existsSync(path.join(root, 'knowledge-areas', 'demo', 'sources', 'notes.md')), false);
+});
+
+test('start prints the rules with only the picked options', () => {
+  const { write, run } = cliWiki(['WIKI_PUBLIC']);
+  const r = run(write('notes.md', '# Notes\n'));
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Redaction rules for this wiki/);
+  assert.match(r.stdout, /\{#REDACT_CONTACT\}/);
+  assert.match(r.stdout, /name with their role.*\{#WIKI_PUBLIC\}/);
+  assert.doesNotMatch(r.stdout, /WIKI_PRIVATE|REDACT_CHAT_NOISE/);
 });
