@@ -33,6 +33,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
+| `WIKI_PUBLIC` gaps from the first test run: "internal link" is not defined, most people have no stated role so the checker writes "a team member", and the rules do not say whether a device serial tied to a customer is private. The people file extension may supply roles. | Builder |
+| The test run gave the checker the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
