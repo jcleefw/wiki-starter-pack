@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-26 | Workshop level: a builder may keep an unredacted source in the git-ignored `.agents/cache/`, so a test run doesn't fetch it again. Nothing in it is ever committed. Reason: refetching costs time and tokens. Rejected: a cache outside the repo, in `../wiki-tests/cache/`. |
 | 2026-12-26 | Pack level: the Remove rules in `rules/redaction.md` run in every wiki, private ones too. Options only add rules or choose how people are named (`WIKI_PRIVATE` or `WIKI_PUBLIC`). Reason: every fact must be safe to share, and a private wiki still gets copied and shown. Rejected: lighter redaction for a private wiki. |
 | 2026-12-23 | Pack level: `add` redacts the origin like the source, and the gate checks its `ADDED.md` row. A hold refuses a name already in `held/`, and a held `--replace` keeps the committed version. Hit lines stay counted in the redacted copy, and never carry the value. Reason: a hold stops the new file only, and a value never leaves redaction. |
 | 2026-12-23 | Pack level: a kept answer is a source with `kind: answer`, `question` and `confirmed-by`, brought in by `add`. Ingest cites the original source for a fact the answer footnoted, the answer file marked `(answer)` for a confirmed new claim, and makes an unconfirmed one an open question. Reason: citing the answer for all would let the wiki cite itself. |
