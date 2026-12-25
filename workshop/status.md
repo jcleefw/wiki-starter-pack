@@ -33,7 +33,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| `WIKI_PUBLIC` gaps from the first test run: "internal link" is not defined, most people have no stated role so the checker writes "a team member", and the rules do not say whether a device serial tied to a customer is private. The people file extension may supply roles. | Builder |
+| Redaction options, queued in order. 1: `KEEP_WORK_EMAILS` (decided): pass 1 keeps an email at the team's work domains, listed in the config, when the option is on. 2: internal links (discussed, not yet approved): a link is internal when an outsider cannot open it without the team's login, and an `internalHosts` list in the config lets pass 1 remove known hosts while the checker reports new ones. 3: `REDACT_CUSTOMER_IDS` (discussed, not yet approved): removes an ID tied to one customer, judged by what it points to, and `WIKI_PUBLIC` builds on it. Roles for `WIKI_PUBLIC` may come from the people file extension. | Builder |
+| PR #11 (`pack-rule-options`) has local commits not pushed. Its body still lists the private-wiki redaction question as open: it is decided. Push and update the body when the user says. | Builder |
 | The test run gave the checker the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
