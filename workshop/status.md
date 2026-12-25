@@ -20,6 +20,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 | Ingest claim check for answer files: ingest may summarize an answer and drop a claim. A script could check that each confirmed claim lands in a page footnote or open question, with the reviewer judging meaning. Settle it in the ingest part. | Builder |
+| Extension shape, shown on dates: a rules file with an Always section and an Options table, where an option can build on another or rule one out, and `rules.mjs print <topic>` that prints only the options a wiki turned on. Example uncommitted on this branch: `pack/rules/dates.md`, `pack/rules/redaction.md`, `pack/scripts/rules.mjs`, and the guard's `RULES_OPTIONS`. The user reviews it before any decision row. | Builder |
 
 ## Loose ends
 
