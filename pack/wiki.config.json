@@ -1,4 +1,5 @@
 {
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
-  "subjectKind": "subject"
+  "subjectKind": "subject",
+  "rules": { "on": [] }
 }

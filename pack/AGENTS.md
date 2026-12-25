@@ -15,8 +15,9 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `PATTERN.md` | How the wiki works: principles, layout, run steps and roles. Read it before work on pages or sources. |
 | `status.md` | Open work only. Read it at the start of a session. |
 | `wiki.config.json` | Settings, such as the timestamp format |
-| `scripts/` | The commit guard, the profile script and the add script, with tests |
+| `scripts/` | The commit guard, the profile script, the add script and the rules printer, with tests |
 | `rules/redaction.md` | What the add step removes from a source and what it keeps |
+| `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
 | `.agents/` | Skills and agents. Today: the `add` skill and the redaction checker. |
 | `.agents/profile.local.env` | This user's role, private and never committed |
 
