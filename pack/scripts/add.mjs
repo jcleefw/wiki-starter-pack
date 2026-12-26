@@ -8,7 +8,7 @@
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     It prints the redaction rules with only the options this wiki turned on, and refuses before
 //     copying when a required option is not picked yet.
-//     Next, the redaction-checker agent reads the copy for names and context, following those rules.
+//     Next, the wiki-redaction-agent reads the copy for names and context, following those rules.
 //     A name already in sources/ is refused: --replace for a new version of that
 //     source, --name for a different file.
 //
@@ -285,7 +285,7 @@ function main() {
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
       if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
       else console.log('  no known formats found');
-      console.log(`Next: the redaction-checker agent reads ${r.path} and follows the rules that follow, then run add finish with its verdict.`);
+      console.log(`Next: the wiki-redaction-agent reads ${r.path} and follows the rules that follow, then run add finish with its verdict.`);
       console.log(`\n----- Redaction rules for this wiki -----\n${rules}`);
     } else if (cmd === 'finish') {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });

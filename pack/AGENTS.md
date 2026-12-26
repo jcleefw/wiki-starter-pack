@@ -18,7 +18,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `scripts/` | The commit guard, the profile script, the add script and the rules printer, with tests |
 | `rules/redaction.md` | What the add step removes from a source and what it keeps |
 | `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
-| `.agents/` | Skills and agents. Today: the `add` skill and the redaction checker. |
+| `.agents/` | Skills and agents. Today: the `add` skill and the `wiki-redaction-agent`. |
 | `.agents/profile.local.env` | This user's role, private and never committed |
 
 - The user may say "area" for a knowledge area. When it is unclear which they mean, ask.

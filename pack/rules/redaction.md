@@ -1,6 +1,6 @@
 # Redaction rules
 
-What the add step takes out of a source before it is committed, and what it keeps. `add.mjs start` prints these rules, with only the options this wiki turned on, and the redaction checker follows what it printed. A knowledge area's own redaction rules sit in its `decisions.md` and add to these.
+What the add step takes out of a source before it is committed, and what it keeps. `add.mjs start` prints these rules, with only the options this wiki turned on, and the `wiki-redaction-agent` follows what it printed. A knowledge area's own redaction rules sit in its `decisions.md` and add to these.
 
 ## Two passes
 
@@ -9,7 +9,7 @@ The add script runs the first pass, and an agent runs the second.
 | Pass | Who | Finds |
 |---|---|---|
 | 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. |
-| 2 | Redaction checker agent | What a pattern cannot see: a detail that is private because of what it is about |
+| 2 | `wiki-redaction-agent` | What a pattern cannot see: a detail that is private because of what it is about |
 
 ## Remove
 
