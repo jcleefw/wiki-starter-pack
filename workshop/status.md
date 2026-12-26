@@ -32,9 +32,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| Rerun the test wiki (`wiki-tests/rule-options`, branch `people-test`) on the current pack: its pages have names swapped for roles and its people file is the old git-ignored `.agents/people.local.md`. Sync the pack, move the file to `people.md` and check that `PEOPLE_CONTACT` (no contacts in people.md) passes, then re-add both cached pages with Haiku. | Builder |
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| Watch the Haiku `wiki-redaction-agent` on options: in the people file run it once kept customer device serials, saying `REDACT_CUSTOMER_IDS` (remove customer IDs) was off when the printed rules had it on. The printout now says each listed option is on, and one run after that removed them. Failed if a later run skips a printed option again. | Builder |
+| Watch the Haiku `wiki-redaction-agent` on options: in the people file run it once kept customer device serials, saying `REDACT_CUSTOMER_IDS` (remove customer IDs) was off when the printed rules had it on. The printout now says each listed option is on, and the runs since then removed them. Failed if a later run skips a printed option again. | Builder |
 | Find out how the blocklist came about: why `.agents/blocklist.local.txt` was added on 2026-12-19 (commits `ec1982c`, `a114803`, `d731eef`) and why it holds no words. Needs a session analysis of that day. Then decide whether the pack's guard needs one too. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
