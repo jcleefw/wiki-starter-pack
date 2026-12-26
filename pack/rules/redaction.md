@@ -33,7 +33,7 @@ Pick one: `WIKI_PRIVATE`, `WIKI_PUBLIC`
 
 | Option | Builds on | Rules out | Rule |
 |---|---|---|---|
-| `WIKI_PRIVATE` | | `WIKI_PUBLIC` | Only the team reads the wiki. Keep a person's name where it is tied to a decision, an owner, a commitment or a question. |
+| `WIKI_PRIVATE` | | `WIKI_PUBLIC` | Only the team reads the wiki. Names stay. |
 | `WIKI_PUBLIC` | `REDACT_INTERNAL_LINK`, `REDACT_CUSTOMER_IDS` | `WIKI_PRIVATE` | Anyone may read the wiki. Keep people's names: a public reader needs to know who wrote, said or decided what. Remove every contact detail of a person, work ones too. |
 | `KEEP_WORK_EMAILS` | `WIKI_PRIVATE` | | The wiki is a directory, so a person's work email stays. Pass 1 keeps an email at the domains in `redaction.workEmailDomains`. Remove a personal email at any other domain. |
 | `REDACT_INTERNAL_LINK` | | | Remove a link an outsider cannot open without the team's login, such as a ticket, a team wiki page or a shared drive file. Pass 1 removes links to the entries in `redaction.internalHosts`: a host, or a host and path such as `github.com/example-org` when the host itself is public. For each other internal host or path you find, name it in your report, never the full link, so a builder can add it to the list. When you cannot tell whether a link is internal, hold the source. |
