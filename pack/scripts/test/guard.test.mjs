@@ -58,3 +58,16 @@ test('options that clash in rules.on are refused, a fine set passes', () => {
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['A'] } }));
   assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
 });
+
+test('people.md with an email or a long run of digits is refused, by line and never by value', () => {
+  const root = repo('work');
+  const head = '| Name | Also known as | Organization | Role |\n|---|---|---|---|\n';
+  fs.writeFileSync(path.join(root, 'people.md'), `${head}| Jane Doe | Jane | Example Co | support lead |\n| Bo Li | | 3M | level 2 engineer |\n`);
+  assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
+  fs.writeFileSync(path.join(root, 'people.md'), `${head}| Jane Doe | jane@example.com | Example Co | support lead |\n| Bo Li | 0400 123 456 | Vendor Ltd | engineer |\n| Cy | 03-9123-4567 | Co | tester |\n| Di | staff 10234 | Co | level 2 engineer |\n`);
+  const found = guardFindings({ root, branch: 'work' });
+  assert.deepEqual(found.map((f) => f.code), ['PEOPLE_CONTACT', 'PEOPLE_CONTACT', 'PEOPLE_CONTACT', 'PEOPLE_CONTACT']);
+  assert.match(found[0].message, /people\.md line 3 holds an email/);
+  assert.match(found[1].message, /people\.md line 4 holds a long number/);
+  assert.doesNotMatch(found.map((f) => f.message).join('\n'), /jane@|0400|9123/);
+});

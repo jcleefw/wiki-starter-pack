@@ -32,6 +32,10 @@ test('only the options that are on print', () => {
   assert.doesNotMatch(out, /DATE_FACT|DATE_DIARY|DATE_TIMELINE/);
 });
 
+test('the printed options start with a line that says they are on', () => {
+  assert.match(print(['DATE_STATUS']), /This wiki turned on each option that follows\. Follow every one\.\n- .*\{#DATE_STATUS\}/);
+});
+
 test('an option builds on another: both print', () => {
   const out = print(['DATE_STATUS', 'DATE_FACT']);
   assert.match(out, /\{#DATE_STATUS\}/);

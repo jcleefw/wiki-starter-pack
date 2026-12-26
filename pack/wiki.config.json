@@ -1,6 +1,6 @@
 {
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
   "subjectKind": "subject",
-  "rules": { "on": [] },
+  "rules": { "on": ["WIKI_PRIVATE"] },
   "redaction": { "workEmailDomains": [], "internalHosts": [] }
 }

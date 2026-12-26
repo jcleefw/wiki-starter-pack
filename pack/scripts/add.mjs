@@ -4,7 +4,8 @@
 //   node scripts/add.mjs start <file> --knowledge-area <name> [--origin <where it came from>] [--replace | --name <new name>]
 //     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
 //     formats with [removed: <kind>]. Two options change this pass: KEEP_WORK_EMAILS keeps an email
-//     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts. A Markdown file gets its fields in front matter.
+//     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts.
+//     Names stay. With PEOPLE_FILE on, it prints people.md after the rules. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     It prints the redaction rules with only the options this wiki turned on, and refuses before
 //     copying when a required option is not picked yet.
@@ -26,6 +27,7 @@ import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
 import { KEEP_FILE } from './knowledge-area.mjs';
 import { printRules, readConfig, optionsOn } from './rules.mjs';
+import { readPeople } from './people.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -43,6 +45,9 @@ export const PATTERNS = [
   // A role mailbox, such as support@ or info@, is a public contact (KEEP_ORGS), so it stays.
   { kind: 'email', re: /\b(?!(?:support|help|helpdesk|info|contact|enquiries|inquiries|sales|hello|noreply|no-reply)@)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi },
   { kind: 'phone', re: /\+\d[\d ().-]{7,}\d/g },
+  // Australian mobiles (04xx xxx xxx) and landlines with an area code ((0x) xxxx xxxx), with or
+  // without spaces or dashes. Other numbers, such as dates, readings and builds, do not fit the shape.
+  { kind: 'phone', re: /(?<![\w.+-])(?:04\d{2}[ -]?\d{3}[ -]?\d{3}|(?:\(0[2378]\) ?|0[2378][ -]?)\d{4}[ -]?\d{4})(?![\w-]|\.\d)/g },
 ];
 
 const placeholder = (kind) => `[removed: ${kind}]`;
@@ -281,12 +286,14 @@ function main() {
     if (cmd === 'start') {
       // The rules first: a wiki that has not picked its options copies nothing.
       const rules = printRules({ root, topic: 'redaction' });
+      const people = readPeople(root);
       const r = addStart({ root, file: target, knowledgeArea: opts.knowledgeArea, origin: opts.origin, replace: opts.replace, name: opts.name });
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
       if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
       else console.log('  no known formats found');
       console.log(`Next: the wiki-redaction-agent reads ${r.path} and follows the rules that follow, then run add finish with its verdict.`);
       console.log(`\n----- Redaction rules for this wiki -----\n${rules}`);
+      if (people) console.log(`----- People file: ${people.path} -----\n${people.text.trimEnd()}`);
     } else if (cmd === 'finish') {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });
       console.log(r.committed ? `Committed ${r.committed}` : `Held at ${r.held}: not committed. A person decides what happens to it.`);
