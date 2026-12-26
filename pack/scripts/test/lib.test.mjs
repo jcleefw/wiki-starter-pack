@@ -31,19 +31,11 @@ test('a broken config names the problem', () => {
   assert.throws(() => loadConfig(root), /needs DD.*unknown letters "h"/);
 });
 
-test('publicContacts must be a list of email addresses', () => {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wiki-lib-'));
-  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { publicContacts: ['support@vendor.example'] } }));
-  assert.deepEqual(loadConfig(root).redaction.publicContacts, ['support@vendor.example']);
-  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { publicContacts: ['vendor.example'] } }));
-  assert.throws(() => loadConfig(root), /publicContacts: "vendor\.example" is not an email address/);
-});
-
 test('the redaction host lists default to empty and must hold host names', () => {
   const root = tmp();
-  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: [], publicContacts: [] });
+  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: [] });
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { internalHosts: ['wiki.example.com'] } }));
-  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: ['wiki.example.com'], publicContacts: [] });
+  assert.deepEqual(loadConfig(root).redaction, { workEmailDomains: [], internalHosts: ['wiki.example.com'] });
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { internalHosts: ['github.com/example-org'] } }));
   assert.deepEqual(loadConfig(root).redaction.internalHosts, ['github.com/example-org']);
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ redaction: { workEmailDomains: ['example.com/x'], internalHosts: ['github.com/'] } }));

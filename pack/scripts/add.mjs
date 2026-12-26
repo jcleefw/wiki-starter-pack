@@ -5,7 +5,7 @@
 //     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
 //     formats with [removed: <kind>]. Two options change this pass: KEEP_WORK_EMAILS keeps an email
 //     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts.
-//     In any wiki, an address in redaction.publicContacts stays. Names stay. With PEOPLE_FILE on, it prints people.md after the rules. A Markdown file gets its fields in front matter.
+//     Names stay. With PEOPLE_FILE on, it prints people.md after the rules. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     It prints the redaction rules with only the options this wiki turned on, and refuses before
 //     copying when a required option is not picked yet.
@@ -56,7 +56,6 @@ const atHost = (host, list) => list.some((h) => host === h || host.endsWith(`.${
 // The settings the redaction options give pass 1, read from wiki.config.json.
 //   keepEmailDomains: KEEP_WORK_EMAILS keeps an email at these domains.
 //   internalHosts: REDACT_INTERNAL_LINK removes a link to these hosts, or to these host paths.
-//   publicContacts: exact public support addresses that stay, in any wiki and with no option.
 // A list counts only while its option is on.
 export function redactionSettings(root = DEFAULT_ROOT) {
   const { redaction } = loadConfig(root);
@@ -65,7 +64,6 @@ export function redactionSettings(root = DEFAULT_ROOT) {
   return {
     keepEmailDomains: on.has('KEEP_WORK_EMAILS') ? redaction.workEmailDomains : [],
     internalHosts: on.has('REDACT_INTERNAL_LINK') ? redaction.internalHosts : [],
-    publicContacts: redaction.publicContacts,
   };
 }
 
@@ -89,12 +87,10 @@ function internalLinkRe(hosts) {
 // earlier patterns ran, so it matches the redacted copy. The one exception: in a file with
 // two private keys, the second key's line is counted before the first key shrank.
 // An internal link goes first and whole, so a key inside it is removed with it.
-export function redact(text, { keepEmailDomains = [], internalHosts = [], publicContacts = [] } = {}) {
-  const contacts = new Set(publicContacts.map((c) => c.toLowerCase()));
-  const keepEmail = (m) => contacts.has(m.toLowerCase()) || atHost(m.split('@')[1].toLowerCase(), keepEmailDomains);
+export function redact(text, { keepEmailDomains = [], internalHosts = [] } = {}) {
   const patterns = [
     ...(internalHosts.length ? [{ kind: 'internal link', re: internalLinkRe(internalHosts) }] : []),
-    ...PATTERNS.map((p) => (p.kind === 'email' && (keepEmailDomains.length || contacts.size) ? { ...p, keep: keepEmail } : p)),
+    ...PATTERNS.map((p) => (p.kind === 'email' && keepEmailDomains.length ? { ...p, keep: (m) => atHost(m.split('@')[1].toLowerCase(), keepEmailDomains) } : p)),
   ];
   const hits = [];
   let out = text;

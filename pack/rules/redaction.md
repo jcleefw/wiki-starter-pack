@@ -8,7 +8,7 @@ The add script runs the first pass, and an agent runs the second.
 
 | Pass | Who | Finds |
 |---|---|---|
-| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. In any wiki, it keeps the exact addresses in `redaction.publicContacts`. Names stay. |
+| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. Names stay. |
 | 2 | `wiki-redaction-agent` | What a pattern cannot see: a detail that is private because of what it is about |
 
 ## Remove
@@ -22,8 +22,7 @@ These keep the wiki safe to share, so every wiki keeps them.
 
 ## Keep
 
-- **Organizations and products:** company and product names, and public URLs. {#KEEP_ORGS}
-- **Public support contacts:** pass 1 keeps an address listed in `redaction.publicContacts` and removes every other email. When a removed email looks like a public support contact, such as "contact support at [removed: email]", report its line. Never guess: the user confirms it. {#KEEP_PUBLIC_CONTACT}
+- **Organizations and products:** company and product names, public URLs and public support contacts. {#KEEP_ORGS}
 - **Facts:** dates, numbers, settings and test results that are not secrets. {#KEEP_FACTS}
 
 ## Options

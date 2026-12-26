@@ -41,8 +41,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
   subjectKind: 'subject',
   // Host lists for the redaction options KEEP_WORK_EMAILS and REDACT_INTERNAL_LINK. A list does nothing while its option is off.
-  // publicContacts: exact public support addresses pass 1 keeps in any wiki, once a user confirmed each.
-  redaction: Object.freeze({ workEmailDomains: Object.freeze([]), internalHosts: Object.freeze([]), publicContacts: Object.freeze([]) }),
+  redaction: Object.freeze({ workEmailDomains: Object.freeze([]), internalHosts: Object.freeze([]) }),
 });
 
 // A host name such as "example.com": lower case labels joined by dots, with no scheme or path.
@@ -50,8 +49,6 @@ const HOST_NAME = /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-
 // An internal host may carry a path, such as "github.com/example-org", when the host itself is public.
 const HOST_PATH = /^[^/]+(\/[A-Za-z0-9._~-]+)+$/;
 const isInternalHost = (h) => typeof h === 'string' && HOST_NAME.test(h.split('/')[0]) && (!h.includes('/') || HOST_PATH.test(h));
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -81,9 +78,6 @@ export function configProblems(config) {
       for (const h of list) if (!isInternalHost(h)) problems.push(`redaction.${key}: "${h}" is not a host such as example.com, or a host and path such as github.com/example-org`);
     } else for (const h of list) if (typeof h !== 'string' || !HOST_NAME.test(h)) problems.push(`redaction.${key}: "${h}" is not a host name such as example.com`);
   }
-  const contacts = config.redaction?.publicContacts;
-  if (!Array.isArray(contacts)) problems.push('redaction.publicContacts must be a list of email addresses');
-  else for (const c of contacts) if (typeof c !== 'string' || !EMAIL.test(c)) problems.push(`redaction.publicContacts: "${c}" is not an email address such as support@example.com`);
   return problems;
 }
 
