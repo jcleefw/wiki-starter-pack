@@ -32,13 +32,13 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| The `wiki-redaction-agent` guesses roles from the source under `WIKI_PUBLIC` (anyone may read the wiki), so roles may come from the people file extension. Its name swaps also leave sentences that start in lower case. | Builder |
+| The `wiki-redaction-agent` guesses roles from the source under `WIKI_PUBLIC` (anyone may read the wiki): the people file row fixes that. Its name swaps also leave sentences that start in lower case. | Builder |
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
+| People file, as a redaction option on its own branch: the `wiki-redaction-agent` takes each person's role from it. A private wiki commits it, and a public wiki keeps it local and git-ignored. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| The pack's status trim, optional. Parked until the extension discussion. | Builder |
-| The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the extension decision. | Builder |
+| The pack's status trim, as an option. Waits for the review of the extension shape in To discuss. | Builder |
+| The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the review of the extension shape in To discuss. | Builder |
 | A time zone question at start-up, with a `TIMEZONE` profile answer. `add` uses the machine's zone until then. Needed in the pack too. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
