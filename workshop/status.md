@@ -2,7 +2,7 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-23
+updated: 2026-12-26
 plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
 ---
 
@@ -20,22 +20,20 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
 | Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
 | Ingest claim check for answer files: ingest may summarize an answer and drop a claim. A script could check that each confirmed claim lands in a page footnote or open question, with the reviewer judging meaning. Settle it in the ingest part. | Builder |
-| Extension shape, shown on dates: a rules file with an Always section and an Options table, where an option can build on another or rule one out, and `rules.mjs print <topic>` that prints only the options a wiki turned on. Example uncommitted on this branch: `pack/rules/dates.md`, `pack/rules/redaction.md`, `pack/scripts/rules.mjs`, and the guard's `RULES_OPTIONS`. The user reviews it before any decision row. | Builder |
+| Extension shape, shown on dates: a rules file with an Always section and an Options table, where an option can build on another or rule one out, and `rules.mjs print <topic>` that prints only the options a wiki turned on. The example is on branch `pack-rule-options`: `pack/rules/dates.md`, `pack/rules/redaction.md`, `pack/scripts/rules.mjs`, and the guard check that refuses clashing options. The user reviews it before any decision row. | Builder |
 
 ## Loose ends
 
 | Item | Owner |
 |---|---|
-| Pull requests #1 (`restructure`) and #2 (`phase-5-tests`) are still open. Closing them is the user's call. | Builder |
 | The discuss hook in `working-styles/default/hooks/` turns on only for the word "discuss", not for "discussion mode". Fix it when a user asks. | Builder |
 
 ## Next
 
 | Step | Owner |
 |---|---|
-| Redaction options passed a test run (2026-12-26) after `internalHosts` took a host with a path for a private GitHub org. Left: the checker's roles came from its own reading of the source, so `WIKI_PUBLIC` roles may come from the people file extension. Its name swaps also left sentences that start in lower case. | Builder |
-| PR #11 (`pack-rule-options`) has local commits not pushed. Its body still lists the private-wiki redaction question as open: it is decided. Push and update the body when the user says. | Builder |
-| The test run gave the checker the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
+| The `wiki-redaction-agent` guesses roles from the source under `WIKI_PUBLIC` (anyone may read the wiki), so roles may come from the people file extension. Its name swaps also leave sentences that start in lower case. | Builder |
+| The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | How a repo extension in `extensions/<name>/` gets turned on. The people file is the first candidate. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
