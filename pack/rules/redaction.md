@@ -8,7 +8,7 @@ The add script runs the first pass, and an agent runs the second.
 
 | Pass | Who | Finds |
 |---|---|---|
-| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. Names stay. |
+| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers (international, and Australian mobiles and landlines). With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. Names stay. |
 | 2 | `wiki-redaction-agent` | What a pattern cannot see: a detail that is private because of what it is about |
 
 ## Remove

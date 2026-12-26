@@ -45,6 +45,9 @@ export const PATTERNS = [
   // A role mailbox, such as support@ or info@, is a public contact (KEEP_ORGS), so it stays.
   { kind: 'email', re: /\b(?!(?:support|help|helpdesk|info|contact|enquiries|inquiries|sales|hello|noreply|no-reply)@)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi },
   { kind: 'phone', re: /\+\d[\d ().-]{7,}\d/g },
+  // Australian mobiles (04xx xxx xxx) and landlines with an area code ((0x) xxxx xxxx), with or
+  // without spaces or dashes. Other numbers, such as dates, readings and builds, do not fit the shape.
+  { kind: 'phone', re: /(?<![\w.+-])(?:04\d{2}[ -]?\d{3}[ -]?\d{3}|(?:\(0[2378]\) ?|0[2378][ -]?)\d{4}[ -]?\d{4})(?![\w-]|\.\d)/g },
 ];
 
 const placeholder = (kind) => `[removed: ${kind}]`;

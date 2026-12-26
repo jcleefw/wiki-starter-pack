@@ -55,6 +55,12 @@ test('redact: known formats become placeholders', () => {
   ]);
 });
 
+test('redact: an Australian mobile or landline becomes a phone, and other numbers stay', () => {
+  const text = 'Call 0400 123 456, 0412-345-678, 0400123456, (03) 9123 4567 or 02 9123 4567.\nOn 2026-12-27 at 82%, firmware 2.1.04, build 20261227, site 1234 5678.';
+  assert.equal(redact(text).text,
+    'Call [removed: phone], [removed: phone], [removed: phone], [removed: phone] or [removed: phone].\nOn 2026-12-27 at 82%, firmware 2.1.04, build 20261227, site 1234 5678.');
+});
+
 test('redact: a private key block becomes one placeholder', () => {
   const text = 'before\n-----BEGIN RSA PRIVATE KEY-----\nMIIE\nabcd\n-----END RSA PRIVATE KEY-----\nafter';
   assert.equal(redact(text).text, 'before\n[removed: private key]\nafter');
