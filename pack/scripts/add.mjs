@@ -53,7 +53,7 @@ const atHost = (host, list) => list.some((h) => host === h || host.endsWith(`.${
 
 // The settings the redaction options give pass 1, read from wiki.config.json.
 //   keepEmailDomains: KEEP_WORK_EMAILS keeps an email at these domains.
-//   internalHosts: REDACT_INTERNAL_LINK removes a link to these hosts.
+//   internalHosts: REDACT_INTERNAL_LINK removes a link to these hosts, or to these host paths.
 // A list counts only while its option is on.
 export function redactionSettings(root = DEFAULT_ROOT) {
   const { redaction } = loadConfig(root);
@@ -66,11 +66,18 @@ export function redactionSettings(root = DEFAULT_ROOT) {
 }
 
 // A link to an internal host, with or without its scheme, up to the next space or closing mark.
+// A plain host also covers its subdomains. A host with a path, such as "github.com/example-org",
+// covers only links under that path, so other links to a public host stay.
 // A path never ends in punctuation, so the full stop after a link stays.
 // The lookbehind skips the host part of an email address.
 function internalLinkRe(hosts) {
-  const names = hosts.map(escapeRe).join('|');
-  return new RegExp(`(?<![\\w@.-])(?:https?:\\/\\/)?(?:[a-z0-9-]+\\.)*(?:${names})(?::\\d+)?(?![\\w.-]*[\\w-])(?:\\/(?:[^\\s<>()\\[\\]"'\`]*[^\\s<>()\\[\\]"'\`.,;:!?])?)?`, 'gi');
+  const tail = `(?:[^\\s<>()\\[\\]"'\`]*[^\\s<>()\\[\\]"'\`.,;:!?])?`;
+  const entry = (h) => {
+    const [host, ...rest] = h.split('/');
+    if (rest.length) return `(?:www\\.)?${escapeRe(host)}\\/${rest.map(escapeRe).join('\\/')}(?![\\w.-]*[\\w-])(?:[\\/?#]${tail})?`;
+    return `(?:[a-z0-9-]+\\.)*${escapeRe(host)}(?::\\d+)?(?![\\w.-]*[\\w-])(?:\\/${tail})?`;
+  };
+  return new RegExp(`(?<![\\w@.-])(?:https?:\\/\\/)?(?:${hosts.map(entry).join('|')})`, 'gi');
 }
 
 // Replaces every pattern match with a placeholder.

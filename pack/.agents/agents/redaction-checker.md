@@ -34,7 +34,7 @@ Removed:
 Verdict: clean
 ```
 
-For a hold, add one line: `Reason: <why, without the value>`. When `REDACT_INTERNAL_LINK` is on and you removed a link to a host that pass 1 did not know, add one line: `New internal hosts: <host>, <host>`. A host is not a removed value: name the host only, never the link.
+For a hold, add one line: `Reason: <why, without the value>`. When `REDACT_INTERNAL_LINK` is on and you removed a link to a host that pass 1 did not know, add one line: `New internal hosts: <host or host/path>, ...`. Name the host, or the host and the path that makes it private (such as `github.com/example-org`), never the full link.
 
 ## Never
 

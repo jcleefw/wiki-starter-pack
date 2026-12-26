@@ -304,6 +304,13 @@ test('redact: REDACT_INTERNAL_LINK removes a link to an internal host, with or w
   assert.deepEqual(hits.map((h) => h.kind), ['internal link', 'internal link', 'internal link', 'email']);
 });
 
+test('redact: a host with a path removes only the links under that path', () => {
+  const text = 'PR https://github.com/team-org/app/pull/7, repo github.com/team-org. Public: https://github.com/team-org-two/x and https://github.com/nodejs/node.';
+  const { text: out, hits } = redact(text, { internalHosts: ['github.com/team-org'] });
+  assert.equal(out, 'PR [removed: internal link], repo [removed: internal link]. Public: https://github.com/team-org-two/x and https://github.com/nodejs/node.');
+  assert.equal(hits.length, 2);
+});
+
 test('redact: a key inside an internal link goes with the link, as one hit', () => {
   const { text, hits } = redact('https://ci.corp.example/run?token=ghp_abcdefghijklmnopqrstuvwx', { internalHosts: ['corp.example'] });
   assert.equal(text, '[removed: internal link]');
