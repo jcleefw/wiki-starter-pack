@@ -58,17 +58,3 @@ test('options that clash in rules.on are refused, a fine set passes', () => {
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['A'] } }));
   assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
 });
-
-test('people.md tracked in a public wiki is refused, in a private wiki it passes', () => {
-  const root = repo('work');
-  fs.mkdirSync(path.join(root, 'rules'));
-  fs.writeFileSync(path.join(root, 'rules', 'redaction.md'), '# R\n\n| Option | Builds on | Rules out | Rule |\n|---|---|---|---|\n| `WIKI_PUBLIC` | | | p |\n| `WIKI_PRIVATE` | | | q |\n');
-  fs.writeFileSync(path.join(root, 'people.md'), '| Name | Also known as | Organization | Role |\n|---|---|---|---|\n');
-  sh(root, ['add', 'people.md']);
-  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['WIKI_PRIVATE'] } }));
-  assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
-  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['WIKI_PUBLIC'] } }));
-  const found = guardFindings({ root, branch: 'work' });
-  assert.deepEqual(found.map((f) => f.code), ['PEOPLE_PUBLIC']);
-  assert.match(found[0].message, /git rm --cached people\.md.*\.agents\/people\.local\.md/);
-});

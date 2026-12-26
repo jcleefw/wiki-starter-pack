@@ -1,11 +1,11 @@
-// Tests for the people file: reading it, where it lives, and the public wiki check.
+// Tests for the people file: reading it, and refusing when it is missing.
 //   node --test scripts/test/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { parsePeople, readPeople, peoplePath, PEOPLE_SHARED, PEOPLE_LOCAL } from '../people.mjs';
+import { parsePeople, readPeople, PEOPLE_FILE } from '../people.mjs';
 
 const TABLE = '# People\n\n| Name | Also known as | Organization | Role |\n|---|---|---|---|\n| Jane Doe | Jane, JD | Example Co | support lead |\n| Bo Li | | Vendor Ltd | vendor engineer |\n';
 
@@ -31,16 +31,11 @@ test('parse: refuses a file with no table, and a row with no name or role', () =
   assert.throws(() => parsePeople('| Name | Also known as | Organization | Role |\n|---|---|---|---|\n| Jane | | Co | |\n'), /line 3: every row needs a Name and a Role/);
 });
 
-test('path: a public wiki keeps the file local, a private wiki shares it', () => {
-  assert.equal(peoplePath(new Set(['WIKI_PUBLIC'])), PEOPLE_LOCAL);
-  assert.equal(peoplePath(new Set(['WIKI_PRIVATE'])), PEOPLE_SHARED);
-});
-
-test('read: null while PEOPLE_FILE is off, the file while on, and a refusal when it is missing', () => {
-  assert.equal(readPeople(wiki(['WIKI_PUBLIC'], { [PEOPLE_LOCAL]: TABLE })), null);
-  const r = readPeople(wiki(['WIKI_PUBLIC', 'PEOPLE_FILE'], { [PEOPLE_LOCAL]: TABLE }));
-  assert.equal(r.path, PEOPLE_LOCAL);
+test('read: null while PEOPLE_FILE is off, people.md while on in any wiki, and a refusal when it is missing', () => {
+  assert.equal(readPeople(wiki(['WIKI_PRIVATE'], { [PEOPLE_FILE]: TABLE })), null);
+  const r = readPeople(wiki(['WIKI_PUBLIC', 'PEOPLE_FILE'], { [PEOPLE_FILE]: TABLE }));
+  assert.equal(r.path, PEOPLE_FILE);
   assert.equal(r.people.length, 2);
-  assert.equal(readPeople(wiki(['WIKI_PRIVATE', 'PEOPLE_FILE'], { [PEOPLE_SHARED]: TABLE })).path, PEOPLE_SHARED);
-  assert.throws(() => readPeople(wiki(['WIKI_PUBLIC', 'PEOPLE_FILE'], { [PEOPLE_SHARED]: TABLE })), /PEOPLE_FILE is on, but \.agents\/people\.local\.md is missing/);
+  assert.equal(readPeople(wiki(['WIKI_PRIVATE', 'PEOPLE_FILE'], { [PEOPLE_FILE]: TABLE })).path, PEOPLE_FILE);
+  assert.throws(() => readPeople(wiki(['WIKI_PRIVATE', 'PEOPLE_FILE'])), /PEOPLE_FILE is on, but people\.md is missing/);
 });

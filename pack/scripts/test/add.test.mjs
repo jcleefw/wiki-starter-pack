@@ -267,7 +267,7 @@ test('start prints the rules with only the picked options', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /Redaction rules for this wiki/);
   assert.match(r.stdout, /\{#REDACT_CONTACT\}/);
-  assert.match(r.stdout, /name with their role.*\{#WIKI_PUBLIC\}/);
+  assert.match(r.stdout, /Keep people's names.*\{#WIKI_PUBLIC\}/);
   assert.match(r.stdout, /\{#REDACT_INTERNAL_LINK\}/);
   assert.match(r.stdout, /\{#REDACT_CUSTOMER_IDS\}/);
   assert.doesNotMatch(r.stdout, /WIKI_PRIVATE|KEEP_WORK_EMAILS|REDACT_CHAT_NOISE/);
@@ -325,9 +325,9 @@ function optionWiki(on, redaction) {
 
 test('settings: a host list counts only while its option is on', () => {
   const lists = { workEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] };
-  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE'], lists).root), { keepEmailDomains: [], internalHosts: [], people: [] });
+  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE'], lists).root), { keepEmailDomains: [], internalHosts: [] });
   assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE', 'KEEP_WORK_EMAILS', 'REDACT_INTERNAL_LINK'], lists).root),
-    { keepEmailDomains: ['team.example.com'], internalHosts: ['corp.example'], people: [] });
+    { keepEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] });
 });
 
 test('settings: KEEP_WORK_EMAILS with no work domains is refused', () => {
@@ -344,57 +344,12 @@ test('start and finish: a kept work email passes the gate, an internal link is r
   assert.deepEqual(addFinish({ root, source: rel, verdict: 'clean' }), { committed: rel });
 });
 
-// ---------- The people file swaps names in a public wiki ----------
-
-const JANE = [{ name: 'Jane Doe', aliases: ['Jane', 'JD'], organization: 'Example Co', role: 'support lead' }];
-
-test('redact: a listed name or alias becomes its role, longest name first', () => {
-  const { text, hits } = redact('Ask Jane Doe, then JD. Janet is not Jane\'s twin.', { people: JANE });
-  assert.equal(text, 'Ask the support lead, then the support lead. Janet is not the support lead\'s twin.');
-  assert.deepEqual(hits.map((h) => h.kind), ['name', 'name', 'name']);
-});
-
-test('redact: a role at the start of a line, a list item, a table cell or a sentence starts with a capital', () => {
-  const text = 'Jane said yes.\n- Jane will ship.\n| Jane | owner |\n1. Jane\nDone. Jane agreed: Jane too.';
-  assert.equal(redact(text, { people: JANE }).text,
-    'The support lead said yes.\n- The support lead will ship.\n| The support lead | owner |\n1. The support lead\nDone. The support lead agreed: the support lead too.');
-});
-
-test('redact: a bare possessive after a name ending in s becomes the role\'s, and a closing quote stays', () => {
-  const JAMES = [{ name: 'James', aliases: [], organization: 'Example Co', role: 'tester' }, ...JANE];
-  assert.equal(redact('James\' work and James’ notes. She said \'Jane\' twice.', { people: JAMES }).text,
-    'The tester\'s work and the tester’s notes. She said \'the support lead\' twice.');
-});
-
-test('redact: a name inside an email goes with the email', () => {
-  assert.equal(redact('Mail jane@example.com', { people: JANE }).text, 'Mail [removed: email]');
-});
+// ---------- The people file ----------
 
 const PEOPLE_TABLE = '| Name | Also known as | Organization | Role |\n|---|---|---|---|\n| Jane Doe | Jane | Example Co | support lead |\n';
 
-test('settings: names are swapped only in a public wiki with PEOPLE_FILE on', () => {
-  const pub = optionWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS', 'PEOPLE_FILE'], {});
-  fs.mkdirSync(path.join(pub.root, '.agents'));
-  fs.writeFileSync(path.join(pub.root, '.agents', 'people.local.md'), PEOPLE_TABLE);
-  assert.equal(redactionSettings(pub.root).people[0].role, 'support lead');
-  const priv = optionWiki(['WIKI_PRIVATE', 'PEOPLE_FILE'], {});
-  fs.writeFileSync(path.join(priv.root, 'people.md'), PEOPLE_TABLE);
-  assert.deepEqual(redactionSettings(priv.root).people, []);
-});
-
-test('finish clean: refuses a source that still holds a listed name', () => {
-  const { root, write } = optionWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS', 'PEOPLE_FILE'], {});
-  fs.mkdirSync(path.join(root, '.agents'));
-  fs.writeFileSync(path.join(root, '.agents', 'people.local.md'), PEOPLE_TABLE);
-  const { path: rel, hits } = addStart({ root, file: write('notes.md', 'Jane owns it.\n'), knowledgeArea: 'demo', now: NOW });
-  assert.deepEqual(hits.map((h) => h.kind), ['name']);
-  assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /The support lead owns it\./);
-  fs.appendFileSync(path.join(root, rel), 'Jane Doe agreed.\n');
-  assert.throws(() => addFinish({ root, source: rel, verdict: 'clean' }), /still has name on line/);
-});
-
-test('start prints the people file after the rules, and refuses when it is missing', () => {
-  const { root, write, run } = cliWiki(['WIKI_PRIVATE', 'PEOPLE_FILE']);
+test('start prints the people file after the rules, refuses when it is missing, and keeps names', () => {
+  const { root, write, run } = cliWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS', 'PEOPLE_FILE']);
   const missing = run(write('notes.md', '# Notes\n'));
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /PEOPLE_FILE is on, but people\.md is missing/);

@@ -67,7 +67,7 @@ Some rules are a team's choice. A rules file lists them in an Options table, and
 
 ## Keep a people file
 
-A people file says who is who, so the add step can write a role in place of a name. It is optional: turn on `PEOPLE_FILE` in `rules.on`, then write one table.
+A people file says who is who. It is optional: turn on `PEOPLE_FILE` in `rules.on`, then write one table in `people.md` and commit it.
 
 ```markdown
 | Name | Also known as | Organization | Role |
@@ -75,13 +75,8 @@ A people file says who is who, so the add step can write a role in place of a na
 | Jane Doe | Jane, JD | Example Co | support lead |
 ```
 
-| Wiki | File | Committed |
-|---|---|---|
-| `WIKI_PRIVATE` | `people.md` | Yes. Names stay in sources, and the file tells readers who is who. |
-| `WIKI_PUBLIC` | `.agents/people.local.md` | No. The add step swaps each listed name and alias for "the support lead". |
-
-- The guard refuses a commit that tracks `people.md` in a public wiki.
-- When the add step meets someone the file does not list, it reports the line. A builder adds the person.
+- Names stay in every wiki, public or private, so the file reveals nothing the sources do not.
+- When the add step meets someone the file does not list, it names them. A builder adds the person.
 
 ## Track open work
 

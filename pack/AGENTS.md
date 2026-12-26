@@ -20,7 +20,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
 | `.agents/` | Skills and agents. Today: the `add` skill and the `wiki-redaction-agent`. |
 | `.agents/profile.local.env` | This user's role, private and never committed |
-| `people.md` or `.agents/people.local.md` | Optional, with the `PEOPLE_FILE` option: who is who, so a name can become a role. A public wiki keeps it local. |
+| `people.md` | Optional, with the `PEOPLE_FILE` option: who is who, with each person's other names, organization and role |
 
 - The user may say "area" for a knowledge area. When it is unclear which they mean, ask.
 - Add a knowledge area with `node scripts/knowledge-area.mjs new <name>`.

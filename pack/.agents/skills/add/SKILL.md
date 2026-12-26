@@ -35,7 +35,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 - **Held:** the held path and the reason. Say what the user can do next:
   - edit the original and run add again, or
   - leave it out, and delete the held copy.
-- **Not in the people file:** when the agent's report lists lines, pass them on, and say a builder adds those people to the people file.
+- **Not in the people file:** when the agent's report names people, pass them on, and say a builder adds them to `people.md`.
 - **New internal hosts:** when the `wiki-redaction-agent`'s report names any, list them, and say a builder adds them to `redaction.internalHosts` in `wiki.config.json`.
 
 ## Never
