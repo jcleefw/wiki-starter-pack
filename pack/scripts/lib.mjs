@@ -40,7 +40,15 @@ export function knowledgeAreaDir(root, name) {
 export const DEFAULT_CONFIG = Object.freeze({
   timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
   subjectKind: 'subject',
+  // Host lists for the redaction options KEEP_WORK_EMAILS and REDACT_INTERNAL_LINK. A list does nothing while its option is off.
+  redaction: Object.freeze({ workEmailDomains: Object.freeze([]), internalHosts: Object.freeze([]) }),
 });
+
+// A host name such as "example.com": lower case labels joined by dots, with no scheme or path.
+const HOST_NAME = /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/;
+// An internal host may carry a path, such as "github.com/example-org", when the host itself is public.
+const HOST_PATH = /^[^/]+(\/[A-Za-z0-9._~-]+)+$/;
+const isInternalHost = (h) => typeof h === 'string' && HOST_NAME.test(h.split('/')[0]) && (!h.includes('/') || HOST_PATH.test(h));
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
@@ -63,6 +71,13 @@ export function configProblems(config) {
   if (typeof format !== 'string' || !format.trim()) problems.push('timestamps.format must be a non-empty string');
   else problems.push(...formatProblems(format).map((p) => `timestamps.format: ${p}`));
   if (typeof config.subjectKind !== 'string' || !config.subjectKind.trim()) problems.push('subjectKind must be a non-empty string');
+  for (const key of ['workEmailDomains', 'internalHosts']) {
+    const list = config.redaction?.[key];
+    if (!Array.isArray(list)) problems.push(`redaction.${key} must be a list of host names`);
+    else if (key === 'internalHosts') {
+      for (const h of list) if (!isInternalHost(h)) problems.push(`redaction.${key}: "${h}" is not a host such as example.com, or a host and path such as github.com/example-org`);
+    } else for (const h of list) if (typeof h !== 'string' || !HOST_NAME.test(h)) problems.push(`redaction.${key}: "${h}" is not a host name such as example.com`);
+  }
   return problems;
 }
 
@@ -82,6 +97,7 @@ export function loadConfig(root = DEFAULT_ROOT) {
   const config = {
     timestamps: { ...DEFAULT_CONFIG.timestamps, ...(isPlainObject(raw.timestamps) ? raw.timestamps : {}) },
     subjectKind: raw.subjectKind ?? DEFAULT_CONFIG.subjectKind,
+    redaction: { ...DEFAULT_CONFIG.redaction, ...(isPlainObject(raw.redaction) ? raw.redaction : {}) },
   };
   const problems = configProblems(config);
   if (problems.length) throw new Error(`${CONFIG_FILE}: ${problems.join(', ')}`);

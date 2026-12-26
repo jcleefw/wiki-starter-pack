@@ -7,12 +7,15 @@
 // It refuses:
 //   BRANCH_MAIN     a commit on main or master. Changes reach main by pull request.
 //   READER_COMMIT   any commit while USER_TYPE in the profile is reader. A missing profile does not refuse.
+//   RULES_OPTIONS   rules.on in wiki.config.json turns on options that clash, misses one an option builds on,
+//                   or names an option no rules file offers. See scripts/rules.mjs.
 // `git commit --no-verify` skips it: a builder's escape, never a routine step.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_ROOT, git } from './lib.mjs';
 import { readProfile } from './profile.mjs';
+import { rulesProblems } from './rules.mjs';
 
 export const HOOKS_DIR = '.githooks';
 export const MAIN_BRANCHES = ['main', 'master'];
@@ -26,6 +29,7 @@ export function guardFindings({ root = DEFAULT_ROOT, branch }) {
   if (readProfile(root).USER_TYPE === 'reader') {
     out.push({ code: 'READER_COMMIT', message: 'a reader commits nothing: keep the change local, or ask a maintainer' });
   }
+  for (const message of rulesProblems(root)) out.push({ code: 'RULES_OPTIONS', message });
   return out;
 }
 

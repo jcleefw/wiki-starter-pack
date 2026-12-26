@@ -48,3 +48,13 @@ test('install turns the hooks on, and the hint stays quiet after', () => {
 test('an unknown command is refused', () => {
   assert.equal(quiet(() => main(['nope'])), 2);
 });
+
+test('options that clash in rules.on are refused, a fine set passes', () => {
+  const root = repo('work');
+  fs.mkdirSync(path.join(root, 'rules'));
+  fs.writeFileSync(path.join(root, 'rules', 'dates.md'), '# Dates\n\n| Option | Builds on | Rules out | Rule |\n|---|---|---|---|\n| `A` | | `B` | a |\n| `B` | | | b |\n');
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['A', 'B'] } }));
+  assert.deepEqual(guardFindings({ root, branch: 'work' }).map((f) => f.code), ['RULES_OPTIONS']);
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ rules: { on: ['A'] } }));
+  assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
+});
