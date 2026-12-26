@@ -60,7 +60,7 @@ Some rules are a team's choice. A rules file lists them in an Options table, and
 "rules": { "on": ["WIKI_PRIVATE", "DATE_STATUS"] }
 ```
 
-- **Required before the first add:** `WIKI_PRIVATE` or `WIKI_PUBLIC`, from [rules/redaction.md](rules/redaction.md).
+- **Who reads the wiki:** a wiki is private, so `WIKI_PRIVATE` is on from the start. For a wiki anyone may read, a builder swaps it for `WIKI_PUBLIC`, from [rules/redaction.md](rules/redaction.md). Names stay either way: a public wiki removes every contact detail, work ones too.
 - **Required before the first ingest:** `DATE_STATUS` or `DATE_DIARY`, from [rules/dates.md](rules/dates.md).
 - **Host lists:** `KEEP_WORK_EMAILS` reads `redaction.workEmailDomains`, and `REDACT_INTERNAL_LINK` reads `redaction.internalHosts`. Each list is host names, such as `example.com`, and covers their subdomains. An internal host may carry a path, such as `github.com/example-org`, when the host itself is public.
 - The guard refuses a commit where options clash, or where an option is on without the one it builds on.

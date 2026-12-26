@@ -27,14 +27,14 @@ These keep the wiki safe to share, so every wiki keeps them.
 
 ## Options
 
-Who reads the wiki decides how people are named, so a builder picks one in `rules.on` in `wiki.config.json` before the first add. The other options are a team's choice. Two of them read a host list from `redaction` in `wiki.config.json`.
+Who reads the wiki decides which contact details stay. A wiki starts private. A builder makes it public in `rules.on` in `wiki.config.json`. The other options are a team's choice. Two of them read a host list from `redaction` in `wiki.config.json`.
 
 Pick one: `WIKI_PRIVATE`, `WIKI_PUBLIC`
 
 | Option | Builds on | Rules out | Rule |
 |---|---|---|---|
 | `WIKI_PRIVATE` | | `WIKI_PUBLIC` | Only the team reads the wiki. Keep a person's name where it is tied to a decision, an owner, a commitment or a question. |
-| `WIKI_PUBLIC` | `REDACT_INTERNAL_LINK`, `REDACT_CUSTOMER_IDS` | `WIKI_PRIVATE` | Anyone may read the wiki. Keep people's names: a public reader needs to know who wrote, said or decided what. |
+| `WIKI_PUBLIC` | `REDACT_INTERNAL_LINK`, `REDACT_CUSTOMER_IDS` | `WIKI_PRIVATE` | Anyone may read the wiki. Keep people's names: a public reader needs to know who wrote, said or decided what. Remove every contact detail of a person, work ones too. |
 | `KEEP_WORK_EMAILS` | `WIKI_PRIVATE` | | The wiki is a directory, so a person's work email stays. Pass 1 keeps an email at the domains in `redaction.workEmailDomains`. Remove a personal email at any other domain. |
 | `REDACT_INTERNAL_LINK` | | | Remove a link an outsider cannot open without the team's login, such as a ticket, a team wiki page or a shared drive file. Pass 1 removes links to the entries in `redaction.internalHosts`: a host, or a host and path such as `github.com/example-org` when the host itself is public. For each other internal host or path you find, name it in your report, never the full link, so a builder can add it to the list. When you cannot tell whether a link is internal, hold the source. |
 | `REDACT_CUSTOMER_IDS` | | | Remove an identifier that points to one customer, such as an account number, a device serial or a site ID. Judge it by what it points to, not by its format. Keep an ID for a product, a model or a test. A knowledge area's `decisions.md` may list the ID formats its sources use. |
