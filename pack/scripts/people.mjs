@@ -39,3 +39,20 @@ export function readPeople(root = DEFAULT_ROOT) {
   const text = fs.readFileSync(file, 'utf8');
   return { path: PEOPLE_FILE, text, people: parsePeople(text) };
 }
+
+// For the commit guard (PEOPLE_CONTACT): people.md is committed without redaction, so it must hold no
+// contact. Nothing in it needs an @ or a long number, so the check is wider than pass 1: any email,
+// and any run of 8 or more digits, with a single space, dash, dot or bracket between them. Names the line,
+// never the value. A wiki with no people.md has nothing to check.
+const EMAIL_IN = /[^\s@|]+@[^\s@|]+\.[A-Za-z]{2,}/;
+const LONG_NUMBER = /\d(?:[\s.()-]?\d){7,}/;
+export function peopleContactProblems(root = DEFAULT_ROOT) {
+  const file = path.join(root, PEOPLE_FILE);
+  if (!fs.existsSync(file)) return [];
+  const problems = [];
+  fs.readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
+    if (EMAIL_IN.test(line)) problems.push(`${PEOPLE_FILE} line ${i + 1} holds an email: remove it, the file lists names and roles only`);
+    else if (LONG_NUMBER.test(line)) problems.push(`${PEOPLE_FILE} line ${i + 1} holds a long number, such as a phone: remove it, the file lists names and roles only`);
+  });
+  return problems;
+}
