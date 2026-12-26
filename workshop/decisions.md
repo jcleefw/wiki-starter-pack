@@ -11,7 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
-| 2026-12-26 | Pack level: names stay in every wiki, public too, since a reader needs to know who wrote, said or decided what. `PEOPLE_FILE` adds a committed `people.md`, and the pack ships none. Rejected: a public wiki swapping names for roles from a git-ignored people file. |
+| 2026-12-26 | Pack level: a wiki starts private (`WIKI_PRIVATE` on). Names stay in a public wiki too, since a reader needs to know who said or decided what: it removes only contact details. `PEOPLE_FILE` adds a committed `people.md`, and the pack ships none. Rejected: a public wiki swapping names for roles. |
 | 2026-12-26 | Workshop level: a builder may keep an unredacted source in the git-ignored `.agents/cache/`, so a test run doesn't fetch it again. Nothing in it is ever committed. Reason: refetching costs time and tokens. Rejected: a cache outside the repo, in `../wiki-tests/cache/`. |
 | 2026-12-26 | Pack level: `REDACT_INTERNAL_LINK` removes a link an outsider cannot open without the team's login, and `REDACT_CUSTOMER_IDS` removes an ID judged by what it points to. `WIKI_PUBLIC` builds on both, and `KEEP_WORK_EMAILS` on `WIKI_PRIVATE`. Pass 1 reads host lists from `redaction` in the config. Reason: a format cannot tell whose an ID or link is. |
 | 2026-12-26 | Pack level: the Remove rules in `rules/redaction.md` run in every wiki, private ones too. Options add rules, choose who reads the wiki (`WIKI_PRIVATE` or `WIKI_PUBLIC`), or keep work emails for a directory wiki (`KEEP_WORK_EMAILS`). Reason: every fact must be safe to share. Rejected: lighter redaction for a private wiki. |
