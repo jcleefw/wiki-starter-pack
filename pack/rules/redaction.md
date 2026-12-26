@@ -49,7 +49,7 @@ A removed value becomes `[removed: <kind>]`. The kind is a few lowercase words, 
 
 A source is held when redaction cannot make it fit for the wiki. A held source moves to its knowledge area's Git-ignored `held/` folder, with the reason in `held/HELD.md`.
 
-- **Sensitive as a whole:** the source is about a private matter, such as a complaint or a person's pay. {#HOLD_SENSITIVE}
+- **Sensitive as a whole:** the source is mostly about a detail `REDACT_PRIVATE` removes. {#HOLD_SENSITIVE}
 - **Nothing left:** after redaction the source says nothing useful. {#HOLD_EMPTY}
 - **Unsure:** the agent cannot tell whether a detail is private. The reason says what it is unsure about, never the value. {#HOLD_UNSURE}
 
