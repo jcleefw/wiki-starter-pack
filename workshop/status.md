@@ -34,7 +34,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 |---|---|
 | The `wiki-redaction-agent` writes a role in lower case at a sentence start. Pass 1 now capitalizes the roles it swaps in, but the agent's own swaps are untested. | Builder |
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| People file test run: write a local `.agents/people.local.md` in the test wiki with the roles the user gives, turn on `PEOPLE_FILE` (the people file option), and rerun both cached pages. The `wiki-redaction-agent` then reports only unlisted people. | Builder |
+| Watch the Haiku `wiki-redaction-agent` on options: in the people file run it once kept customer device serials, saying `REDACT_CUSTOMER_IDS` (remove customer IDs) was off when the printed rules had it on. The printout now says each listed option is on, and one run after that removed them. Failed if a later run skips a printed option again. | Builder |
+| The people file in the test wiki was drafted by a Haiku agent from the cached pages. Its roles are guesses the user has not checked, so the role wording on those pages is untested. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | The pack's status trim, as an option. Waits for the review of the extension shape in To discuss. | Builder |
