@@ -77,7 +77,7 @@ A people file says who is who. It is optional: turn on `PEOPLE_FILE` in `rules.o
 
 - Names stay in every wiki, public or private, so the file reveals nothing the sources do not.
 - When the add step meets someone the file does not list, it names them. A builder adds the person.
-- The file holds no contacts. The guard refuses a commit where `people.md` holds an email or a run of 8 or more digits, such as a phone.
+- The file holds no contacts. The guard refuses a commit where `people.md` holds an email or a run of 5 or more digits, such as a phone or an ID.
 
 ## Track open work
 

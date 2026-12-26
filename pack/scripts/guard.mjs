@@ -9,7 +9,7 @@
 //   READER_COMMIT   any commit while USER_TYPE in the profile is reader. A missing profile does not refuse.
 //   RULES_OPTIONS   rules.on in wiki.config.json turns on options that clash, misses one an option builds on,
 //                   or names an option no rules file offers. See scripts/rules.mjs.
-//   PEOPLE_CONTACT  people.md holds an email or a run of 8 or more digits, such as a phone. See scripts/people.mjs.
+//   PEOPLE_CONTACT  people.md holds an email or a run of 5 or more digits, such as a phone or an ID. See scripts/people.mjs.
 // `git commit --no-verify` skips it: a builder's escape, never a routine step.
 import fs from 'node:fs';
 import path from 'node:path';
