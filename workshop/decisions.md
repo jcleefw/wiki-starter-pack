@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-27 | Pack level: a format a script can match is removed by pass 1, not left to the agent's judgement. Pass 1 removes Australian mobiles and landlines as well as international numbers. Rejected: removing any long number in a source, which would take dates and readings. |
 | 2026-12-27 | Pack level: the guard check `PEOPLE_CONTACT` refuses a commit where `people.md` holds an email or a run of 5 or more digits, such as a phone or a staff, client or personal ID. Reason: the file is committed without redaction, and nothing in it needs either. |
 | 2026-12-26 | Pack level: a public support email stays because pass 1 keeps role mailboxes such as `support@` at any domain. Rejected: a `redaction.publicContacts` list that the user confirms address by address, a question per add for a rare case. |
 | 2026-12-26 | Pack level: a wiki starts private (`WIKI_PRIVATE` on). Names stay in a public wiki too, since a reader needs to know who said or decided what: it removes only contact details. `PEOPLE_FILE` adds a committed `people.md`, and the pack ships none. Rejected: a public wiki swapping names for roles. |
