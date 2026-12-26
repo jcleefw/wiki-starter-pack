@@ -55,6 +55,12 @@ test('redact: known formats become placeholders', () => {
   ]);
 });
 
+test('redact: an Australian mobile or landline becomes a phone, and other numbers stay', () => {
+  const text = 'Call 0400 123 456, 0412-345-678, 0400123456, (03) 9123 4567 or 02 9123 4567.\nOn 2026-12-27 at 82%, firmware 2.1.04, build 20261227, site 1234 5678.';
+  assert.equal(redact(text).text,
+    'Call [removed: phone], [removed: phone], [removed: phone], [removed: phone] or [removed: phone].\nOn 2026-12-27 at 82%, firmware 2.1.04, build 20261227, site 1234 5678.');
+});
+
 test('redact: a private key block becomes one placeholder', () => {
   const text = 'before\n-----BEGIN RSA PRIVATE KEY-----\nMIIE\nabcd\n-----END RSA PRIVATE KEY-----\nafter';
   assert.equal(redact(text).text, 'before\n[removed: private key]\nafter');
@@ -267,7 +273,7 @@ test('start prints the rules with only the picked options', () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /Redaction rules for this wiki/);
   assert.match(r.stdout, /\{#REDACT_CONTACT\}/);
-  assert.match(r.stdout, /name with their role.*\{#WIKI_PUBLIC\}/);
+  assert.match(r.stdout, /Keep people's names.*\{#WIKI_PUBLIC\}/);
   assert.match(r.stdout, /\{#REDACT_INTERNAL_LINK\}/);
   assert.match(r.stdout, /\{#REDACT_CUSTOMER_IDS\}/);
   assert.doesNotMatch(r.stdout, /WIKI_PRIVATE|KEEP_WORK_EMAILS|REDACT_CHAT_NOISE/);
@@ -342,4 +348,20 @@ test('start and finish: a kept work email passes the gate, an internal link is r
   assert.deepEqual(hits.map((h) => h.kind), ['internal link']);
   assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /Ask ana@team\.example\.com\. Ticket: \[removed: internal link\]/);
   assert.deepEqual(addFinish({ root, source: rel, verdict: 'clean' }), { committed: rel });
+});
+
+// ---------- The people file ----------
+
+const PEOPLE_TABLE = '| Name | Also known as | Organization | Role |\n|---|---|---|---|\n| Jane Doe | Jane | Example Co | support lead |\n';
+
+test('start prints the people file after the rules, refuses when it is missing, and keeps names', () => {
+  const { root, write, run } = cliWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS', 'PEOPLE_FILE']);
+  const missing = run(write('notes.md', '# Notes\n'));
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /PEOPLE_FILE is on, but people\.md is missing/);
+  fs.writeFileSync(path.join(root, 'people.md'), PEOPLE_TABLE);
+  const r = run(write('notes.md', 'Jane owns it.\n'));
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /----- People file: people\.md -----\n\| Name \|/);
+  assert.match(fs.readFileSync(path.join(root, 'knowledge-areas', 'demo', 'sources', 'notes.md'), 'utf8'), /Jane owns it/);
 });

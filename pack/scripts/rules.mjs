@@ -93,7 +93,11 @@ function parseRules(text, on) {
     }
     i--;
     options.push(...rows);
-    for (const o of rows) if (on.has(o.id)) out.push(`- ${o.rule} {#${o.id}}`);
+    // The text around a table reads as a menu for the builder. This line tells the agent that
+    // every option printed is on: a Haiku run once skipped an option it took for a choice.
+    const picked = rows.filter((o) => on.has(o.id));
+    if (picked.length) out.push('This wiki turned on each option that follows. Follow every one.');
+    for (const o of picked) out.push(`- ${o.rule} {#${o.id}}`);
   }
   return { text: out.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd() + '\n', options, groups };
 }
