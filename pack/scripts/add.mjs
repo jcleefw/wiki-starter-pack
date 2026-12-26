@@ -26,6 +26,7 @@ import { spawnSync } from 'node:child_process';
 import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, fail, git, knowledgeAreaDir } from './lib.mjs';
 import { KEEP_FILE } from './knowledge-area.mjs';
 import { printRules, readConfig, optionsOn } from './rules.mjs';
+import { readPeople } from './people.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -54,6 +55,7 @@ const atHost = (host, list) => list.some((h) => host === h || host.endsWith(`.${
 // The settings the redaction options give pass 1, read from wiki.config.json.
 //   keepEmailDomains: KEEP_WORK_EMAILS keeps an email at these domains.
 //   internalHosts: REDACT_INTERNAL_LINK removes a link to these hosts, or to these host paths.
+//   people: PEOPLE_FILE in a public wiki swaps each listed name and alias for its role.
 // A list counts only while its option is on.
 export function redactionSettings(root = DEFAULT_ROOT) {
   const { redaction } = loadConfig(root);
@@ -62,8 +64,22 @@ export function redactionSettings(root = DEFAULT_ROOT) {
   return {
     keepEmailDomains: on.has('KEEP_WORK_EMAILS') ? redaction.workEmailDomains : [],
     internalHosts: on.has('REDACT_INTERNAL_LINK') ? redaction.internalHosts : [],
+    people: on.has('WIKI_PUBLIC') ? readPeople(root)?.people ?? [] : [],
   };
 }
+
+// Every listed name and alias, longest first, so "Jane Doe" is swapped before "Jane".
+// A name inside a word or an email address is left alone.
+function nameSwap(people) {
+  const roles = new Map();
+  for (const p of people) for (const n of [p.name, ...p.aliases]) if (!roles.has(n)) roles.set(n, p.role);
+  const names = [...roles.keys()].sort((a, b) => b.length - a.length).map(escapeRe);
+  return { re: new RegExp(`(?<![\\p{L}\\p{N}_@.])(?:${names.join('|')})(?![\\p{L}\\p{N}_@])`, 'gu'), roles };
+}
+
+// A role at the start of a line, a list item, a table cell or a sentence starts with a capital.
+const START = /(?:^|[.!?]\s+|^\s*(?:[-*+>#|]+\s*|\d+[.)]\s*)+)$/;
+const roleText = (role, before) => (START.test(before) ? `The ${role}` : `the ${role}`);
 
 // A link to an internal host, with or without its scheme, up to the next space or closing mark.
 // A plain host also covers its subdomains. A host with a path, such as "github.com/example-org",
@@ -85,7 +101,8 @@ function internalLinkRe(hosts) {
 // earlier patterns ran, so it matches the redacted copy. The one exception: in a file with
 // two private keys, the second key's line is counted before the first key shrank.
 // An internal link goes first and whole, so a key inside it is removed with it.
-export function redact(text, { keepEmailDomains = [], internalHosts = [] } = {}) {
+// Listed names go last, after emails, so a name inside an address is removed with the address.
+export function redact(text, { keepEmailDomains = [], internalHosts = [], people = [] } = {}) {
   const patterns = [
     ...(internalHosts.length ? [{ kind: 'internal link', re: internalLinkRe(internalHosts) }] : []),
     ...PATTERNS.map((p) => (p.kind === 'email' && keepEmailDomains.length ? { ...p, keep: (m) => atHost(m.split('@')[1].toLowerCase(), keepEmailDomains) } : p)),
@@ -98,6 +115,14 @@ export function redact(text, { keepEmailDomains = [], internalHosts = [] } = {})
       const offset = rest.find((x) => typeof x === 'number');
       hits.push({ kind, line: lineOf(out, offset) });
       return placeholder(kind);
+    });
+  }
+  if (people.length) {
+    const { re, roles } = nameSwap(people);
+    out = out.replace(re, (match, offset, whole) => {
+      hits.push({ kind: 'name', line: lineOf(whole, offset) });
+      const before = whole.slice(whole.lastIndexOf('\n', offset - 1) + 1, offset);
+      return roleText(roles.get(match), before);
     });
   }
   return { text: out, hits: hits.sort((a, b) => a.line - b.line) };
@@ -281,12 +306,14 @@ function main() {
     if (cmd === 'start') {
       // The rules first: a wiki that has not picked its options copies nothing.
       const rules = printRules({ root, topic: 'redaction' });
+      const people = readPeople(root);
       const r = addStart({ root, file: target, knowledgeArea: opts.knowledgeArea, origin: opts.origin, replace: opts.replace, name: opts.name });
       console.log(`Copied to ${r.path}${r.added ? `, fields in ${r.added}` : ''}`);
-      if (r.hits.length) for (const h of r.hits) console.log(`  removed ${h.kind} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
+      if (r.hits.length) for (const h of r.hits) console.log(`  ${h.kind === 'name' ? 'swapped name for role' : `removed ${h.kind}`} ${h.in ? `in the ${h.in}` : `on line ${h.line}`}`);
       else console.log('  no known formats found');
       console.log(`Next: the wiki-redaction-agent reads ${r.path} and follows the rules that follow, then run add finish with its verdict.`);
       console.log(`\n----- Redaction rules for this wiki -----\n${rules}`);
+      if (people) console.log(`----- People file: ${people.path} -----\n${people.text.trimEnd()}`);
     } else if (cmd === 'finish') {
       const r = addFinish({ root, source: target, verdict: opts.verdict, reason: opts.reason });
       console.log(r.committed ? `Committed ${r.committed}` : `Held at ${r.held}: not committed. A person decides what happens to it.`);

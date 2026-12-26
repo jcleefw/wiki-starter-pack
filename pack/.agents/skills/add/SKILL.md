@@ -21,6 +21,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
    - **Name exists:** pick a clear new name yourself and run start again with `--name <new name>`. If the user says the file is a new version of the one there, ask before you use `--replace`.
    - **Binary file:** tell the user binary files are not supported yet. Stop.
    - **Nothing picked:** start names the options to pick from, such as `WIKI_PRIVATE` or `WIKI_PUBLIC`. Picking one is a setup change: tell the user a builder adds it to `rules.on` in `wiki.config.json`. Stop.
+   - **People file missing:** `PEOPLE_FILE` is on and start names the missing file. Writing it is a setup change: tell the user a builder writes it. Stop.
    - **Anything else:** show the message. Stop.
 4. Give the `wiki-redaction-agent` the source path, the pattern hits and the redaction rules, all as start printed them.
 5. Run `node scripts/add.mjs finish <path> --verdict <verdict>`. For a hold, add `--reason "<reason>"` from the agent's report.
@@ -34,6 +35,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 - **Held:** the held path and the reason. Say what the user can do next:
   - edit the original and run add again, or
   - leave it out, and delete the held copy.
+- **Not in the people file:** when the agent's report lists lines, pass them on, and say a builder adds those people to the people file.
 - **New internal hosts:** when the `wiki-redaction-agent`'s report names any, list them, and say a builder adds them to `redaction.internalHosts` in `wiki.config.json`.
 
 ## Never

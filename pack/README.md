@@ -65,6 +65,24 @@ Some rules are a team's choice. A rules file lists them in an Options table, and
 - **Host lists:** `KEEP_WORK_EMAILS` reads `redaction.workEmailDomains`, and `REDACT_INTERNAL_LINK` reads `redaction.internalHosts`. Each list is host names, such as `example.com`, and covers their subdomains. An internal host may carry a path, such as `github.com/example-org`, when the host itself is public.
 - The guard refuses a commit where options clash, or where an option is on without the one it builds on.
 
+## Keep a people file
+
+A people file says who is who, so the add step can write a role in place of a name. It is optional: turn on `PEOPLE_FILE` in `rules.on`, then write one table.
+
+```markdown
+| Name | Also known as | Organization | Role |
+|---|---|---|---|
+| Jane Doe | Jane, JD | Example Co | support lead |
+```
+
+| Wiki | File | Committed |
+|---|---|---|
+| `WIKI_PRIVATE` | `people.md` | Yes. Names stay in sources, and the file tells readers who is who. |
+| `WIKI_PUBLIC` | `.agents/people.local.md` | No. The add step swaps each listed name and alias for "the support lead". |
+
+- The guard refuses a commit that tracks `people.md` in a public wiki.
+- When the add step meets someone the file does not list, it reports the line. A builder adds the person.
+
 ## Track open work
 
 `status.md` lists the work that is still open, in three tables: To discuss, Loose ends and Next. It holds no finished work and no Now section.

@@ -8,7 +8,7 @@ The add script runs the first pass, and an agent runs the second.
 
 | Pass | Who | Finds |
 |---|---|---|
-| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, and not emails at `redaction.workEmailDomains`. |
+| 1 | `scripts/add.mjs` patterns | Known formats: keys, tokens, passwords in URLs, emails, phone numbers. With options on, links to the hosts in `redaction.internalHosts`, not emails at `redaction.workEmailDomains`, and in a public wiki the names in the people file, which become roles. |
 | 2 | `wiki-redaction-agent` | What a pattern cannot see: a detail that is private because of what it is about |
 
 ## Remove
@@ -38,6 +38,7 @@ Pick one: `WIKI_PRIVATE`, `WIKI_PUBLIC`
 | `KEEP_WORK_EMAILS` | `WIKI_PRIVATE` | | The wiki is a directory, so a person's work email stays. Pass 1 keeps an email at the domains in `redaction.workEmailDomains`. Remove a personal email at any other domain. |
 | `REDACT_INTERNAL_LINK` | | | Remove a link an outsider cannot open without the team's login, such as a ticket, a team wiki page or a shared drive file. Pass 1 removes links to the entries in `redaction.internalHosts`: a host, or a host and path such as `github.com/example-org` when the host itself is public. For each other internal host or path you find, name it in your report, never the full link, so a builder can add it to the list. When you cannot tell whether a link is internal, hold the source. |
 | `REDACT_CUSTOMER_IDS` | | | Remove an identifier that points to one customer, such as an account number, a device serial or a site ID. Judge it by what it points to, not by its format. Keep an ID for a product, a model or a test. A knowledge area's `decisions.md` may list the ID formats its sources use. |
+| `PEOPLE_FILE` | | | A people file lists each person's name, other names, organization and role: `people.md` in a private wiki, the git-ignored `.agents/people.local.md` in a public one. `add start` prints it. In a public wiki, pass 1 has swapped each listed name for its role. Give anyone else a role from the source, and report their lines, never their names, so a builder can add them. In a private wiki, names stay. |
 | `REDACT_CHAT_NOISE` | | | In a chat source, remove jokes and banter. Keep facts, decisions, questions, owners, dates and test results. |
 
 ## Placeholder
