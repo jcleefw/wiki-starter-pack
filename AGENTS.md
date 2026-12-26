@@ -19,7 +19,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | `working-styles/<user>/` | One user's working style: how agents write and work. Only `default/` is committed: any other is git-ignored. |
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
-- **No client content in this repo.** It is public. Test runs on a client's sources stay local, outside this repo. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.
+- **No client content is ever committed.** The repo is public. Test runs on a client's sources stay local, outside this repo. A builder may keep a private cache of an unredacted source in `.agents/cache/`, which Git ignores. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.
 - **Your role and name live in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for each while it is missing. Pasted chat times follow the pasting machine's zone. To change one, run `node scripts/profile.mjs set <KEY> <value>`. The guard refuses a commit that names your `USER_NAME`. Story: [private-profile](learnings/private-profile.md). {#PRIVATE_PROFILE}
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
@@ -52,6 +52,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **Every rule has one name.** A rule with a check is named by the code its check prints. A rule with no check gets a name as a tag at the end of its line, such as `{#RULE_NAME}`. Story: [rule-names](learnings/rule-names.md). {#RULE_ID_TAG}
 - **Never commit on `main`.** Branch first (`git switch -c <name>`). The pre-commit guard refuses a commit there. Work reaches `main` by a small pull request, one part at a time, and its author never merges it. A branch is rebased on `origin/main` before work. `--no-verify` skips the guard. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
+- **`status.md` holds no git state.** Unpushed commits, open pull requests and what a PR description still says show in git and on the host: they are not rows. {#NO_GIT_STATE_ROWS}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
 - **Put only what runs by default in the root `scripts/`.** An optional part lives with its owner: a personal one in the user's working style, a repo-wide one in `extensions/<name>/`. Story: [default-checks-stay-apart](learnings/default-checks-stay-apart.md). {#DEFAULT_CHECKS_APART}
 

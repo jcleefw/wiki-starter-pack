@@ -5,7 +5,7 @@ description: "Add one source file to a knowledge area: copy it in, redact it, th
 
 # /add
 
-Brings one text file into a knowledge area's `sources/`. The script does the copying, the patterns and the commit. The redaction checker agent does the reading. Run every command from the wiki root.
+Brings one text file into a knowledge area's `sources/`. The script does the copying, the patterns and the commit. The `wiki-redaction-agent` does the reading. Run every command from the wiki root.
 
 ## Input
 
@@ -20,8 +20,9 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 3. If start refuses, handle it and stop or retry:
    - **Name exists:** pick a clear new name yourself and run start again with `--name <new name>`. If the user says the file is a new version of the one there, ask before you use `--replace`.
    - **Binary file:** tell the user binary files are not supported yet. Stop.
+   - **Nothing picked:** start names the options to pick from, such as `WIKI_PRIVATE` or `WIKI_PUBLIC`. Picking one is a setup change: tell the user a builder adds it to `rules.on` in `wiki.config.json`. Stop.
    - **Anything else:** show the message. Stop.
-4. Give the redaction checker the source path and the pattern hits that start printed.
+4. Give the `wiki-redaction-agent` the source path, the pattern hits and the redaction rules, all as start printed them.
 5. Run `node scripts/add.mjs finish <path> --verdict <verdict>`. For a hold, add `--reason "<reason>"` from the agent's report.
 6. If finish refuses a clean verdict because a pattern still matches, run start again on the original with `--replace`, then repeat from step 4.
    - If finish refuses a hold because a file with that name is already held, tell the user. The held file waits for a person first. To hold this one too, run start again with `--name <new name>`.
@@ -33,6 +34,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
 - **Held:** the held path and the reason. Say what the user can do next:
   - edit the original and run add again, or
   - leave it out, and delete the held copy.
+- **New internal hosts:** when the `wiki-redaction-agent`'s report names any, list them, and say a builder adds them to `redaction.internalHosts` in `wiki.config.json`.
 
 ## Never
 
