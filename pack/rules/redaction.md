@@ -22,7 +22,7 @@ These keep the wiki safe to share, so every wiki keeps them.
 
 ## Keep
 
-- **Organizations and products:** company and product names, public URLs and public support contacts. {#KEEP_ORGS}
+- **Organizations and products:** company and product names, public URLs and public support contacts. Pass 1 keeps an email at a role mailbox, such as `support@`, `help@` or `info@`, at any domain. {#KEEP_ORGS}
 - **Facts:** dates, numbers, settings and test results that are not secrets. {#KEEP_FACTS}
 
 ## Options
