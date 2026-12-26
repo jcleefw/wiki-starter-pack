@@ -36,6 +36,7 @@ Brings one text file into a knowledge area's `sources/`. The script does the cop
   - edit the original and run add again, or
   - leave it out, and delete the held copy.
 - **Not in the people file:** when the agent's report names people, pass them on, and say a builder adds them to `people.md`.
+- **Maybe a public contact:** when the agent's report lists lines, ask the user whether each removed email is a public support contact. The source is already committed with it removed. On a yes, a builder adds the exact address to `redaction.publicContacts` in `wiki.config.json`, then you run add again on the original with `--replace`.
 - **New internal hosts:** when the `wiki-redaction-agent`'s report names any, list them, and say a builder adds them to `redaction.internalHosts` in `wiki.config.json`.
 
 ## Never

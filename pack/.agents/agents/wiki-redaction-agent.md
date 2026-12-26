@@ -34,7 +34,7 @@ Removed:
 Verdict: clean
 ```
 
-For a hold, add one line: `Reason: <why, without the value>`. When `REDACT_INTERNAL_LINK` is on and you removed a link to a host that pass 1 did not know, add one line: `New internal hosts: <host or host/path>, ...`. Name the host, or the host and the path that makes it private (such as `github.com/example-org`), never the full link. When `PEOPLE_FILE` is on and the source names someone the people file does not list, add one line: `Not in the people file: <name>, ...`.
+For a hold, add one line: `Reason: <why, without the value>`. When `REDACT_INTERNAL_LINK` is on and you removed a link to a host that pass 1 did not know, add one line: `New internal hosts: <host or host/path>, ...`. Name the host, or the host and the path that makes it private (such as `github.com/example-org`), never the full link. When `PEOPLE_FILE` is on and the source names someone the people file does not list, add one line: `Not in the people file: <name>, ...`. When a removed email looks like a public support contact, add one line: `Maybe a public contact: line <n>, ...`.
 
 ## Never
 

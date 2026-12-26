@@ -289,6 +289,12 @@ test('redact: KEEP_WORK_EMAILS keeps an email at a work domain or its subdomain,
   assert.equal(hits.length, 2);
 });
 
+test('redact: an exact address in publicContacts stays, other addresses at its domain go', () => {
+  const { text, hits } = redact('Help: support@vendor.example, staff: jo@vendor.example', { publicContacts: ['Support@Vendor.example'] });
+  assert.equal(text, 'Help: support@vendor.example, staff: [removed: email]');
+  assert.equal(hits.length, 1);
+});
+
 test('redact: REDACT_INTERNAL_LINK removes a link to an internal host, with or without its scheme', () => {
   const text = [
     'See https://team.atlassian.example/browse/OPS-12 and wiki.corp.example/pages/42.',
@@ -325,9 +331,14 @@ function optionWiki(on, redaction) {
 
 test('settings: a host list counts only while its option is on', () => {
   const lists = { workEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] };
-  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE'], lists).root), { keepEmailDomains: [], internalHosts: [] });
+  assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE'], lists).root), { keepEmailDomains: [], internalHosts: [], publicContacts: [] });
   assert.deepEqual(redactionSettings(optionWiki(['WIKI_PRIVATE', 'KEEP_WORK_EMAILS', 'REDACT_INTERNAL_LINK'], lists).root),
-    { keepEmailDomains: ['team.example.com'], internalHosts: ['corp.example'] });
+    { keepEmailDomains: ['team.example.com'], internalHosts: ['corp.example'], publicContacts: [] });
+});
+
+test('settings: publicContacts counts in any wiki, with no option', () => {
+  const pub = optionWiki(['WIKI_PUBLIC', 'REDACT_INTERNAL_LINK', 'REDACT_CUSTOMER_IDS'], { publicContacts: ['support@vendor.example'] });
+  assert.deepEqual(redactionSettings(pub.root).publicContacts, ['support@vendor.example']);
 });
 
 test('settings: KEEP_WORK_EMAILS with no work domains is refused', () => {
