@@ -32,9 +32,9 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| The `wiki-redaction-agent` guesses roles from the source under `WIKI_PUBLIC` (anyone may read the wiki): the people file row fixes that. Its name swaps also leave sentences that start in lower case. | Builder |
+| The `wiki-redaction-agent` writes a role in lower case at a sentence start. Pass 1 now capitalizes the roles it swaps in, but the agent's own swaps are untested. | Builder |
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| People file, being built on `pack-rule-options` (handoff 2026-12-26). Design shown to the user: option `PEOPLE_FILE`, a table Name / Also known as / Organization / Role. Private wiki: `people.md`, committed. Public wiki: `.agents/people.local.md`, git-ignored, and a guard check `PEOPLE_PUBLIC` refuses a tracked `people.md`. New `scripts/people.mjs` reads it. `add start` prints it, and refuses when the option is on and the file is missing. The agent reports unlisted people by line, never by name. Open question, ask first: does pass 1 swap listed names for roles in a public wiki (suggested, with a capital at a sentence start), or the agent only? Then: tests, rules row, README, agent and skill, update decision row 2026-12-22 that says the file ships off, and a test run on both cached pages. | Builder |
+| People file test run: write a local `.agents/people.local.md` in the test wiki with the roles the user gives, turn on `PEOPLE_FILE` (the people file option), and rerun both cached pages. The `wiki-redaction-agent` then reports only unlisted people. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
 | The pack's status trim, as an option. Waits for the review of the extension shape in To discuss. | Builder |
