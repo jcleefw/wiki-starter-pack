@@ -360,6 +360,12 @@ test('redact: a role at the start of a line, a list item, a table cell or a sent
     'The support lead said yes.\n- The support lead will ship.\n| The support lead | owner |\n1. The support lead\nDone. The support lead agreed: the support lead too.');
 });
 
+test('redact: a bare possessive after a name ending in s becomes the role\'s, and a closing quote stays', () => {
+  const JAMES = [{ name: 'James', aliases: [], organization: 'Example Co', role: 'tester' }, ...JANE];
+  assert.equal(redact('James\' work and James’ notes. She said \'Jane\' twice.', { people: JAMES }).text,
+    'The tester\'s work and the tester’s notes. She said \'the support lead\' twice.');
+});
+
 test('redact: a name inside an email goes with the email', () => {
   assert.equal(redact('Mail jane@example.com', { people: JANE }).text, 'Mail [removed: email]');
 });

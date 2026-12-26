@@ -4,7 +4,8 @@
 //   node scripts/add.mjs start <file> --knowledge-area <name> [--origin <where it came from>] [--replace | --name <new name>]
 //     Copies a text file into knowledge-areas/<name>/sources/ and replaces known private
 //     formats with [removed: <kind>]. Two options change this pass: KEEP_WORK_EMAILS keeps an email
-//     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts. A Markdown file gets its fields in front matter.
+//     at redaction.workEmailDomains, and REDACT_INTERNAL_LINK removes a link to redaction.internalHosts.
+//     In a public wiki, PEOPLE_FILE swaps each name in .agents/people.local.md for its role. A Markdown file gets its fields in front matter.
 //     Any other text file gets a row in sources/ADDED.md. Nothing is committed yet.
 //     It prints the redaction rules with only the options this wiki turned on, and refuses before
 //     copying when a required option is not picked yet.
@@ -74,7 +75,8 @@ function nameSwap(people) {
   const roles = new Map();
   for (const p of people) for (const n of [p.name, ...p.aliases]) if (!roles.has(n)) roles.set(n, p.role);
   const names = [...roles.keys()].sort((a, b) => b.length - a.length).map(escapeRe);
-  return { re: new RegExp(`(?<![\\p{L}\\p{N}_@.])(?:${names.join('|')})(?![\\p{L}\\p{N}_@])`, 'gu'), roles };
+  // The group catches a bare apostrophe after the name, as in "James' work".
+  return { re: new RegExp(`(?<![\\p{L}\\p{N}_@.])(${names.join('|')})(?![\\p{L}\\p{N}_@])(['’](?![\\p{L}\\p{N}]))?`, 'gu'), roles };
 }
 
 // A role at the start of a line, a list item, a table cell or a sentence starts with a capital.
@@ -119,10 +121,13 @@ export function redact(text, { keepEmailDomains = [], internalHosts = [], people
   }
   if (people.length) {
     const { re, roles } = nameSwap(people);
-    out = out.replace(re, (match, offset, whole) => {
+    out = out.replace(re, (match, name, mark = '', offset, whole) => {
       hits.push({ kind: 'name', line: lineOf(whole, offset) });
       const before = whole.slice(whole.lastIndexOf('\n', offset - 1) + 1, offset);
-      return roleText(roles.get(match), before);
+      // After a name ending in s, a bare apostrophe is a possessive, and the role takes "'s".
+      // After any other name, it is a closing quote and stays as it is.
+      const possessive = mark && /s$/i.test(name) ? `${mark}s` : mark;
+      return roleText(roles.get(name), before) + possessive;
     });
   }
   return { text: out, hits: hits.sort((a, b) => a.line - b.line) };
