@@ -71,3 +71,16 @@ test('people.md with an email or a long run of digits is refused, by line and ne
   assert.match(found[1].message, /people\.md line 4 holds a long number/);
   assert.doesNotMatch(found.map((f) => f.message).join('\n'), /jane@|0400|9123/);
 });
+
+import { guardWarnings } from '../guard.mjs';
+
+test('a finished-looking status line is a warning and never refuses, a missing status.md adds none', () => {
+  const root = repo('work');
+  assert.deepEqual(guardWarnings({ root }), []);
+  fs.writeFileSync(path.join(root, 'status.md'), '# Status\n\n| Step |\n|---|\n| The parser is built and merged. |\n| Open work. |\n');
+  const w = guardWarnings({ root });
+  assert.deepEqual(w.map((x) => x.code), ['STATUS_TRIM']);
+  assert.match(w[0].message, /^status\.md:5 /);
+  assert.deepEqual(guardFindings({ root, branch: 'work' }), []);
+  assert.equal(quiet(() => main(['--root', root])), 0);
+});

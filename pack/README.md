@@ -95,7 +95,7 @@ A people file says who is who. It is optional: turn on `PEOPLE_FILE` in `rules.o
 2. Make your change and commit it.
 3. Open a pull request.
 
-The guard refuses a commit on `main`, and every commit for a reader. Its message names the problem. Never skip it with `--no-verify`.
+The guard refuses a commit on `main`, and every commit for a reader. Its message names the problem. Never skip it with `--no-verify`. It also prints a warning, never a refusal, for each line of `status.md` that looks finished or names something with no meaning on the line.
 
 ## Run the tests
 

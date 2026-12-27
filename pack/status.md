@@ -15,7 +15,7 @@ Open work only. This page answers one question: what needs attention next? Repla
 - **Who edits it:** a maintainer or a builder, in the same pull request that changes the work. A reader edits nothing.
 - **What goes in:** work that is still open. Finished work does not stay here. A decision goes in the knowledge area's `decisions.md`, and the history stays in Git.
 - **What stays out:** work that already has a ticket in the team's tracker stays on the ticket. Counts also stay out ("twelve pages"), because they go stale. Link to the list instead.
-- **No Now section.** What is happening at the moment is not a status. Put it in Next while it is open, and remove it when it is done.
+- **No Now section.** What is happening at the moment is not a status. Put it in Next while it is open, and remove it when it ends.
 - **A row the user removes stays removed.** The agent never adds it back.
 
 ## To discuss
@@ -36,7 +36,7 @@ Small items with no home yet, such as a fix to make when someone asks, or a pull
 
 ## Next
 
-Open work, in the order to do it. Each row is one step with one owner. Remove a row when the step is done.
+Open work, in the order to do it. Each row is one step with one owner. Remove a row when the step ends.
 
 | Step | Owner |
 |---|---|

@@ -10,6 +10,8 @@
 //   RULES_OPTIONS   rules.on in wiki.config.json turns on options that clash, misses one an option builds on,
 //                   or names an option no rules file offers. See scripts/rules.mjs.
 //   PEOPLE_CONTACT  people.md holds an email or a run of 5 or more digits, such as a phone or an ID. See scripts/people.mjs.
+// It also prints a WARN line, never a refusal, for each line of status.md that looks finished (STATUS_TRIM)
+// or names something with no meaning on the line (STATUS_LABEL). See scripts/status-trim.mjs.
 // `git commit --no-verify` skips it: a builder's escape, never a routine step.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,6 +20,7 @@ import { DEFAULT_ROOT, git } from './lib.mjs';
 import { readProfile } from './profile.mjs';
 import { rulesProblems } from './rules.mjs';
 import { peopleContactProblems } from './people.mjs';
+import { statusTrim, statusLabels } from './status-trim.mjs';
 
 export const HOOKS_DIR = '.githooks';
 export const MAIN_BRANCHES = ['main', 'master'];
@@ -33,6 +36,16 @@ export function guardFindings({ root = DEFAULT_ROOT, branch }) {
   }
   for (const message of rulesProblems(root)) out.push({ code: 'RULES_OPTIONS', message });
   for (const message of peopleContactProblems(root)) out.push({ code: 'PEOPLE_CONTACT', message });
+  return out;
+}
+
+// Warnings never refuse a commit. A wiki with no status.md gets none.
+export function guardWarnings({ root = DEFAULT_ROOT } = {}) {
+  const out = [];
+  try {
+    for (const f of statusTrim(root)) out.push({ code: 'STATUS_TRIM', message: `${f.file}:${f.line} ${f.reason}: ${f.text.slice(0, 80)}` });
+    for (const f of statusLabels(root)) out.push({ code: 'STATUS_LABEL', message: `${f.file}:${f.line} ${f.reason}: ${f.text.slice(0, 80)}` });
+  } catch { /* no status.md */ }
   return out;
 }
 
@@ -67,6 +80,7 @@ export function main(argv) {
       console.error('usage: guard.mjs [install | hint] [--root <wiki>]');
       return 2;
     }
+    for (const w of guardWarnings({ root })) console.error(`WARN ${w.code}  ${w.message}`);
     const findings = guardFindings({ root, branch: currentBranch(root) });
     for (const f of findings) console.error(`${f.code}  ${f.message}`);
     if (findings.length) console.error('guard: commit refused.');
