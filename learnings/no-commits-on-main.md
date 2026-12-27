@@ -39,3 +39,5 @@ Each case alone leads to the same rule.
 - Branch before the first commit.
 - Keep the check in a script that works with or without host protection.
 - Treat a skipped local check as a breach of the rule, not a way round it.
+- Rebase the branch on `origin/main` before work.
+- The pre-commit guard refuses a commit on `main`. `--no-verify` skips it, which is the skipped check above.
