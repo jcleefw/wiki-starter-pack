@@ -41,6 +41,7 @@ test('status labels: a label with its meaning, or a link, is not flagged', () =>
 
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { statusTrim, statusLabels } from '../status-trim.mjs';
 
@@ -48,5 +49,12 @@ test('status-trim: the status.md template raises no flag, so a new wiki starts q
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
   assert.ok(fs.existsSync(path.join(root, 'status.md')));
   assert.deepEqual(statusTrim(root), []);
+  assert.deepEqual(statusLabels(root), []);
+});
+
+test('status-trim: only table rows are checked, prose and front matter are not', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'strim-'));
+  fs.writeFileSync(path.join(root, 'status.md'), '---\nupdated: YYYY-MM-DD\n---\n\nRemove a row when the step is done.\n\n| Step | Owner |\n|---|---|\n| The parser is built and merged. | Builder |\n');
+  assert.deepEqual(statusTrim(root).map((f) => f.line), [9]);
   assert.deepEqual(statusLabels(root), []);
 });

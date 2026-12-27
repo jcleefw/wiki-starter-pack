@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Flags lines in status.md that look finished or point at scratch files, so a builder or an agent can judge them.
+// Flags table rows in status.md that look finished or point at scratch files, so a builder or an agent can judge them.
 //   status-trim.mjs [<file>]    Prints "line  reason  text". Always exits 0: a flag is a candidate, not an error.
 // A regex cannot tell "built, still watching" from "built, finished". A person or an agent decides.
+// Only table rows count: open work lives in the tables, and the guidance, the front matter and any prose around them are not rows.
 // The guard prints the same flags as a WARN on every commit. It never blocks.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import { DEFAULT_ROOT } from './lib.mjs';
 const readText = (file) => fs.readFileSync(file, 'utf8');
 
 export const STATUS_FILE = 'status.md';
+const isRow = (line) => line.trimStart().startsWith('|');
 
 const DONE = /\b(done|built|committed|applied|rewritten|merged|closed|fixed)\b/i;
 const NOT_DONE = /\b(?:not|never|no)\s+(?:yet\s+)?(?:built|done|committed|applied|rewritten|merged|closed|fixed)\b|\bnot yet\b/gi;
@@ -38,7 +40,6 @@ export function labelsIn(line) {
   }
   for (const m of line.matchAll(ISSUE)) out.push(`bare ${m[0]}: say what it is`);
   for (const m of line.matchAll(CODE_NAME)) {
-    if (m[0] === 'YYYY-MM-DD') continue; // the date placeholder in the template's front matter
     if (!EXPLAINED(line.slice(m.index + m[0].length))) out.push(`${m[0]} has no meaning on the line`);
   }
   return out;
@@ -47,6 +48,7 @@ export function labelsIn(line) {
 export function statusLabels(root = DEFAULT_ROOT, file = STATUS_FILE) {
   const flags = [];
   readText(path.join(root, file)).split('\n').forEach((line, i) => {
+    if (!isRow(line)) return;
     for (const reason of labelsIn(line)) flags.push({ file, line: i + 1, reason, text: line.trim() });
   });
   return flags;
@@ -55,6 +57,7 @@ export function statusLabels(root = DEFAULT_ROOT, file = STATUS_FILE) {
 export function statusTrim(root = DEFAULT_ROOT, file = STATUS_FILE) {
   const flags = [];
   readText(path.join(root, file)).split('\n').forEach((line, i) => {
+    if (!isRow(line)) return;
     const reasons = flagsIn(line);
     if (reasons.length) flags.push({ file, line: i + 1, reason: reasons.join(', '), text: line.trim() });
   });
