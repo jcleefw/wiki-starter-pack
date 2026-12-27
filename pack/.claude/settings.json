@@ -12,6 +12,11 @@
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/profile.mjs\" hook --root \"$CLAUDE_PROJECT_DIR\"" }
         ]
+      },
+      {
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/extensions/context-size/context-size.mjs\"" }
+        ]
       }
     ]
   }

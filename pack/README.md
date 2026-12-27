@@ -79,6 +79,16 @@ A people file says who is who. It is optional: turn on `PEOPLE_FILE` in `rules.o
 - When the add step meets someone the file does not list, it names them. A builder adds the person.
 - The file holds no contacts. The guard refuses a commit where `people.md` holds an email or a run of 5 or more digits, such as a phone or an ID.
 
+## Watch the context size
+
+The context-size hook is optional. It prints the agent's context size on every prompt, and warns the agent to wrap up before compaction. A builder turns it on by adding `CONTEXT_SIZE` to `rules.on`. The warning cites [rules/context.md](rules/context.md).
+
+- **Sizes:** the first warning comes at `contextSize.warnAt` tokens and one more at every `contextSize.step`. They are 180000 and 30000, which suit a window of about 200K. For a model with a smaller window, set smaller numbers, such as 24000 and 4000 for a 32K window.
+- **Override:** the environment variables `CONTEXT_WARN_TOKENS` and `CONTEXT_STEP_TOKENS` beat the config, for one machine.
+- **Break point:** a message that starts with "go" also reminds the agent to write the handoff into `status.md` before the work.
+- **Claude Code only:** the hook reads Claude Code's transcript. In another harness it prints nothing.
+- **Report:** `node extensions/context-size/context-size.mjs --report` lists the warnings an agent ignored.
+
 ## Track open work
 
 `status.md` lists the work that is still open, in three tables: To discuss, Loose ends and Next. It holds no finished work and no Now section.
@@ -100,5 +110,5 @@ The guard refuses a commit on `main`, and every commit for a reader. Its message
 ## Run the tests
 
 ```sh
-node --test scripts/test/
+node --test scripts/test/ extensions/context-size/test/
 ```

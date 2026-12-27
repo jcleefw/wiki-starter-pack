@@ -2,5 +2,6 @@
   "timestamps": { "format": "YYYY-MM-DD HH:mm" },
   "subjectKind": "subject",
   "rules": { "on": ["WIKI_PRIVATE"] },
-  "redaction": { "workEmailDomains": [], "internalHosts": [] }
+  "redaction": { "workEmailDomains": [], "internalHosts": [] },
+  "contextSize": { "warnAt": 180000, "step": 30000 }
 }
