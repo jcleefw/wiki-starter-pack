@@ -35,8 +35,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | Find out how the blocklist came about: why `.agents/blocklist.local.txt` was added on 2026-12-19 (commits `ec1982c`, `a114803`, `d731eef`) and why it holds no words. Needs a session analysis of that day. Then decide whether the pack's guard needs one too. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
-| Decision trim: flag long, overlapping and dead-path rows in `decisions.md`, and the `decision-trim` skill. Not carried over from `restructure`, so nothing warns as the file grows. Watch until it lands. | Builder |
-| The pack's status trim, as an option. Waits for the review of the extension shape in To discuss. | Builder |
+| Port the status trim warning into the pack's guard, with its test. The `status-trim` skill stays out of the pack for now. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. Waits for the review of the extension shape in To discuss. | Builder |
 | A time zone question at start-up, with a `TIMEZONE` profile answer. `add` uses the machine's zone until then. Needed in the pack too. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |

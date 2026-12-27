@@ -60,3 +60,18 @@ test('guard: a skipped USER_NAME blocks nothing, not even the word "skipped"', (
   fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n- This step was skipped.\n');
   assert.deepEqual(guard({ root: dir, files: ['workshop/status.md'] }).errors, []);
 });
+
+test('guard: a finished-looking status line is a warning, and never blocks', () => {
+  const dir = repo('work');
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n| Step |\n|---|\n| The parser is built and merged. |\n| Open work. |\n');
+  const { errors, warnings } = guard({ root: dir, files: ['workshop/status.md'] });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings.map((w) => w.code), ['STATUS_TRIM']);
+  assert.match(warnings[0].file, /workshop\/status\.md:5$/);
+  assert.equal(main(['--root', dir]), 0);
+});
+
+test('guard: no status.md means no warnings', () => {
+  const dir = repo('work');
+  assert.deepEqual(guard({ root: dir, files: [] }).warnings, []);
+});

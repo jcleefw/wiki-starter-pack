@@ -4,6 +4,7 @@
 //   node scripts/guard.mjs install    point this clone's Git hooks at .githooks/
 // Options: --root <workspace>
 // It refuses a commit on main, a staged file whose path or text holds a private word, and a story out of step with its rule (story-check.mjs).
+// It also prints a WARN line, never a block, for each line of workshop/status.md that looks finished or unexplained (STATUS_TRIM, STATUS_LABEL).
 // The check reads the files on disk. Stage the whole file, or the check may see a different version.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +12,7 @@ import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { readProfile } from './profile.mjs';
 import { storyCheck, STORY_DIR, RULE_FILES } from './story-check.mjs';
+import { statusTrim, statusLabels } from '../workshop/scripts/status-trim.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -68,7 +70,13 @@ export function guard({ root = DEFAULT_ROOT, files } = {}) {
   const errors = blocklistHits(root, staged);
   // The story check reads the whole set, so it runs only when a story or a rule file is staged.
   if (staged.some((f) => f.startsWith(`${STORY_DIR}/`) || RULE_FILES.includes(f))) errors.push(...storyCheck(root));
-  return { errors, checked: staged.length };
+  // Warnings print but never block the commit. A status.md that is missing adds none.
+  const warnings = [];
+  try {
+    for (const f of statusTrim(root)) warnings.push({ code: 'STATUS_TRIM', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
+    for (const f of statusLabels(root)) warnings.push({ code: 'STATUS_LABEL', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
+  } catch { /* no status.md here */ }
+  return { errors, warnings, checked: staged.length };
 }
 
 export function install(root = DEFAULT_ROOT) {
@@ -98,7 +106,8 @@ export function main(argv) {
     console.error(`Make a branch and commit again: git switch -c <name>. Then open a pull request.`);
     return 1;
   }
-  const { errors } = guard({ root });
+  const { errors, warnings } = guard({ root });
+  for (const w of warnings) console.error(`WARN ${w.code} ${w.file}  ${w.msg}`);
   if (!errors.length) return 0;
   for (const e of errors) console.error(`ERROR ${e.code} ${e.line ? `${e.file}:${e.line}` : e.file}  ${e.msg}`);
   console.error(`\nCommit blocked: ${errors.length} error(s) in the staged files. Fix them, stage again, then commit.`);
