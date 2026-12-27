@@ -55,7 +55,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
 - **`status.md` holds no git state.** Unpushed commits, open pull requests and what a PR description still says show in git and on the host: they are not rows. {#NO_GIT_STATE_ROWS}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, and give the role with it. The role comes from `USER_TYPE` in the profile. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
-- **Put only what runs by default in the root `scripts/`.** An optional part lives with its owner: a personal one in the user's working style, a repo-wide one in `extensions/<name>/`. Story: [default-checks-stay-apart](learnings/default-checks-stay-apart.md). {#DEFAULT_CHECKS_APART}
+- **Put only what runs by default in the root `scripts/`.** An optional part lives with its owner: a personal one in the user's working style, a repo-wide one in `extensions/<name>/`, and one the pack ships in `pack/extensions/<name>/`. Story: [default-checks-stay-apart](learnings/default-checks-stay-apart.md). {#DEFAULT_CHECKS_APART}
 
 ## Design
 
