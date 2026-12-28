@@ -18,6 +18,8 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `scripts/` | The commit guard, the profile script, the add script, the rules printer and the people file reader, with tests |
 | `rules/redaction.md` | What the add step removes from a source and what it keeps |
 | `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
+| `rules/context.md` | What to do when the context-size hook warns. Applies only with the `CONTEXT_SIZE` option on. |
+| `extensions/` | Optional parts a builder turns on. Today: `context-size/`, a prompt hook that warns before compaction. |
 | `.agents/` | Skills and agents. Today: the `add` skill and the `wiki-redaction-agent`. |
 | `.agents/profile.local.env` | This user's role, private and never committed |
 | `people.md` | Optional, with the `PEOPLE_FILE` option: who is who, with each person's other names, organization and role |

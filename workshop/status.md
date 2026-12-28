@@ -2,7 +2,7 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-26
+updated: 2026-12-28
 plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
 ---
 
@@ -18,7 +18,7 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 |---|---|
 | A wiki may read learnings from the public starter repo, and each pack rule names its learning. This conflicts with the `restructure` row "A wiki never fetches from the starter repo", which may narrow to fixes only. | Builder |
 | The open questions in `workshop/status.md` on `restructure`. Each returns with its part. | Builder |
-| Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. | Builder |
+| Other harnesses, essentials only: how a harness other than Claude Code turns on the guard and asks the start-up questions (the user's role and name). Today only `.claude/settings.json` does both, and others need `guard.mjs install` by hand. The context-size hook also reads only Claude Code's transcript. | Builder |
 | Ingest claim check for answer files: ingest may summarize an answer and drop a claim. A script could check that each confirmed claim lands in a page footnote or open question, with the reviewer judging meaning. Settle it in the ingest part. | Builder |
 | Branch switch watch: the hook that asks before a branch change arrived with the pack status warning pull request. Failed if an agent changes the branch without naming it first, or the hook never prompts in a live session. Check the next few sessions, then cut the row or fix the hook. | Builder |
 
