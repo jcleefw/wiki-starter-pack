@@ -21,7 +21,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `rules/context.md` | What to do when the context-size hook warns. Applies only with the `CONTEXT_SIZE` option on. |
 | `extensions/` | Optional parts a builder turns on. Today: `context-size/`, a prompt hook that warns before compaction. |
 | `.agents/` | Skills and agents. Today: the `add` skill and the `wiki-redaction-agent`. |
-| `.agents/profile.local.env` | This user's role, private and never committed |
+| `.agents/profile.local.env` | This user's role and time zone, private and never committed |
 | `people.md` | Optional, with the `PEOPLE_FILE` option: who is who, with each person's other names, organization and role |
 
 - The user may say "area" for a knowledge area. When it is unclear which they mean, ask.
@@ -42,7 +42,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 
 ## Roles
 
-The user's role is `USER_TYPE` in `.agents/profile.local.env`. A prompt hook asks for it while it is missing.
+The user's role is `USER_TYPE` and the user's time zone is `TIMEZONE`, both in `.agents/profile.local.env`. A prompt hook asks for each while it is missing. `add` stamps sources in the `TIMEZONE` zone.
 
 | Role | May change |
 |---|---|

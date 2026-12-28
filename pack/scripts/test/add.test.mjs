@@ -87,6 +87,14 @@ test('start: copies into the knowledge area, adds front matter, redacts, commits
   assert.equal(git(root, 'log', '--oneline').trim().split('\n').length, 1);
 });
 
+test('start: the time stamp uses the TIMEZONE profile answer', () => {
+  const { root, write } = makeWiki();
+  fs.mkdirSync(path.join(root, '.agents'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.agents/profile.local.env'), 'TIMEZONE=Australia/Sydney\n');
+  const r = addStart({ root, file: write('notes.md', 'Fact.\n'), knowledgeArea: 'demo', now: NOW });
+  assert.match(fs.readFileSync(path.join(root, r.path), 'utf8'), /added: "2026-03-03 10:05"/);
+});
+
 test('start: existing front matter is kept, and only missing keys are added', () => {
   const { root, write } = makeWiki();
   const file = write('spec.md', '---\ntitle: Spec\norigin: wiki export\n---\nBody\n');

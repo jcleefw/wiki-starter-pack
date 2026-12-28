@@ -11,9 +11,9 @@ Do this once, after you clone the repo.
 1. Install Node.js 20 or later and git.
 2. Turn on the commit guard: `node scripts/guard.mjs install`.
 3. Open an agent session in the repo folder.
-4. Answer the start-up question the agent asks: your role.
+4. Answer the start-up questions the agent asks: your role and your time zone.
 
-Your answer stays in `.agents/profile.local.env` on your machine. Git never sees that file. To change it later, run `node scripts/profile.mjs set USER_TYPE <role>`. A number works too: 1 reader, 2 maintainer, 3 builder.
+Your answer stays in `.agents/profile.local.env` on your machine. Git never sees that file. To change it later, run `node scripts/profile.mjs set USER_TYPE <role>` or `node scripts/profile.mjs set TIMEZONE <zone>`. A number works for the role: 1 reader, 2 maintainer, 3 builder. A zone is a name such as `Australia/Sydney`.
 
 ## Roles
 

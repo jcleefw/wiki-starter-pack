@@ -4,7 +4,7 @@
 //   node scripts/profile.mjs missing             print the keys not answered yet
 //   node scripts/profile.mjs set <KEY> <value>   check and save one answer
 //   node scripts/profile.mjs hook                for the prompt hook: the question to ask, or nothing
-// Key: USER_TYPE, the person's role. A number picks a role from the list. Other keys in the file are kept as they are.
+// Keys: USER_TYPE, the person's role (a number picks a role from the list), and TIMEZONE, the zone of the person's clock, which `add` uses for time stamps. Other keys in the file are kept as they are.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,6 +18,11 @@ export const KEYS = {
     normalize: (v) => (/^\d+$/.test(v) ? ROLES[Number(v) - 1] ?? v : v),
     check: (v) => ROLES.includes(v),
     hint: `a number: ${ROLES.map((r, i) => `${i + 1} for ${r}`).join(', ')}`,
+  },
+  // A zone name such as Australia/Sydney. Intl rejects a name it does not know.
+  TIMEZONE: {
+    check: (v) => { try { new Intl.DateTimeFormat('en', { timeZone: v }); return true; } catch { return false; } },
+    hint: `a zone name such as Australia/Sydney, the zone of the user's clock. Suggest ${Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'}, this machine's`,
   },
 };
 

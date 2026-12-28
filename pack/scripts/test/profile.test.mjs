@@ -9,10 +9,11 @@ import { missingKeys, readProfile, setAnswer, pendingQuestion, PROFILE_FILE } fr
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'profile-'));
 
-test('USER_TYPE is the only key, and saving it leaves nothing missing', () => {
+test('USER_TYPE and TIMEZONE are asked, and saving both leaves nothing missing', () => {
   const root = tmp();
-  assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE']);
+  assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE', 'TIMEZONE']);
   assert.equal(setAnswer(root, 'USER_TYPE', 'maintainer').ok, true);
+  assert.equal(setAnswer(root, 'TIMEZONE', 'Australia/Sydney').ok, true);
   assert.deepEqual(missingKeys(readProfile(root)), []);
 });
 
@@ -25,6 +26,13 @@ test('USER_TYPE takes a role or its number, and nothing else', () => {
   assert.equal(setAnswer(root, 'USER_NAME', 'Quilla').ok, false);
 });
 
+test('TIMEZONE takes a zone name and nothing else', () => {
+  const root = tmp();
+  assert.equal(setAnswer(root, 'TIMEZONE', 'Not/AZone').ok, false);
+  assert.equal(setAnswer(root, 'TIMEZONE', 'skip').ok, false);
+  assert.equal(setAnswer(root, 'TIMEZONE', 'UTC').ok, true);
+});
+
 test('a key the script does not own stays in the file', () => {
   const root = tmp();
   fs.mkdirSync(path.join(root, '.agents'));
@@ -35,5 +43,6 @@ test('a key the script does not own stays in the file', () => {
 
 test('the hook asks while the role is missing, then goes quiet', () => {
   assert.match(pendingQuestion({}), /USER_TYPE/);
-  assert.equal(pendingQuestion({ USER_TYPE: 'reader' }), '');
+  assert.match(pendingQuestion({ USER_TYPE: 'reader' }), /TIMEZONE/);
+  assert.equal(pendingQuestion({ USER_TYPE: 'reader', TIMEZONE: 'UTC' }), '');
 });

@@ -4,7 +4,7 @@
 //   profile.mjs missing              print the keys not answered yet (a "skipped" key counts as answered)
 //   profile.mjs set <KEY> <value>    validate and save one answer ("skip" saves "skipped", and USER_TYPE takes 1 to 3 for its roles)
 //   profile.mjs --root <workspace>   works with every command, for tests
-// Keys: USER_TYPE (the user's role, one of ROLES) and USER_NAME (free text), which the guard blocks in committed files.
+// Keys: USER_TYPE (the user's role, one of ROLES), USER_NAME (free text), which the guard blocks in committed files, and TIMEZONE (an IANA zone name).
 // Records name a person by role, never by name, so the profile holds the role. Each later part adds the key it needs.
 // Exit code: 0 = ok, 1 = refused, 2 = bad arguments.
 import fs from 'node:fs';
@@ -23,6 +23,11 @@ export const KEYS = {
     hint: `a number: ${ROLES.map((r, i) => `${i + 1} for ${r}`).join(', ')}`,
   },
   USER_NAME: { check: (v) => v.length > 0 && v.length < 60 && !/[\n=]/.test(v), hint: 'ask "How shall I call you?"; write the name as the user gives it' },
+  // A zone name such as Australia/Sydney. Intl rejects a name it does not know.
+  TIMEZONE: {
+    check: (v) => { try { new Intl.DateTimeFormat('en', { timeZone: v }); return true; } catch { return false; } },
+    hint: `a zone name such as Australia/Sydney, the zone of the user's clock. Suggest ${Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'}, this machine's`,
+  },
 };
 
 export function parseProfile(text) {

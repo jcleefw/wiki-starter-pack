@@ -20,7 +20,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 | `.githooks/` | The pre-commit hook, which runs `scripts/guard.mjs` |
 
 - **No client content is ever committed.** The repo is public. Test runs on a client's sources stay local, outside this repo. A builder may keep a private cache of an unredacted source in `.agents/cache/`, which Git ignores. The guard blocks any word in the private, git-ignored `.agents/blocklist.local.txt`.
-- **Your role and name live in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for each while it is missing. Pasted chat times follow the pasting machine's zone. To change one, run `node scripts/profile.mjs set <KEY> <value>`. The guard refuses a commit that names your `USER_NAME`. Story: [private-profile](learnings/private-profile.md). {#PRIVATE_PROFILE}
+- **Your role, name and time zone live in `.agents/profile.local.env`,** which Git ignores. A prompt hook asks for each while it is missing. Pasted chat times follow the pasting machine's zone. To change one, run `node scripts/profile.mjs set <KEY> <value>`. The guard refuses a commit that names your `USER_NAME`. Story: [private-profile](learnings/private-profile.md). {#PRIVATE_PROFILE}
 - **The same prompt hook turns on the guard** in a clone where it is off. Without an agent, run `node scripts/guard.mjs install` once per clone.
 
 ## Repo rules
@@ -28,7 +28,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 These hold whatever working style a user picks. They protect the records and the decisions.
 
 - **No memory outside the repo.** Never save to Claude's auto-memory (`~/.claude/.../memory/`). A rule, preference or fact goes in this repo (`AGENTS.md`, `workshop/decisions.md`, a guide or the wiki), where the user can see it and check it. {#NO_OUTSIDE_MEMORY}
-- **Correction loop: run all four steps, whatever step the user starts at.** A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
+- **Correction loop: when the user corrects me, run all four steps, whatever step they start at.** A correction comes from the user. My own slip-ups, tasks and questions are not corrections, so the loop does not run and no four lines appear. A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
   1. **Judge.** Is it new, or a repeat of a rule? Name the rule.
   2. **Fix.** Correct what was pointed at, and look for the same fault elsewhere.
   3. **Enforce.** A repeat means the prose rule did not hold: propose a check (script, lint rule or hook) and say what it looks at. A new one: write the rule where it belongs.

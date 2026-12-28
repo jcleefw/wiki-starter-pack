@@ -28,6 +28,7 @@ import { DEFAULT_ROOT, loadConfig, formatTimestamp, parseFrontMatter, toPosix, f
 import { KEEP_FILE } from './knowledge-area.mjs';
 import { printRules, readConfig, optionsOn } from './rules.mjs';
 import { readPeople } from './people.mjs';
+import { readProfile } from './profile.mjs';
 
 // ---------- Redaction patterns ----------
 
@@ -183,7 +184,7 @@ export function addStart({ root = DEFAULT_ROOT, file, knowledgeArea, origin = ''
   if (path.resolve(file) === path.resolve(target)) fail('the file is already in sources/: add it from outside the knowledge area');
   if (fs.existsSync(target) && !replace) fail(`${rel} exists: pass --replace for a new version of it, or --name <new name> for a different file`);
 
-  const zone = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  const zone = timeZone || readProfile(root).TIMEZONE || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
   const added = formatTimestamp(now, config.timestamps.format, zone);
   const settings = redactionSettings(root);
   const { text, hits } = redact(fs.readFileSync(file, 'utf8'), settings);

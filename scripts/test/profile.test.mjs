@@ -9,12 +9,14 @@ import { missingKeys, readProfile, setAnswer, PROFILE_FILE } from '../profile.mj
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'profile-'));
 
-test('USER_TYPE and USER_NAME are asked, and saving both leaves nothing missing', () => {
+test('USER_TYPE, USER_NAME and TIMEZONE are asked, and saving all leaves nothing missing', () => {
   const root = tmp();
-  assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE', 'USER_NAME']);
+  assert.deepEqual(missingKeys(readProfile(root)), ['USER_TYPE', 'USER_NAME', 'TIMEZONE']);
   assert.equal(setAnswer(root, 'USER_TYPE', 'builder').ok, true);
   assert.equal(setAnswer(root, 'USER_NAME', 'Quilla').ok, true);
   assert.equal(readProfile(root).USER_NAME, 'Quilla');
+  assert.equal(setAnswer(root, 'TIMEZONE', 'Not/AZone').ok, false);
+  assert.equal(setAnswer(root, 'TIMEZONE', 'Australia/Sydney').ok, true);
   assert.deepEqual(missingKeys(readProfile(root)), []);
 });
 
@@ -44,6 +46,7 @@ test('refuses an empty name and an unknown key, and skip counts as answered', ()
   assert.equal(setAnswer(root, 'USER_NAME', 'skip').ok, true);
   assert.equal(readProfile(root).USER_NAME, 'skipped');
   assert.equal(setAnswer(root, 'USER_TYPE', 'skip').ok, true);
+  assert.equal(setAnswer(root, 'TIMEZONE', 'skip').ok, true);
   assert.deepEqual(missingKeys(readProfile(root)), []);
 });
 
