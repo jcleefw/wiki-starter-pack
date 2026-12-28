@@ -28,7 +28,7 @@ The pack is a starting point for a team's client-project wiki, where every fact 
 These hold whatever working style a user picks. They protect the records and the decisions.
 
 - **No memory outside the repo.** Never save to Claude's auto-memory (`~/.claude/.../memory/`). A rule, preference or fact goes in this repo (`AGENTS.md`, `workshop/decisions.md`, a guide or the wiki), where the user can see it and check it. {#NO_OUTSIDE_MEMORY}
-- **Correction loop: run all four steps, whatever step the user starts at.** A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
+- **Correction loop: when the user corrects me, run all four steps, whatever step they start at.** A correction comes from the user. My own slip-ups, tasks and questions are not corrections, so the loop does not run and no four lines appear. A correction can arrive at step 1, 2, 3 or 4. Once it starts, continue to the end without being told the next step. {#CORRECTION_LOOP}
   1. **Judge.** Is it new, or a repeat of a rule? Name the rule.
   2. **Fix.** Correct what was pointed at, and look for the same fault elsewhere.
   3. **Enforce.** A repeat means the prose rule did not hold: propose a check (script, lint rule or hook) and say what it looks at. A new one: write the rule where it belongs.
