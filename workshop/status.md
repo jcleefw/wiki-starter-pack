@@ -36,7 +36,6 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Find out how the blocklist came about: why `.agents/blocklist.local.txt` was added on 2026-12-19 (commits `ec1982c`, `a114803`, `d731eef`) and why it holds no words. Needs a session analysis of that day. Then decide whether the pack's guard needs one too. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. | Builder |
-| A time zone question at start-up, with a `TIMEZONE` profile answer. `add` uses the machine's zone until then. Needed in the pack too. | Builder |
 | `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
 | The ingest loop with reviewer and footnotes. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
