@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir, formatTimestamp } from '../lib.mjs';
+import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir, formatTimestamp, parseTimestamp, isTimestamp } from '../lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lib-'));
 
@@ -66,4 +66,23 @@ test('formatTimestamp: writes a moment in a format and a time zone', () => {
   const d = new Date(Date.UTC(2026, 2, 2, 23, 5, 9));
   assert.equal(formatTimestamp(d, 'YYYY-MM-DD HH:mm', 'UTC'), '2026-03-02 23:05');
   assert.equal(formatTimestamp(d, 'YYYY-MM-DD HH:mm:ss', 'Asia/Singapore'), '2026-03-03 07:05:09');
+});
+
+test('parseTimestamp reads a time written in the format', () => {
+  assert.deepEqual(parseTimestamp('2026-03-02 10:05', 'YYYY-MM-DD HH:mm'), { year: 2026, month: 3, day: 2, hour: 10, minute: 5, second: 0 });
+  assert.deepEqual(parseTimestamp('02/03/2026', 'DD/MM/YYYY'), { year: 2026, month: 3, day: 2, hour: 0, minute: 0, second: 0 });
+});
+
+test('parseTimestamp refuses a different shape or a date that does not exist', () => {
+  for (const bad of ['2026-03-02', '2026-3-2 10:05', '2026-02-30 10:05', '2026-03-02 24:00', '2026-03-02 10:60', ' 2026-03-02 10:05', '']) {
+    assert.equal(parseTimestamp(bad, 'YYYY-MM-DD HH:mm'), null, bad);
+  }
+  assert.equal(isTimestamp('2028-02-29 00:00', 'YYYY-MM-DD HH:mm'), true);
+  assert.equal(isTimestamp('2027-02-29 00:00', 'YYYY-MM-DD HH:mm'), false);
+});
+
+test('parseTimestamp reads what formatTimestamp writes', () => {
+  const fmt = 'YYYY.MM.DD HH:mm:ss';
+  const text = formatTimestamp(new Date(Date.UTC(2026, 11, 29, 7, 8, 9)), fmt);
+  assert.deepEqual(parseTimestamp(text, fmt), { year: 2026, month: 12, day: 29, hour: 7, minute: 8, second: 9 });
 });
