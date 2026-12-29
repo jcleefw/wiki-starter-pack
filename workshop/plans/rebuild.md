@@ -35,15 +35,59 @@ These fixes served every test project unchanged, so they go into the pack with t
 
 Grouped ingest is borderline. Any backlog needs it, but the group size is not settled.
 
+## Ingest in small PRs
+
+Ingest, `check` and their helpers come from `phase-5-tests` as small pull requests, one purpose each, in this order. A helper ships with the check or command that uses it, so none is dead code. Each PR is tested with a sample ingest. Each part is read, fitted to the goal in [AGENTS.md](../../AGENTS.md) and rewritten, never copied whole.
+
+| Step | PR holds | Notes |
+|---|---|---|
+| 1 | The `check` runner, `readText`, `walk`, `PLACEHOLDER_*` and `ADDED_ROW_*` | They run on what `add` writes today. No page exists until ingest runs. Drop the header line about the violation log. |
+| 2 | `parseTimestamp`, `isTimestamp` and `TIMESTAMP_BAD` | |
+| 3 | `parseFootnotes`, `isPathTarget` and the `FOOTNOTE_*` checks | |
+| 4 | The page templates `subject`, `concept` and `how-to` | The `saved-answer` template is cut: a kept answer is a source. |
+| 5 | The page checks `FRONT_MATTER_*` and `LINK_BROKEN` | Pages exist once ingest does. |
+| 6 | `ingest.mjs`, its tests and the guard's page lock | Cut the `--answer` run. `--fix` and `ingest.groupSize` are open. It needs a time zone helper, as `add` has. |
+| 7 | `renumberFootnotes` and the `footnotes` command | |
+| 8 | `positionalPhrases`, its rule line and its story | See the following table. |
+| 9 | The `ingest` skill, the fact finder, the page writer and the reviewer | Their answer parts are cut. It needs a fresh-session run, as `add` still does. |
+
+Each of these is its own PR, placed when its turn comes:
+
+| PR | Holds | Notes |
+|---|---|---|
+| Diary extension | `DIARY_SAID` and `DIARY_DATES` | An optional extension in `pack/extensions/diary-check/`, off by default. Backs the story `update-records`. |
+| `DECISIONS_TOPICS` | The check that the Topics line and the `##` headings agree | Details later. |
+| Rule IDs | `RULE_ID_BAD`, `RULE_ID_DUP` | |
+| Map | `MAP_STALE` | A path in the pack `AGENTS.md` must exist. Skip optional and option-only paths. |
+| Held | `HELD_GROWING` and `sources.heldWarnAt` | |
+
+Left out: `DECISIONS_ORDER`, until a case shows rows in the wrong order. The written rule in `knowledge-area.mjs` does the job.
+
+### Positional phrases
+
+- The rule covers any writing: a page is read in any order, so "a later meeting" or "the previous email" means nothing on its own.
+- The check stays on meetings, sessions, calls and weeks until a test run shows another noun.
+- It ships because it is a common mistake in LLM writing, and the wiki-test cache gives a source to test it on.
+- The story holds the `nodejs/TSC` rerun cases. Its rule line and the story link are written in that PR.
+- Open: the rule's name. The phase 5 tag `DATES_ONLY_ON_DECISIONS` joins two rules, and the name of a rule with a check is the code its check prints.
+- The comment on the function is rewritten in plain words, with an example.
+
+### Open for the ingest PRs
+
+- Where `rules/writing-rules.md` goes. The agents read it first.
+- Whether `--fix` is an extension.
+- Whether grouped ingest stays core.
+- The pack's link from a rule to a story, while the pack has no `learnings/` folder. Covered by the status row about public learnings.
+
 ## Gaps from restructure
 
 What the rebuild lacks. Each returns as its own small pull request, not on the branch that sets up learnings. Paths are on `restructure`, under `working-styles/default/scripts/`.
 
 | Gap | Where it was | Notes |
 |---|---|---|
-| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | |
+| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | Left out of the pack for now. See Ingest in small PRs. |
 | Warn on a row over 350 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
-| Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records` |
+| Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records`. The pack gets it as an extension. |
 | Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
 | Flag long, overlapping or dead-path decision rows | `decisions-trim.mjs` and the `decision-trim` skill | |
 | A changed decision row takes the date of the change | Not on `restructure`. New this session. | Rule is in `AGENTS.md` with no check |
@@ -60,7 +104,6 @@ Each of these helped one kind of source and hurt or meant nothing to another.
 |---|---|---|
 | Dates only on decisions, commitments and questions | Meeting minutes | Design proposals, whose filing date is a real fact |
 | Name every person, never a pronoun | Sources full of people | Sources that name no people |
-| The check for a meeting placed by position | Meeting minutes | Every other kind |
 | A newer source settles a conflict only when it says so | A client project | A team where the latest spec wins |
 | Follow-ups at the block limit | Unwatched runs | Needs branch protection |
 | Redaction on every file | Client sources | Public sources |
@@ -111,7 +154,7 @@ The `restructure` rows return only with a verdict, so no personal preference com
 
 | Row on `restructure` | Verdict |
 |---|---|
-| `MAP_STALE` for a dead path in `AGENTS.md` | Take, with `check` |
+| `MAP_STALE` for a dead path in `AGENTS.md` | Take, as its own PR after `check` |
 | Replies take the `explain-dyslexia-friendly` shape | Cut: personal |
 | The agent never asks to push | Cut: personal |
 | The seed ships `discuss` and `proof` | Cut: personal. They stay in `working-styles/default/`. |

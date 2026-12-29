@@ -11,6 +11,8 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-29 | Pack level: the diary checks (`DIARY_SAID`, `DIARY_DATES`) are an optional extension in `pack/extensions/diary-check/`, off by default. Reason: a team may not want that style enforced. |
+| 2026-12-29 | Pack level: a page never names a meeting, or any source, by its position, such as "a later meeting". Its check ships with ingest and stays on meetings, sessions, calls and weeks until a run shows another noun. Reason: an LLM writes it as narration, and a page is read in any order. |
 | 2026-12-28 | Pack level: the context-size hook is an optional extension in `pack/extensions/context-size/`, on with the `CONTEXT_SIZE` rule option. Sizes are two token numbers: env `CONTEXT_WARN_TOKENS` and `CONTEXT_STEP_TOKENS` beat `contextSize` in the config. The workshop runs the same file with `--always` from its git-ignored settings. |
 | 2026-12-28 | Workshop level: a rule line in `AGENTS.md` holds the full instruction, its tag and its Story link. The reason, the cases and the commands live in the story. Reason: an agent follows what it loads and rarely follows a link, so the instruction stays loaded, and the story is already the record. Rejected: keeping a command such as `git switch -c` in the rule line. |
 | 2026-12-28 | Pack level: `add` comes from phase 5 as it stands: `scripts/add.mjs`, the `add` skill, `rules/redaction.md` and the `wiki-redaction-agent`, with a `held/` ignore line. The agent stays on the cheaper `haiku` model on purpose, because redaction is cheap work. The time stamp uses the `TIMEZONE` profile answer, the zone of the user's clock, and falls back to the machine's. `sources.heldWarnAt` waits for `check`, the only step that reads it. |
