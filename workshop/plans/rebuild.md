@@ -3,7 +3,7 @@ title: Rebuild main in small parts
 status: active
 owner: Builder
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-29
 decisions: workshop/decisions.md#direction
 ---
 
@@ -28,8 +28,6 @@ These fixes served every test project unchanged, so they go into the pack with t
 
 | Fix | Part | Where on `phase-5-tests` |
 |---|---|---|
-| The secret pattern skips its own placeholder, so `add` can finish | `add` | Commit `a123ab8` |
-| On a hold, the redaction checker edits nothing | `add` | Commit `334b53c` |
 | The fact finder copes with an empty `decisions.md` and no `index.md` on a first ingest | Ingest | Commit `334b53c` |
 | A footnote renumber command, and the reviewer reads only pages changed since its last verdict | Ingest | Commit `09d3a11` |
 | A check for missing footnote definitions | Ingest | Not built. A gap in the `nodejs/TSC` run notes. |
@@ -52,8 +50,6 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 | Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | Every decision row links to a story that exists | Not on `restructure`. New this session. | A script check |
-| ~~Each story's front matter has its keys, a `decided` story has a rule or a linked decision row, and the rule, the story and the index link to each other. A story with `rule: none` is skipped. An agent compares a story's `summary` with its rule.~~ | ~~Not on `restructure`. New this session.~~ | ~~A script check~~ |
-| ~~Flag finished lines and scratch paths in `status.md`~~ | ~~`status-trim.mjs` and the `status-trim` skill~~ | |
 | The rest of `restructure`: its `AGENTS.md` rules, skills and checks, compared with this branch | Not compared | Done by listing each rule with no check here |
 
 ## Becomes a learning, not a pack rule
@@ -102,19 +98,7 @@ What each pack part takes from the parts bins. A row is filled when its part sta
 
 | Item | Verdict | Note |
 |---|---|---|
-| ~~`pack/CLAUDE.md`~~ | ~~Take~~ | ~~Points to `AGENTS.md` only~~ |
-| ~~`pack/.githooks/pre-commit`~~ | ~~Take~~ | ~~Runs the guard~~ |
-| ~~`scripts/start-new-wiki.mjs` (root) and its test~~ | ~~Take~~ | ~~Copies only tracked files, keeps links, and commits on `main` before the guard turns on~~ |
-| ~~`pack/scripts/knowledge-area.mjs` and the `knowledge-areas/` layout~~ | ~~Take~~ | ~~Open: several knowledge areas per wiki, from the Strip-back sketch~~ |
-| ~~`pack/README.md`~~ | ~~Rewrite~~ | ~~Keep set-up, roles and knowledge areas. Cut sections for parts not built yet.~~ |
-| ~~`pack/AGENTS.md`~~ | ~~Rewrite~~ | ~~Keep the short-map shape. Cut the keywords table and `RULE_ID_TAG`.~~ |
 | `pack/PATTERN.md` | Rewrite | A trimmed model doc ships with the layout part. Stages, catalogs and evolve wait for the extension decision, and so does the split into `AGENTS.md` rules and learnings. |
-| ~~`pack/wiki.config.json`~~ | ~~Rewrite~~ | ~~Keep `timestamps` and `subjectKind`. `sources.heldWarnAt` arrives with `check`, the only step that reads it.~~ |
-| ~~`pack/.gitignore`~~ | ~~Rewrite~~ | ~~Keep `.agents/*.local.*`. The `held/` and lock lines arrive with their parts.~~ |
-| ~~`pack/.claude/settings.json`~~ | ~~Rewrite~~ | ~~Keep the guard hint and the profile hook~~ |
-| ~~`pack/scripts/guard.mjs`~~ | ~~Rewrite~~ | ~~Keep the `main` and reader refusals. The page lock arrives with ingest.~~ |
-| ~~`pack/scripts/profile.mjs`~~ | ~~Rewrite~~ | ~~Keep `USER_TYPE`. Cut the name question. The time zone arrives with conversation sources, which are not in the seed.~~ |
-| ~~`pack/scripts/lib.mjs`~~ | ~~Rewrite~~ | ~~Only what this part calls: config and front matter~~ |
 | `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` stay in `working-styles/default/`. The hook returns there. |
 | Decision trim settings in `wiki.config.json` | Cut: workshop | |
 | `pack/scripts/violations.mjs` | Cut: workshop | The violation log |
@@ -127,28 +111,11 @@ The `restructure` rows return only with a verdict, so no personal preference com
 
 | Row on `restructure` | Verdict |
 |---|---|
-| ~~`pack/` is a new wiki's root, and each person's answers stay in a git-ignored file~~ | ~~Take~~ |
-| ~~One timestamp format, set in `wiki.config.json`~~ | ~~Take~~ |
-| ~~The roles: Reader, Maintainer, Builder, Knowledge area owner~~ | ~~Take, cut to reader, maintainer and builder~~ |
-| ~~A project starts by cloning the starter repo and running the generator. Rejected: a template repo.~~ | ~~Take~~ |
-| ~~A knowledge area: name, flat folders, parent in `knowledge-area.json`, Topics line in `decisions.md`~~ | ~~Take~~ |
-| ~~The pack's `AGENTS.md` is a short map~~ | ~~Take~~ |
-| ~~The guard refuses every commit for a reader~~ | ~~Take~~ |
 | `MAP_STALE` for a dead path in `AGENTS.md` | Take, with `check` |
 | Replies take the `explain-dyslexia-friendly` shape | Cut: personal |
 | The agent never asks to push | Cut: personal |
 | The seed ships `discuss` and `proof` | Cut: personal. They stay in `working-styles/default/`. |
 | Rule ID tags, the violation log, decision trim and row limits | Cut: workshop. Candidates for extensions. |
-
-### Learnings from this part
-
-A story is written only when the reason is not clear from the rule.
-
-| Candidate story | Reason it holds |
-|---|---|
-| ~~Why "knowledge area" and not "scope"~~ | ~~"Scope" clashes with "scope of work" in sources. Someone may propose it again.~~ |
-| ~~Why the pack's `AGENTS.md` is a short map~~ | ~~Every session reads it in full, and it returns after a compaction~~ |
-| ~~Why the generator copies only tracked files~~ | ~~No local or private file reaches a new wiki~~ |
 
 ## Strip-back sketch
 
