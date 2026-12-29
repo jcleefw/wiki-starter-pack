@@ -41,6 +41,8 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 
 To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
 
+To check a wiki's sources, run `node scripts/check.mjs`. It reports a bad `[removed: <kind>]` placeholder and a source with a missing or stale row in `ADDED.md`. It changes nothing and exits 1 on a problem.
+
 ## Add a source
 
 A maintainer adds a text file to a knowledge area. Say "add <file>" in an agent session.

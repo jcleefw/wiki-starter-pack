@@ -2,7 +2,7 @@
 title: Status
 status: active
 owner: Builder
-updated: 2026-12-28
+updated: 2026-12-29
 plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
 ---
 
@@ -33,10 +33,10 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Step | Owner |
 |---|---|
 | The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| Find out how the blocklist came about: why `.agents/blocklist.local.txt` was added on 2026-12-19 (commits `ec1982c`, `a114803`, `d731eef`) and why it holds no words. Needs a session analysis of that day. Then decide whether the pack's guard needs one too. | Builder |
 | Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. | Builder |
-| `MAP_STALE`: a check that a path named in the pack `AGENTS.md` exists. Arrives with `check`. | Builder |
-| The ingest loop with reviewer and footnotes. | Builder |
+| Ingest, `check` and their helpers, one small PR at a time, in the order of [rebuild.md](plans/rebuild.md#ingest-in-small-prs). Work through it PR by PR and settle that PR's open items when it starts. The `check` runner for sources exists. Next is the timestamp helper and check. | Builder |
+| Five more checks, each its own PR placed in the same plan: dead paths in the pack `AGENTS.md`, diary-style decision rows (an extension), the Topics line matching the headings in `decisions.md`, bad or repeated rule IDs, and a growing `held/` folder. | Builder |
+| The positional-phrase rule: its name, its story from the `nodejs/TSC` rerun cases, and a plain comment on the function. Ships with its PR in the same plan. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
