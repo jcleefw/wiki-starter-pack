@@ -131,6 +131,9 @@ const TOKENS = {
   ss: { part: 'second', width: 2 },
 };
 
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+
 // The date and time of a moment in a time zone, as numbers.
 function partsIn(date, timeZone) {
   const fmt = new Intl.DateTimeFormat('en-US', {
@@ -147,6 +150,31 @@ export function formatTimestamp(date, format, timeZone = 'UTC') {
   const parts = partsIn(date, timeZone);
   return format.replace(TOKEN_RE, (tok) => String(parts[TOKENS[tok].part]).padStart(TOKENS[tok].width, '0'));
 }
+
+// Reads a timestamp written in the format. Returns its parts as numbers, or null when the text
+// does not match the format or names a date or time that does not exist, such as 2026-02-30.
+// A format with no time tokens reads as midnight.
+export function parseTimestamp(text, format) {
+  const order = [];
+  let re = '';
+  let last = 0;
+  for (const m of format.matchAll(TOKEN_RE)) {
+    re += escapeRe(format.slice(last, m.index)) + `(\\d{${TOKENS[m[0]].width}})`;
+    order.push(TOKENS[m[0]].part);
+    last = m.index + m[0].length;
+  }
+  re += escapeRe(format.slice(last));
+  const match = String(text).match(new RegExp(`^${re}$`));
+  if (!match) return null;
+  const parts = { hour: 0, minute: 0, second: 0 };
+  order.forEach((part, i) => { parts[part] = Number(match[i + 1]); });
+  const d = new Date(Date.UTC(parts.year, parts.month - 1, parts.day));
+  const real = d.getUTCFullYear() === parts.year && d.getUTCMonth() === parts.month - 1 && d.getUTCDate() === parts.day
+    && parts.hour < 24 && parts.minute < 60 && parts.second < 60;
+  return real ? parts : null;
+}
+
+export const isTimestamp = (text, format) => parseTimestamp(text, format) !== null;
 
 // ---------- Front matter ----------
 

@@ -64,6 +64,25 @@ test('a Markdown source needs no row', () => {
   assert.deepEqual(codes(makeWiki({ 'a.md': '---\nadded: 2026-03-02 10:05\n---\ntext\n' })), []);
 });
 
+test('an added time that does not match the format is TIMESTAMP_BAD, in ADDED.md and in front matter', () => {
+  const root = makeWiki({ 'data.csv': 'a,b\n', 'ADDED.md': ADDED('data.csv | 2026-03-02 | ') });
+  const [f] = checkWiki({ root });
+  assert.equal(f.code, 'TIMESTAMP_BAD');
+  assert.equal(f.file, 'knowledge-areas/demo/sources/ADDED.md');
+  assert.equal(f.line, 5);
+  assert.deepEqual(codes(makeWiki({ 'a.md': '---\nadded: 2026-02-30 10:05\n---\ntext\n' })), ['TIMESTAMP_BAD']);
+});
+
+test('a Markdown source with no added time is not flagged here', () => {
+  assert.deepEqual(codes(makeWiki({ 'a.md': '---\norigin: x\n---\ntext\n', 'b.md': 'plain\n' })), []);
+});
+
+test('the format comes from the wiki config', () => {
+  const root = makeWiki({ 'data.csv': 'a,b\n', 'ADDED.md': ADDED('data.csv | 2026-03-02 | ') });
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD" } }\n');
+  assert.deepEqual(codes(root), []);
+});
+
 test('a row for a file that is gone is ADDED_ROW_STALE', () => {
   const root = makeWiki({ 'ADDED.md': ADDED('gone.csv | 2026-03-02 10:05 | ') });
   assert.deepEqual(codes(root), ['ADDED_ROW_STALE']);

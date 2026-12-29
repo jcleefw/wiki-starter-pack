@@ -11,6 +11,8 @@ test('status-trim: finished words are flagged', () => {
 
 test('status-trim: open work is not flagged', () => {
   assert.deepEqual(flagsIn('- Not built: the needs-placing list.'), []);
+  assert.deepEqual(flagsIn('- The check runner exists.'), ['looks done']);
+  assert.deepEqual(flagsIn('- The file does not exist yet.'), []);
   assert.deepEqual(flagsIn('- Not yet proven in a live session.'), []);
   assert.deepEqual(flagsIn('| Send the ask | Builder |'), []);
 });
