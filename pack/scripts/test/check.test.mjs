@@ -22,6 +22,16 @@ function makeWiki(sources = {}) {
   return root;
 }
 
+// A page with front matter, so a line number counts the lines before the body.
+const page = (body) => `---\ntitle: A\nupdated: 2026-03-02 10:05\nsummary: s\n---\n${body}`;
+const withPage = (body, sources = { 'notes.md': 'text\n' }) => {
+  const root = makeWiki(sources);
+  const dir = path.join(root, 'knowledge-areas', 'demo', 'pages', 'concepts');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'a.md'), page(body));
+  return root;
+};
+
 const codes = (root, opts) => checkWiki({ root, ...opts }).map((f) => f.code);
 const ADDED = (...rows) => `# Added sources\n\n| File | Added | Origin |\n|---|---|---|\n${rows.map((r) => `| ${r} |`).join('\n')}\n`;
 
@@ -130,4 +140,33 @@ test('walk lists files sorted and skips a missing folder', () => {
   const found = walk(path.join(root, 'knowledge-areas', 'demo', 'sources')).map((f) => path.basename(f));
   assert.deepEqual(found, ['a.md', 'b.md']);
   assert.deepEqual(walk(path.join(root, 'nope')), []);
+});
+
+test('a page with its footnotes defined and cited is clean', () => {
+  assert.deepEqual(codes(withPage('A fact.[^1]\n\n[^1]: sources/notes.md\n')), []);
+});
+
+test('each FOOTNOTE code', () => {
+  const root = withPage([
+    'One.[^1] Two.[^2] Three.[^3] Four.[^9]',
+    '',
+    '[^1]: sources/notes.md',
+    '[^1]: sources/notes.md',
+    '[^2]: [notes](sources/notes.md) 2026-03-02',
+    '[^3]: sources/gone.md',
+    '[^4]: sources/notes.md',
+    '',
+  ].join('\n'));
+  assert.deepEqual([...new Set(codes(root))].sort(), ['FOOTNOTE_BROKEN', 'FOOTNOTE_DUP', 'FOOTNOTE_MISSING', 'FOOTNOTE_NOT_PATH', 'FOOTNOTE_UNUSED']);
+});
+
+test('a footnote line number counts the front matter', () => {
+  const [f] = checkWiki({ root: withPage('Text.[^9]\n') });
+  assert.equal(f.code, 'FOOTNOTE_MISSING');
+  assert.equal(f.line, 6);
+  assert.equal(f.file, 'knowledge-areas/demo/pages/concepts/a.md');
+});
+
+test('a footnote example in a code fence is not checked', () => {
+  assert.deepEqual(codes(withPage('```\nText.[^9]\n```\n')), []);
 });

@@ -1,4 +1,4 @@
-// Shared helpers for the wiki scripts: errors, git, knowledge areas, config and front matter.
+// Shared helpers for the wiki scripts: errors, git, knowledge areas, config, timestamps, front matter and footnotes.
 // No dependencies: Node built-ins only. A later part adds a helper when a script calls it.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -213,4 +213,33 @@ export function parseFrontMatter(text) {
     data[key] = (kv[2] ?? '').trim() === '' ? [] : scalar(kv[2]);
   }
   return { data, body: lines.slice(end + 1).join('\n') };
+}
+
+// ---------- Footnotes ----------
+
+// Finds footnote references and definitions, with 1-based line numbers.
+// Code fences are skipped, so an example footnote inside one is not counted.
+//   refs: [{ label, line }]         from "text.[^1]"
+//   defs: [{ label, target, line }] from "[^1]: sources/notes.md"
+export function parseFootnotes(text, firstLine = 1) {
+  const refs = [];
+  const defs = [];
+  let fence = false;
+  text.replace(/\r\n/g, '\n').split('\n').forEach((raw, i) => {
+    const line = firstLine + i;
+    if (/^\s*(```|~~~)/.test(raw)) { fence = !fence; return; }
+    if (fence) return;
+    const def = raw.match(/^\[\^([^\]\s]+)\]:\s*(.*)$/);
+    if (def) { defs.push({ label: def[1], target: def[2].trim(), line }); return; }
+    for (const m of raw.matchAll(/\[\^([^\]\s]+)\]/g)) refs.push({ label: m[1], line });
+  });
+  return { refs, defs };
+}
+
+// A footnote target is one relative source path and nothing else: no link text, no date, no URL.
+export function isPathTarget(target) {
+  if (!target || /\s/.test(target)) return false;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(target)) return false; // a URL or a drive letter
+  if (target.startsWith('/') || target.split('/').includes('..')) return false;
+  return /[^/]\.[A-Za-z0-9]+$/.test(target);
 }

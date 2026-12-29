@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir, formatTimestamp, parseTimestamp, isTimestamp } from '../lib.mjs';
+import { loadConfig, formatProblems, parseFrontMatter, knowledgeAreaDir, formatTimestamp, parseTimestamp, isTimestamp, parseFootnotes, isPathTarget } from '../lib.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lib-'));
 
@@ -85,4 +85,23 @@ test('parseTimestamp reads what formatTimestamp writes', () => {
   const fmt = 'YYYY.MM.DD HH:mm:ss';
   const text = formatTimestamp(new Date(Date.UTC(2026, 11, 29, 7, 8, 9)), fmt);
   assert.deepEqual(parseTimestamp(text, fmt), { year: 2026, month: 12, day: 29, hour: 7, minute: 8, second: 9 });
+});
+
+test('parseFootnotes finds references and definitions with line numbers', () => {
+  const { refs, defs } = parseFootnotes('A fact.[^1] Another.[^a][^1]\n\n[^1]: sources/notes.md\n[^a]: sources/b.md  \n', 10);
+  assert.deepEqual(refs, [{ label: '1', line: 10 }, { label: 'a', line: 10 }, { label: '1', line: 10 }]);
+  assert.deepEqual(defs, [{ label: '1', target: 'sources/notes.md', line: 12 }, { label: 'a', target: 'sources/b.md', line: 13 }]);
+});
+
+test('parseFootnotes skips a footnote inside a code fence', () => {
+  const { refs, defs } = parseFootnotes('```\nExample.[^1]\n[^1]: sources/a.md\n```\nReal.[^2]\n');
+  assert.deepEqual(refs, [{ label: '2', line: 5 }]);
+  assert.deepEqual(defs, []);
+});
+
+test('isPathTarget accepts one relative source path and nothing else', () => {
+  assert.equal(isPathTarget('sources/meeting-notes-2026-03-02.md'), true);
+  for (const bad of ['../other/sources/a.md', 'sources/a.md, 2026-03-02', '[notes](sources/a.md)', 'https://example.com/a.md', '/abs/sources/a.md', 'sources/notes', '']) {
+    assert.equal(isPathTarget(bad), false, bad);
+  }
 });
