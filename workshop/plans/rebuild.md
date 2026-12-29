@@ -21,8 +21,7 @@ Work goes PR by PR. A PR is ready when nothing is left to settle. Otherwise its 
 
 | Item | State | Settle before it starts |
 |---|---|---|
-| Ingest step 1: the `check` runner, `PLACEHOLDER_*`, `ADDED_ROW_*` | Ready | Nothing. Start here. |
-| Ingest steps 2 to 5: timestamps, footnotes, page templates, page checks | Ready, in order | Nothing. Each starts after the one before merges. |
+| Ingest steps 2 to 5: timestamps, footnotes, page templates, page checks | Ready, in order | Nothing. Step 1 is built on this branch. Each step starts after the one before merges. |
 | Ingest step 6: `ingest.mjs` | Needs discussion | Whether `--fix` is an extension. Whether grouped ingest stays core, and its group size. |
 | Ingest step 7: footnote renumber | Ready | Nothing. |
 | Ingest step 8: positional phrases | Needs discussion | The rule's name, its story and the plain comment. |
@@ -58,11 +57,11 @@ Ingest, `check` and their helpers come from `phase-5-tests` as small pull reques
 
 | Step | PR holds | Notes |
 |---|---|---|
-| 1 | The `check` runner, `readText`, `walk`, `PLACEHOLDER_*` and `ADDED_ROW_*` | They run on what `add` writes today. No page exists until ingest runs. Drop the header line about the violation log. |
+| 1 | The `check` runner, `readText`, `walk`, `PLACEHOLDER_BAD` and `ADDED_ROW_*` | Built. They run on what `add` writes today, so only sources are checked. `PLACEHOLDER_LEFT` (a template field left unfilled) needs pages, so it moves to step 5. The `ADDED_ROW_*` rows are not timestamp-checked until step 2. |
 | 2 | `parseTimestamp`, `isTimestamp` and `TIMESTAMP_BAD` | |
 | 3 | `parseFootnotes`, `isPathTarget` and the `FOOTNOTE_*` checks | |
 | 4 | The page templates `subject`, `concept` and `how-to` | The `saved-answer` template is cut: a kept answer is a source. |
-| 5 | The page checks `FRONT_MATTER_*` and `LINK_BROKEN` | Pages exist once ingest does. |
+| 5 | The page checks `FRONT_MATTER_*`, `LINK_BROKEN` and `PLACEHOLDER_LEFT` | Pages exist once ingest does. |
 | 6 | `ingest.mjs`, its tests and the guard's page lock | Cut the `--answer` run. `--fix` and `ingest.groupSize` are open. It needs a time zone helper, as `add` has. |
 | 7 | `renumberFootnotes` and the `footnotes` command | |
 | 8 | `positionalPhrases`, its rule line and its story | See the following table. |
