@@ -12,6 +12,21 @@ export const KNOWLEDGE_AREA_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
 export const toPosix = (p) => p.split(path.sep).join('/');
 
+export const readText = (file) => fs.readFileSync(file, 'utf8');
+
+// Every file under a folder, sorted. A missing folder gives an empty list. Skips git and package folders.
+export function walk(dir, skip = new Set(['.git', 'node_modules'])) {
+  const out = [];
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (skip.has(entry.name)) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full, skip));
+    else if (entry.isFile()) out.push(full);
+  }
+  return out.sort();
+}
+
 // An error a script prints as one line, without a stack trace.
 export function fail(message) {
   const e = new Error(message);
