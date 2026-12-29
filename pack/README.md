@@ -41,7 +41,7 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 
 To add a knowledge area, run `node scripts/knowledge-area.mjs new <name>`. It lists the files it wrote. Commit them on a branch.
 
-To check a wiki's sources, run `node scripts/check.mjs`. It reports a bad `[removed: <kind>]` placeholder and a source with a missing or stale row in `ADDED.md`, and an added time that does not match `timestamps.format`. It changes nothing and exits 1 on a problem.
+To check a wiki's sources and page footnotes, run `node scripts/check.mjs`. It reports a bad `[removed: <kind>]` placeholder and a source with a missing or stale row in `ADDED.md`, and an added time that does not match `timestamps.format`. It also checks that each page footnote cites a source path that exists and that every footnote is defined and used. It changes nothing and exits 1 on a problem.
 
 ## Add a source
 
