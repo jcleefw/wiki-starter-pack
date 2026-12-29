@@ -15,6 +15,23 @@ decisions: workshop/decisions.md#direction
 - The phase 5 tests on `phase-5-tests` showed that many pack rules suit one kind of source and hurt another.
 - So `main` is rebuilt one part per pull request, each part checked against the goal in [AGENTS.md](../../AGENTS.md).
 
+## What's next
+
+Work goes PR by PR. A PR is ready when nothing is left to settle. Otherwise its open items are discussed when its turn comes, before any code.
+
+| Item | State | Settle before it starts |
+|---|---|---|
+| Ingest step 1: the `check` runner, `PLACEHOLDER_*`, `ADDED_ROW_*` | Ready | Nothing. Start here. |
+| Ingest steps 2 to 5: timestamps, footnotes, page templates, page checks | Ready, in order | Nothing. Each starts after the one before merges. |
+| Ingest step 6: `ingest.mjs` | Needs discussion | Whether `--fix` is an extension. Whether grouped ingest stays core, and its group size. |
+| Ingest step 7: footnote renumber | Ready | Nothing. |
+| Ingest step 8: positional phrases | Needs discussion | The rule's name, its story and the plain comment. |
+| Ingest step 9: skill and agents | Needs discussion | Where `rules/writing-rules.md` goes. The agents read it first. |
+| `DECISIONS_TOPICS` | Needs discussion | Its purpose. The user has not yet seen why it is needed. |
+| Diary extension, rule IDs, `MAP_STALE`, `HELD_GROWING` | Ready, after ingest | Nothing. Placed when their turn comes. |
+| A pack link from a rule to a story | Needs discussion | The pack has no `learnings/` folder. The status row about public learnings covers it. |
+| The rows in Gaps from restructure that say the user has not yet said yes | Needs discussion | A yes or no on each, when ingest is done. |
+
 ## Parts bins
 
 | Branch | Take from it |
@@ -71,13 +88,6 @@ Left out: `DECISIONS_ORDER`, until a case shows rows in the wrong order. The wri
 - The story holds the `nodejs/TSC` rerun cases. Its rule line and the story link are written in that PR.
 - Open: the rule's name. The phase 5 tag `DATES_ONLY_ON_DECISIONS` joins two rules, and the name of a rule with a check is the code its check prints.
 - The comment on the function is rewritten in plain words, with an example.
-
-### Open for the ingest PRs
-
-- Where `rules/writing-rules.md` goes. The agents read it first.
-- Whether `--fix` is an extension.
-- Whether grouped ingest stays core.
-- The pack's link from a rule to a story, while the pack has no `learnings/` folder. Covered by the status row about public learnings.
 
 ## Gaps from restructure
 
