@@ -38,10 +38,7 @@ knowledge-areas/<name>/
 ├─ decisions.md           rules this knowledge area adds
 ├─ sources/               the files the team added
 │  └─ ADDED.md            when and where each non-Markdown source came from
-├─ pages/
-│  ├─ subjects/           one page per main thing the wiki is about
-│  ├─ concepts/           an idea several subjects share
-│  └─ how-to/             the steps to do one task
+├─ pages/                 the pages, flat: no fixed page kinds
 ├─ index.md               every page, with a one-line summary
 └─ log.md                 one entry per ingest
 ```
@@ -105,11 +102,7 @@ Site A and site B share no quota.[^2]
 
 ## Pages
 
-| Kind | What it is |
-|---|---|
-| Subject page | One of the main things the wiki is about. The project names its subject kind in `wiki.config.json`, such as service, client or component. |
-| Concept page | An idea several subjects share, explained once |
-| How-to page | The steps to do one task, and the conditions before them |
+The default style fixes no page kinds. The first ingest names the kinds the sources show, such as a vendor or a procedure, and records them in the knowledge area's `decisions.md`. A page kind is a group of pages that share a shape. Another style may fix its kinds.
 
 A page is made of:
 

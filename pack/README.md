@@ -35,7 +35,7 @@ The wiki is split into knowledge areas, such as a team, an epic or the whole pro
 |---|---|
 | `knowledge-area.json` | Its name, parent and owner |
 | `sources/` | The files your team adds, as they were added. Empty at the start. |
-| `pages/` | The pages written from those sources, in `subjects/`, `concepts/` and `how-to/`. Empty at the start. |
+| `pages/` | The pages written from those sources, in one flat folder. Empty at the start. |
 | `decisions.md` | Rules this knowledge area adds to the defaults |
 | `AGENTS.md` and `CLAUDE.md` | Optional. Rules for agents that work only in this knowledge area. The first one has an example. |
 
