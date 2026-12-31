@@ -62,7 +62,7 @@ Ingest, `check` and their helpers come from `phase-5-tests` as small pull reques
 | 3 | `parseFootnotes`, `isPathTarget` and the `FOOTNOTE_*` checks | Built. The checks read the footnotes of each page under `pages/` and nothing else on a page, so the rest of the page checks wait for step 5. |
 | 4 | The default page style and the basics of ingestion: a build spec or an ingest sub agent | The default style has a flat `pages/` folder and no fixed page kinds, so the `subject`, `concept` and `how-to` templates and the `saved-answer` template are cut. The build spec is `pack/rules/ingest.md`, which the ingest agent of step 9 wraps. |
 | 5 | The page checks `FRONT_MATTER_*`, `LINK_BROKEN` and `PLACEHOLDER_LEFT` | Pages exist once ingest does. |
-| 6 | `ingest.mjs`, its tests and the guard's page lock | Cut the `--answer` run. `--fix` and `ingest.groupSize` are open. It needs a time zone helper, as `add` has. |
+| 6 | `ingest.mjs`, its tests and the guard's page lock | Cut the `--answer` run. `--fix` and `ingest.groupSize` are open. It needs a time zone helper, as `add` has. It stamps the `created` and `updated` of a page itself, so the ingest agent never picks a date. |
 | 7 | `renumberFootnotes` and the `footnotes` command | |
 | 8 | `positionalPhrases`, its rule line and its story | See the following table. |
 | 9 | The `ingest` skill, the fact finder, the page writer and the reviewer | Their answer parts are cut. It needs a fresh-session run, as `add` still does. |
