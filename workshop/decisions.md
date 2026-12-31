@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-31 | Pack level: a wiki has one page style, set once in `wiki.config.json`. A new wiki starts on the `default` style: the Karpathy layers with a flat `pages/` folder and no fixed page kinds. A team may switch later: change the key and re-run ingest over the same sources. Reason: a team cannot pick a style before it has a page. |
 | 2026-12-29 | Pack level: the diary checks (`DIARY_SAID`, `DIARY_DATES`) are an optional extension in `pack/extensions/diary-check/`, off by default. Reason: a team may not want that style enforced. |
 | 2026-12-29 | Pack level: a page never names a meeting, or any source, by its position, such as "a later meeting". Its check ships with ingest and stays on meetings, sessions, calls and weeks until a run shows another noun. Reason: an LLM writes it as narration, and a page is read in any order. |
 | 2026-12-28 | Pack level: the context-size hook is an optional extension in `pack/extensions/context-size/`, on with the `CONTEXT_SIZE` rule option. Sizes are two token numbers: env `CONTEXT_WARN_TOKENS` and `CONTEXT_STEP_TOKENS` beat `contextSize` in the config. The workshop runs the same file with `--always` from its git-ignored settings. |
