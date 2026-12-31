@@ -17,6 +17,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `wiki.config.json` | Settings, such as the timestamp format |
 | `scripts/` | The commit guard, the profile script, the add script, the check script, the rules printer and the people file reader, with tests |
 | `rules/redaction.md` | What the add step removes from a source and what it keeps |
+| `rules/ingest.md` | How an agent turns sources into pages: footnotes, placeholders, one home per fact and the check to run at the end |
 | `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
 | `rules/context.md` | What to do when the context-size hook warns. Applies only with the `CONTEXT_SIZE` option on. |
 | `extensions/` | Optional parts a builder turns on. Today: `context-size/`, a prompt hook that warns before compaction. |
