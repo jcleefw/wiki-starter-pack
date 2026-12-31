@@ -76,7 +76,7 @@ An answer file starts with front matter:
 kind: answer
 question: "Do site A and site B share a quota?"
 confirmed-by: maintainer
-added: 2026-12-23 10:15
+added: 2026-12-23
 ---
 ```
 
@@ -149,7 +149,7 @@ Each person's answer to the start-up question (role) stays in a private, Git-ign
 Sources, pages and logs carry timestamps in one format. The project sets the format, and the pack ships a default.
 
 ```json
-{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }
+{ "timestamps": { "format": "YYYY-MM-DD" } }
 ```
 
 Scripts read the format from `wiki.config.json` and never hard-code one.

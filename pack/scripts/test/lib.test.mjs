@@ -11,7 +11,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'lib-'));
 
 test('a missing config gives the defaults', () => {
   const c = loadConfig(tmp());
-  assert.equal(c.timestamps.format, 'YYYY-MM-DD HH:mm');
+  assert.equal(c.timestamps.format, 'YYYY-MM-DD');
   assert.equal(c.subjectKind, 'subject');
 });
 
@@ -20,7 +20,7 @@ test('a config overrides one key and keeps the other default', () => {
   fs.writeFileSync(path.join(root, 'wiki.config.json'), JSON.stringify({ subjectKind: 'customer' }));
   const c = loadConfig(root);
   assert.equal(c.subjectKind, 'customer');
-  assert.equal(c.timestamps.format, 'YYYY-MM-DD HH:mm');
+  assert.equal(c.timestamps.format, 'YYYY-MM-DD');
 });
 
 test('a broken config names the problem', () => {
