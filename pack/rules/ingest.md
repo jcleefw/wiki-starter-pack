@@ -12,7 +12,7 @@ The default page style is flat: every page sits in the knowledge area's `pages/`
 ## Write
 
 - **One fact, one sentence, one footnote:** a fact cites the one source file that states it, as `[^n]` in the text and `[^n]: sources/<file>` at the end of the page. {#INGEST_FOOTNOTE}
-- **Only what a source states:** never infer, and never fill a gap from memory. Name who said or did a thing only as the source does, and leave it out when the source does not say. What no source answers goes under `## Open questions`, as a question and not as a fact. {#INGEST_ONLY_SOURCED}
+- **Only what a source states:** never infer, and never fill a gap from memory. Name who said or did a thing only as the source does, and leave it out when the source does not say. What no source answers goes under `## Open questions`, as a question and not as a fact. When a later source answers a question, write the answer as a fact and drop the question. {#INGEST_ONLY_SOURCED}
 - **Contradictions stay visible:** when two sources disagree, the page shows both with their footnotes and picks neither. {#INGEST_CONTRADICTION}
 - **Keep placeholders:** write `[removed: <kind>]` exactly as the source has it, and never guess the value. {#INGEST_PLACEHOLDER}
 
