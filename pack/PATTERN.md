@@ -102,7 +102,7 @@ Site A and site B share no quota.[^2]
 
 ## Pages
 
-The default style fixes no page kinds. The first ingest names the kinds the sources show, such as a vendor or a procedure, and records them in the knowledge area's `decisions.md`. A page kind is a group of pages that share a shape. Another style may fix its kinds.
+The default style fixes no page kinds. The first ingest writes the schema into the knowledge area's `AGENTS.md`: the kinds the sources show, such as a vendor or a procedure, the folder of each, and numbered placement rules. A page kind is a group of pages that share a shape. Another style may fix its kinds.
 
 A page is made of:
 
