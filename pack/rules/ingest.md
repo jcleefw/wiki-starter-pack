@@ -12,7 +12,7 @@ The default page style is flat: every page sits in the knowledge area's `pages/`
 ## Write
 
 - **One fact, one sentence, one footnote:** a fact cites the one source file that states it, as `[^n]` in the text and `[^n]: sources/<file>` at the end of the page. {#INGEST_FOOTNOTE}
-- **Only what a source states:** never infer, and never fill a gap from memory. What no source answers goes under `## Open questions`, as a question and not as a fact. {#INGEST_ONLY_SOURCED}
+- **Only what a source states:** never infer, and never fill a gap from memory. Name who said or did a thing only as the source does, and leave it out when the source does not say. What no source answers goes under `## Open questions`, as a question and not as a fact. {#INGEST_ONLY_SOURCED}
 - **Contradictions stay visible:** when two sources disagree, the page shows both with their footnotes and picks neither. {#INGEST_CONTRADICTION}
 - **Keep placeholders:** write `[removed: <kind>]` exactly as the source has it, and never guess the value. {#INGEST_PLACEHOLDER}
 
@@ -20,7 +20,7 @@ The default page style is flat: every page sits in the knowledge area's `pages/`
 
 - **A fact has one home:** write it on the page of the thing it is about, and link from other pages. Never copy it. {#INGEST_ONE_HOME}
 - **One page for one thing:** name the file after the page title, in lowercase with hyphens, such as `rate-limits.md`. Before a new page, look for an existing page on the same thing under another name. {#INGEST_ONE_PAGE}
-- **Name the kinds the sources show:** a page kind is a group of pages that share a shape, such as a vendor or a procedure. On the first ingest, write the kinds you used and what each holds into the knowledge area's `decisions.md`. A later ingest uses them, and a new kind needs a new row there. {#INGEST_KINDS}
+- **Name the kinds the sources show:** a page kind is a group of pages that share a shape, such as a vendor or a procedure. On the first ingest, write the kinds you used and what each holds as rows under a `Page kinds` topic in the knowledge area's `decisions.md`. Add the heading and list it on the Topics line if it is missing. A later ingest uses the kinds, and a new kind needs a new row. {#INGEST_KINDS}
 - **Dates:** follow [dates.md](dates.md). {#INGEST_DATES}
 
 ## Finish
