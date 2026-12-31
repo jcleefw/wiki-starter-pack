@@ -21,7 +21,7 @@ The default page style is flat: every page sits in the knowledge area's `pages/`
 - **A fact has one home:** write it on the page of the thing it is about, and link from other pages. Never copy it. {#INGEST_ONE_HOME}
 - **One page for one thing:** name the file after the page title, in lowercase with hyphens, such as `rate-limits.md`. Before a new page, look for an existing page on the same thing under another name. {#INGEST_ONE_PAGE}
 - **Name the kinds the sources show:** a page kind is a group of pages that share a shape, such as a vendor or a procedure. On the first ingest, write the kinds you used and what each holds as rows under a `Page kinds` topic in the knowledge area's `decisions.md`. Add the heading and list it on the Topics line if it is missing. A later ingest uses the kinds, and a new kind needs a new row. {#INGEST_KINDS}
-- **Dates:** follow [dates.md](dates.md). {#INGEST_DATES}
+- **Dates:** follow [dates.md](dates.md). The Date column of a row in `decisions.md` takes a date only, such as `2026-12-31`, with no time. {#INGEST_DATES}
 
 ## Finish
 
