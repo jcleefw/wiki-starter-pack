@@ -16,6 +16,10 @@ The default page style is flat: every page sits in the knowledge area's `pages/`
 - **Contradictions stay visible:** when two sources disagree, the page shows both with their footnotes and picks neither. {#INGEST_CONTRADICTION}
 - **Keep placeholders:** write `[removed: <kind>]` exactly as the source has it, and never guess the value. {#INGEST_PLACEHOLDER}
 
+## Start a page
+
+- **Front matter:** a page starts with front matter that holds `title`, `summary`, `created` and `updated`. The `summary` is one line on what the page answers. `created` is set once, and `updated` changes each time an ingest changes the page. Both dates use `timestamps.format` and the day the run starts. {#INGEST_FRONT_MATTER}
+
 ## Place
 
 - **A fact has one home:** write it on the page of the thing it is about, and link from other pages. Never copy it. {#INGEST_ONE_HOME}
