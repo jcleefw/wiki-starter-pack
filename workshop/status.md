@@ -3,7 +3,7 @@ title: Status
 status: active
 owner: Builder
 updated: 2027-01-01
-plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
+plans: [workshop/plans/rebuild.md]
 ---
 
 # Status
