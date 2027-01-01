@@ -21,6 +21,13 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
    - a rule repeated in several rows (a pattern one row could hold),
    - a row that is a repo rule, which belongs in `AGENTS.md` and not in the decisions,
    - a rejected option that is no longer needed, and one that someone may propose again (keep it).
+   - a row that a script, or a file agents already load, holds. Read the script's header, code or tests for each row, and run it on a small example if that is safe. Write "not checked" for what you did not read. Then give a verdict:
+
+     | Verdict | When |
+     |---|---|
+     | Cut | The script or file holds the decision and any reason a future agent needs |
+     | Shorten | The same is true, but the row also holds a reason or a rejected option written nowhere else. Keep that part. |
+     | Keep | The part is not built, the row rejects something or says what is left out, or a story needs the row |
 4. **Judge each flag.**
 
    | Case | Action |
