@@ -39,7 +39,7 @@ summary: Keep each choice a team may change in one settings file that the script
 
 ## Why
 
-A choice written into a rule is in many places after a few months, and changing it means finding them all. A choice in a settings file is changed once. A script can check a setting, so a typo stops at the door instead of spreading. Setup is also the builder's to change, so one file shows where a builder works and where a maintainer must not.
+A choice written into a rule is in many places after a few months, and changing it means finding them all. A choice in a settings file is changed once. A script can check a setting, so a typo stops at the door instead of spreading.
 
 A key that nothing reads, or a rule that names a key that is missing, is the same fault from two sides: the file and the text about it have drifted apart, and a reader trusts the text.
 
@@ -51,4 +51,4 @@ A key that nothing reads, or a rule that names a key that is missing, is the sam
 4. Before a decision or a rule says "change the key", make sure the key is in the shipped config.
 5. When a key has no reader, cut it or find it a reader. Do not leave it as a placeholder.
 6. When an option needs a list, make the script stop loudly when the option is on and the list is empty.
-7. Leave the config file to a builder. An agent asked by someone else to change it says that a builder must.
+7. Treat a config change as setup. Story: [private-profile](private-profile.md).
