@@ -2,6 +2,7 @@
 // Discuss mode: while it is on, file changes in this repo are blocked until the user says "go".
 // One script, two hook events. It is a personal option: turn it on in your git-ignored .claude/settings.local.json.
 //   UserPromptSubmit  A message containing the word "discuss" turns it on ("discussed" and "discussion" do not).
+//                     "add to discuss" and "the To discuss table" name the table in status.md, so they do not either.
 //                     A message starting with "go" turns it off. "approved" does not: approving one item queues it.
 //   PreToolUse        While on, blocks Edit, Write, NotebookEdit and file-changing Bash. Exit 2 = refused, the reason goes to the agent.
 //                     Proof mode: a message starting with "proof"/"prove", or containing "show me the proof", blocks file
@@ -9,6 +10,7 @@
 // State is one git-ignored file: .agents/discuss.flag ("on" for discuss, "proof" for one turn).
 // Limits:
 //   - Bash is matched by pattern. A script that writes files by itself (for example `node build.mjs`) passes.
+//   - Text inside a command counts too: `echo "git commit"` is refused. When unsure, the hook blocks.
 //   - A pasted brief turns it on only if the pasted text contains the word "discuss".
 //   - A message starting with "go" turns it off even if it also contains "discuss".
 //   - A failure inside this hook lets the call through. It never blocks by accident.
@@ -18,6 +20,8 @@ import { readFileSync, writeFileSync, rmSync, existsSync, mkdirSync } from 'node
 import path from 'node:path';
 
 const ON = /\bdiscuss\b/i;
+// The "To discuss" table of status.md, named as a place to put something. "I want to discuss" is not one.
+const TABLE = /\badd\s+(?:(?:it|this|that|these|those|them)\s+)?to\s+(?:the\s+)?(?:to\s+)?discuss\b|\bto discuss (?:table|section|list)\b/gi;
 const OFF = /^\s*go\b/i;
 // A standalone "go" on the last line also turns it off ("let's go" in a sentence does not).
 const OFF_LAST_LINE = /(^|\n)\s*go\s*[.!]?\s*$/i;
@@ -29,11 +33,11 @@ const PROOF = /^\s*(proof|prove)\b|\bshow me the (proof|prove)\b/i;
 
 // Bash commands that change files, history or outside systems. Read-only commands are not listed.
 const WRITES = [
-  /(^|[^<>&0-9=])>{1,2}\s*[^\s&>|]/,                  // redirect to a file (after the allowed ones are removed). `=>` is an arrow, not a redirect.
+  /(^|[^<>&0-9=])>{1,2}(?!=[\s\d])\s*[^\s&>|]/,       // redirect to a file (after the allowed ones are removed). `=>` is an arrow and `>= 5` a comparison.
   /\b(sed|perl)\s+(-\w*\s+)*-\w*i/,                     // in-place edit
   /\btee\b/,
   /(?<![\w-])(rm|mv|cp|mkdir|rmdir|touch|ln|chmod|truncate)\s/, // not after "-": `grep -ln` is a flag, not the ln command
-  /\bgit\s+(add|commit|push|checkout|switch|reset|restore|stash|merge|rebase|cherry-pick|revert|rm|mv|tag|branch\s+-[dDmM]|worktree)\b/,
+  /\bgit\s+(add|commit|push|checkout|switch|reset|restore|stash|merge|rebase|cherry-pick|revert|rm|mv|tag|branch\s+-[dDmM]|worktree(?!\s+list\b))\b/,
   /\bgh\s+(issue|pr)\s+(create|edit|close|comment|merge|develop|reopen)\b/,
   /\bnpm\s+(install|i|uninstall|update)\b/,
 ];
@@ -46,7 +50,7 @@ export function flagPath(projectDir) {
 export function promptAction(raw) {
   const prompt = raw.replace(NOT_TYPED, ' ');
   if (OFF.test(prompt) || OFF_LAST_LINE.test(prompt)) return 'off';
-  if (ON.test(prompt)) return 'on';
+  if (ON.test(prompt.replace(TABLE, ' '))) return 'on';
   if (PROOF.test(prompt)) return 'proof';
   return null;
 }
@@ -56,15 +60,25 @@ function withoutHarmlessRedirects(cmd) {
   return cmd.replace(/\d*>{1,2}\s*\/dev\/null/g, ' ').replace(/\d*>&\d+/g, ' ');
 }
 
-export function bashWrites(cmd) {
-  const c = withoutHarmlessRedirects(cmd);
+// `mkdir` with only plain absolute paths in the temp folder, none of them in the repo. Anything less clear stays blocked.
+function withoutTempMkdir(cmd, projectDir) {
+  const real = (p) => p.replace(/^\/private(?=\/tmp\/)/, '');
+  const root = real(path.resolve(projectDir));
+  return cmd.replace(/\bmkdir((?:\s+-p)?)((?:[ \t]+(?:\/private)?\/tmp\/[\w./-]+)+)(?=\s*(?:$|[;&|\n]))/g, (all, _p, args) => {
+    const inRepo = args.trim().split(/\s+/).map((p) => real(path.resolve(p))).some((p) => !p.startsWith('/tmp/') || p === root || p.startsWith(root + path.sep));
+    return inRepo ? all : ' ';
+  });
+}
+
+export function bashWrites(cmd, projectDir = process.cwd()) {
+  const c = withoutTempMkdir(withoutHarmlessRedirects(cmd), projectDir);
   return WRITES.some((re) => re.test(c));
 }
 
 // A reason string if the call must be refused, else ''.
 export function refusal(tool, input, projectDir) {
   if (tool === 'Bash') {
-    return bashWrites(String(input.command ?? '')) ? 'this command changes files or history' : '';
+    return bashWrites(String(input.command ?? ''), projectDir) ? 'this command changes files or history' : '';
   }
   if (tool === 'Edit' || tool === 'Write' || tool === 'NotebookEdit') {
     const target = path.resolve(String(input.file_path ?? input.notebook_path ?? ''));
