@@ -9,7 +9,7 @@ decisions: workshop/decisions.md
 
 # Plan: cut the decisions a script already holds
 
-The user approved the obvious cuts, and they are applied: each row that a script enforces, or whose words a loaded file repeats, with no rejected option to lose. The remaining rows in the following tables wait for the user's yes.
+The user approved the obvious cuts, and they are applied: each row that a script enforces, or whose words a loaded file repeats, with no rejected option to lose. The user kept the five judgement rows. The rows in the Shorten table wait for the user's yes.
 
 ## The test for each row
 
@@ -30,23 +30,23 @@ The user approved the obvious cuts, and they are applied: each row that a script
 
 Every row in `workshop/decisions.md` that is not in the following tables stays as it is.
 
-### Cut
+### Keep
 
-The rows left here hold no script. Each needs a closer look before it is cut.
+The user kept these five rows. They hold no script, and each carries a decision that the `AGENTS.md` files only repeat.
 
-| Decision | What already holds it |
-|---|---|
-| The three roles | The guard's `READER_COMMIT` stops a reader. The pack `AGENTS.md` holds the rest, as text only. |
-| The pack ships the correction loop | No script. The pack `AGENTS.md` holds it in full. |
-| Never ask a non-builder about setup | No script. The pack `AGENTS.md` holds it in full. |
-| What goes in the working style | No script. The two `AGENTS.md` files already show the split. |
-| The pack's goal | No script. The Goal in `AGENTS.md` says the same. |
+| Decision |
+|---|
+| The three roles |
+| The pack ships the correction loop |
+| Never ask a non-builder about setup |
+| What goes in the working style |
+| The pack's goal |
 
 ### Shorten
 
 | Decision | What the row would say |
 |---|---|
-| The model guard | Workshop level: agents and headless runs default to a cheap model. Rejected: forcing one model on every agent, which overrides the redaction agent's `haiku`. |
+| The model guard | Workshop level: agents and headless runs default to a cheap model. Rejected: forcing one model on every agent, which overrides the redaction agent's `haiku`. Story: [right-model-for-the-task](../../learnings/right-model-for-the-task.md). |
 | How a knowledge area starts | Pack level: a new knowledge area starts with no fixed page kinds, and its first ingest writes them. Reason: a team cannot pick folders before it has a page. |
 | Several knowledge areas | Pack level: a wiki holds several knowledge areas, and the generator makes exactly one on day one. The part is a knowledge area, in full. Stories: [settled-taxonomy](../../learnings/settled-taxonomy.md), [several-knowledge-areas](../../learnings/several-knowledge-areas.md). |
 | Timestamps and page front matter | Pack level: the shipped timestamp format is a date only, and every page starts with `title`, `summary`, `created` and `updated`. Reason: an ingest agent cannot know the time of day, and a page needs fields that `check` can read. |
