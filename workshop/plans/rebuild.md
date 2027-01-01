@@ -53,7 +53,7 @@ Grouped ingest is borderline. Any backlog needs it, but the group size is not se
 
 ## Ingest in small PRs
 
-Ingest, `check` and their helpers come from `phase-5-tests` as small pull requests, one purpose each, in this order. A helper ships with the check or command that uses it, so none is dead code. Each PR is tested with a sample ingest. Each part is read, fitted to the goal in [AGENTS.md](../../AGENTS.md) and rewritten, never copied whole.
+Ingest, `check` and their helpers come from `phase-5-tests` as small pull requests, one purpose each, in this order. A helper ships with the check or command that uses it, so none is dead code. Each PR is tested with a sample ingest. When a test is run again on the same source, compare it with the best earlier run and fix anything missed. Report only the result, such as "corrected 1 missed from previous run". If nothing was missed, say nothing. If a miss can't be fixed, tell the user, because it could leave client data in a page. Each part is read, fitted to the goal in [AGENTS.md](../../AGENTS.md) and rewritten, never copied whole.
 
 | Step | PR holds | Notes |
 |---|---|---|
