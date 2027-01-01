@@ -32,7 +32,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| When the user approves it, apply [decisions-cut.md](plans/decisions-cut.md), which cuts the decision rows that a script already holds. | Builder |
+| Write learnings from the builder's private session analysis, with no private path, name or client detail in a story. | Builder |
+| Ask the user for a yes, then apply [decisions-cut.md](plans/decisions-cut.md), which cuts the decision rows that a script already holds. | Builder |
 | After that, run the same test on the rules in the `AGENTS.md` files. | Builder |
 | A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | Knowledge area owner as a role: gather use cases first. | Builder |
