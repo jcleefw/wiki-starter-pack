@@ -59,7 +59,7 @@ No script can check these. They come from repeated corrections found in session 
 ## Compact at break points
 
 
-Don't wait for a warning. Offer a compaction at each break point: {#COMPACT_AT_BREAK}
+Don't wait for a warning. Story: [offer-to-compact](../../learnings/offer-to-compact.md). Offer a compaction at each break point: {#COMPACT_AT_BREAK}
 
 - a decision round just ended (the user said "go" or approved a checklist),
 - an ingest finished (never between a fetch and its ingest),
