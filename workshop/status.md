@@ -38,7 +38,6 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Ingest, `check` and their helpers, one small PR at a time, in the order of [rebuild.md](plans/rebuild.md#ingest-in-small-prs). | Builder |
 | Five more checks, each its own PR placed in the same plan: dead paths in the pack `AGENTS.md`, diary-style decision rows (an extension), the Topics line matching the headings in `decisions.md`, bad or repeated rule IDs, and a growing `held/` folder. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
-| Settle the open improvements from the review of past agent sessions, one at a time, from the list in the builder's private notes. | Builder |
-| After that review: a product brief for rebuilding the pack from scratch with another LLM, covering the problem, what must always hold, how it runs and the traps. | Builder |
+| A product brief for rebuilding the pack from scratch with another LLM, covering the problem, what must always hold, how it runs and the traps. | Builder |
 | After the brief: find which instruction text can go because a script already catches the miss or a strong model does it unprompted. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`, listed in [Becomes a learning](plans/rebuild.md#becomes-a-learning-not-a-pack-rule). | Builder |
