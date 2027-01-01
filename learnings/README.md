@@ -81,6 +81,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | `KEEP_USER_FACTS` | [keep-user-facts.md](keep-user-facts.md) |
 | none | [choices-live-in-the-config.md](choices-live-in-the-config.md) |
 | none | [front-matter-read-first.md](front-matter-read-first.md) |
+| none | [right-model-for-the-task.md](right-model-for-the-task.md) |
 | none | [settled-taxonomy.md](settled-taxonomy.md) |
 | none | [several-knowledge-areas.md](several-knowledge-areas.md) |
 | none | [decision-row-format.md](decision-row-format.md) |
