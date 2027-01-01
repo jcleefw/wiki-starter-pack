@@ -32,14 +32,13 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
-| The test run gave the `wiki-redaction-agent` the printed rules by hand. A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
-| Knowledge area owner as a role: gather use cases first. Parked until then. | Builder |
+| A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
+| Knowledge area owner as a role: gather use cases first. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. | Builder |
-| Ingest, `check` and their helpers, one small PR at a time, in the order of [rebuild.md](plans/rebuild.md#ingest-in-small-prs). Work through it PR by PR and settle that PR's open items when it starts. Next is the page checks. | Builder |
+| Ingest, `check` and their helpers, one small PR at a time, in the order of [rebuild.md](plans/rebuild.md#ingest-in-small-prs). | Builder |
 | Five more checks, each its own PR placed in the same plan: dead paths in the pack `AGENTS.md`, diary-style decision rows (an extension), the Topics line matching the headings in `decisions.md`, bad or repeated rule IDs, and a growing `held/` folder. | Builder |
-| The positional-phrase rule: its name, its story from the `nodejs/TSC` rerun cases, and a plain comment on the function. Ships with its PR in the same plan. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
 | Settle the open improvements from the review of past agent sessions, one at a time, from the list in the builder's private notes. | Builder |
 | After that review: a product brief for rebuilding the pack from scratch with another LLM, covering the problem, what must always hold, how it runs and the traps. | Builder |
 | After the brief: find which instruction text can go because a script already catches the miss or a strong model does it unprompted. | Builder |
-| Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
+| Stories from the phase 5 run notes on `phase-5-tests`, listed in [Becomes a learning](plans/rebuild.md#becomes-a-learning-not-a-pack-rule). | Builder |
