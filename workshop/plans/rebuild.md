@@ -3,7 +3,7 @@ title: Rebuild main in small parts
 status: active
 owner: Builder
 created: 2026-12-22
-updated: 2026-12-29
+updated: 2027-01-01
 decisions: workshop/decisions.md#direction
 ---
 
@@ -138,6 +138,8 @@ A worked example, for the date rule:
 ## Pack picks
 
 What each pack part takes from the parts bins. A row is filled when its part starts. Paths are on `restructure` unless a row says otherwise. Each part is written new: a file listed here is read for ideas and is never copied whole.
+
+Before proposing a part, show the user the smallest version that meets the goal, then list what the old version adds and which of those are personal choices.
 
 | Verdict | Means |
 |---|---|
