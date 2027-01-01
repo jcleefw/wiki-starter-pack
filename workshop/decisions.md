@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2026-12-31 | Workshop level: switch branch by a formula. On `main` with a task, switch without notice. When the user says to, switch. Otherwise, including from any branch that is not `main`, say the branch and why first, then switch: silence counts as yes. Reason: the fault is a silent switch, not the switch. |
 | 2026-12-31 | Pack level: the first ingest of a knowledge area writes its schema into the knowledge area's `AGENTS.md`: page kinds, folders, properties and numbered placement rules. Later ingests follow it. Reason: the lab's agents wrote the same layer, and a flat `pages/` gets its folders only from it. |
 | 2026-12-31 | Pack level: the shipped timestamp format is a date only, `YYYY-MM-DD`, and a team may set a longer one. Every page starts with front matter that holds `title`, `summary`, `created` and `updated`. Reason: an ingest agent cannot know the time of day, and a page needs fields that `check` can read. |
 | 2026-12-31 | Pack level: a wiki has one page style, set once in `wiki.config.json`. A new wiki starts on the `default` style: the Karpathy layers with a flat `pages/` folder and no fixed page kinds. A team may switch later: change the key and re-run ingest over the same sources. Reason: a team cannot pick a style before it has a page. |

@@ -51,7 +51,12 @@ These hold whatever working style a user picks. They protect the records and the
 - **Before a decision, name its level:** the workshop (this repo) or the pack (every wiki). A workshop choice reaches the pack only as a default a user can turn off, and only after the user says so. Story: [name-the-level](learnings/name-the-level.md). {#NAME_THE_LEVEL}
 - **Every rule has one name.** A rule with a check is named by the code its check prints. A rule with no check gets a name as a tag at the end of its line, such as `{#RULE_NAME}`. Story: [rule-names](learnings/rule-names.md). {#RULE_ID_TAG}
 - **Never commit on `main`.** Work on a branch. Work reaches `main` by a small pull request that its author never merges. Rebase on `origin/main` before work. Story: [no-commits-on-main](learnings/no-commits-on-main.md).
-- **Never change the branch without saying so first.** Before you switch branch, name it and say why. A record update or a trim needs no new branch: work for the open PR stays on its branch unless the user says otherwise. The `PreToolUse` hook `scripts/hooks/branch-switch.mjs` asks the user to approve each switch. {#BRANCH_SWITCH_ASK}
+- **Switch branch by this formula, and never without telling the user.** {#BRANCH_SWITCH_ASK}
+  - **On `main` with a task:** switch to a new branch. No notice needed.
+  - **The user tells you to switch:** switch.
+  - **Any other case, including any branch that is not `main`:** say the branch and why in the reply, then switch. Silence from the user counts as yes.
+  - A record update or a trim of the open PR's work is not a reason to switch: it stays on the PR's branch.
+  - The `PreToolUse` hook `scripts/hooks/branch-switch.mjs` asks the user to approve each switch.
 - **`status.md` has no Now section.** Open work goes in the Next table with an owner. Work with a ticket stays on the ticket. Story: [no-now-section](learnings/no-now-section.md). {#NO_NOW_SECTION}
 - **`status.md` holds no git state.** Unpushed commits, open pull requests and what a PR description still says show in git and on the host: they are not rows. {#NO_GIT_STATE_ROWS}
 - **Instruction and record files name a person by role, or say "the user".** Name a person only when a people file resolves the name, with their role from `USER_TYPE`. Story: [role-not-title](learnings/role-not-title.md). {#ROLE_NOT_TITLE}
