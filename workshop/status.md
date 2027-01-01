@@ -3,7 +3,7 @@ title: Status
 status: active
 owner: Builder
 updated: 2027-01-01
-plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md]
+plans: [workshop/plans/rebuild.md, workshop/plans/pack-folders.md, workshop/plans/decisions-cut.md]
 ---
 
 # Status
@@ -32,6 +32,8 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 
 | Step | Owner |
 |---|---|
+| When the user approves it, apply [decisions-cut.md](plans/decisions-cut.md), which cuts the decision rows that a script already holds. | Builder |
+| After that, run the same test on the rules in the `AGENTS.md` files. | Builder |
 | A fresh session running the `add` skill end to end is still untested, so whether the skill passes the rules whole is unknown. | Builder |
 | Knowledge area owner as a role: gather use cases first. | Builder |
 | The pack `PATTERN.md`: add stages, catalogs and evolve, and split rules into `AGENTS.md` and learnings. | Builder |
