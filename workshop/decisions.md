@@ -11,6 +11,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2027-01-01 | Workshop level: agents and headless runs default to a cheap model, and `model-guard.mjs` in the default working style asks before an expensive one. Forks are denied. Reason: the main chat runs on Opus and experiments must not inherit it. Rejected: forcing one model on every agent, which overrides the redaction agent's `haiku`. |
 | 2026-12-31 | Workshop level: switch branch by a formula. On `main` with a task, switch without notice. When the user says to, switch. Otherwise, including from any branch that is not `main`, say the branch and why first, then switch: silence counts as yes. Reason: the fault is a silent switch, not the switch. |
 | 2026-12-31 | Pack level: the first ingest of a knowledge area writes its schema into the knowledge area's `AGENTS.md`: page kinds, folders, properties and numbered placement rules. Later ingests follow it. Reason: the lab's agents wrote the same layer, and a flat `pages/` gets its folders only from it. |
 | 2026-12-31 | Pack level: the shipped timestamp format is a date only, `YYYY-MM-DD`, and a team may set a longer one. Every page starts with front matter that holds `title`, `summary`, `created` and `updated`. Reason: an ingest agent cannot know the time of day, and a page needs fields that `check` can read. |
