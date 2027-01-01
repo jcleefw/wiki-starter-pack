@@ -57,10 +57,10 @@ Ingest, `check` and their helpers come from `phase-5-tests` as small pull reques
 
 | Step | PR holds | Notes |
 |---|---|---|
-| 1 | The `check` runner, `readText`, `walk`, `PLACEHOLDER_BAD` and `ADDED_ROW_*` | Built. They run on what `add` writes today, so only sources are checked. `PLACEHOLDER_LEFT` (a template field left unfilled) needs pages, so it moves to step 5. The `ADDED_ROW_*` rows are not timestamp-checked until step 2. |
-| 2 | `parseTimestamp`, `isTimestamp` and `TIMESTAMP_BAD` | Built. `TIMESTAMP_BAD` checks the `ADDED.md` rows and the `added` field of a Markdown source. The `created` and `updated` fields of a page join it in step 5. |
-| 3 | `parseFootnotes`, `isPathTarget` and the `FOOTNOTE_*` checks | Built. The checks read the footnotes of each page under `pages/` and nothing else on a page, so the rest of the page checks wait for step 5. |
-| 4 | The default page style and the basics of ingestion: a build spec or an ingest sub agent | The default style has a flat `pages/` folder and no fixed page kinds, so the `subject`, `concept` and `how-to` templates and the `saved-answer` template are cut. The build spec is `pack/rules/ingest.md`, which the ingest agent of step 9 wraps. |
+| ~~1~~ | ~~The `check` runner, `readText`, `walk`, `PLACEHOLDER_BAD` and `ADDED_ROW_*`~~ | ~~Built. They run on what `add` writes today, so only sources are checked. `PLACEHOLDER_LEFT` (a template field left unfilled) needs pages, so it moves to step 5. The `ADDED_ROW_*` rows are not timestamp-checked until step 2.~~ |
+| ~~2~~ | ~~`parseTimestamp`, `isTimestamp` and `TIMESTAMP_BAD`~~ | ~~Built. `TIMESTAMP_BAD` checks the `ADDED.md` rows and the `added` field of a Markdown source. The `created` and `updated` fields of a page join it in step 5.~~ |
+| ~~3~~ | ~~`parseFootnotes`, `isPathTarget` and the `FOOTNOTE_*` checks~~ | ~~Built. The checks read the footnotes of each page under `pages/` and nothing else on a page, so the rest of the page checks wait for step 5.~~ |
+| ~~4~~ | ~~The default page style and the basics of ingestion: a build spec or an ingest sub agent~~ | ~~The default style has a flat `pages/` folder and no fixed page kinds, so the `subject`, `concept` and `how-to` templates and the `saved-answer` template are cut. The build spec is `pack/rules/ingest.md`, which the ingest agent of step 9 wraps.~~ |
 | 5 | The page checks `FRONT_MATTER_*`, `LINK_BROKEN` and `PLACEHOLDER_LEFT` | Pages exist once ingest does. |
 | 6 | `ingest.mjs`, its tests and the guard's page lock | Cut the `--answer` run. `--fix` and `ingest.groupSize` are open. It needs a time zone helper, as `add` has. It stamps the `created` and `updated` of a page itself, so the ingest agent never picks a date. |
 | 7 | `renumberFootnotes` and the `footnotes` command | |
@@ -98,7 +98,7 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 | Warn on a row over 350 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
 | Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records`. The pack gets it as an extension. |
 | Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
-| Flag long, overlapping or dead-path decision rows | `decisions-trim.mjs` and the `decision-trim` skill | |
+| ~~Flag long, overlapping or dead-path decision rows~~ | ~~`decisions-trim.mjs` and the `decision-trim` skill~~ | |
 | A changed decision row takes the date of the change | Not on `restructure`. New this session. | Rule is in `AGENTS.md` with no check |
 | Stale references in `learnings/`: branches, dates, commits, rows | Not on `restructure`. New this session. | The user has not yet said yes to building it |
 | A push to `main` is refused, with or without host protection | Not on `restructure`. New this session. | The user has not yet said yes to building it |
@@ -153,9 +153,9 @@ Before proposing a part, show the user the smallest version that meets the goal,
 | Item | Verdict | Note |
 |---|---|---|
 | `pack/PATTERN.md` | Rewrite | A trimmed model doc ships with the layout part. Stages, catalogs and evolve wait for the extension decision, and so does the split into `AGENTS.md` rules and learnings. |
-| `pack/scripts/keywords.mjs`, keywords in config and settings | Cut: personal | `discuss` and `proof` stay in `working-styles/default/`. The hook returns there. |
-| Decision trim settings in `wiki.config.json` | Cut: workshop | |
-| `pack/scripts/violations.mjs` | Cut: workshop | The violation log |
+| ~~`pack/scripts/keywords.mjs`, keywords in config and settings~~ | ~~Cut: personal~~ | ~~`discuss` and `proof` stay in `working-styles/default/`. The hook returns there.~~ |
+| ~~Decision trim settings in `wiki.config.json`~~ | ~~Cut: workshop~~ | |
+| ~~`pack/scripts/violations.mjs`~~ | ~~Cut: workshop~~ | ~~The violation log~~ |
 | `workshop/plans/pack-restructure.md` | Read only | Its layout and seed tree feed this part. Its done-when becomes this part's: a teammate makes a wiki by following `pack/README.md` alone. |
 | `workshop/plans/project-overview-from-scratch.md` | Read only | Superseded, and its examples follow the benchmark wiki. Its "extension point" term feeds the extension decision. |
 

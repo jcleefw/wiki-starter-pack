@@ -35,7 +35,7 @@ The style borrows from the Google developer style guide. It applies to every fil
   - **FYI:** no action needed.
   - **Decision:** the user must make a call. Use this order, in plain words and under about 120 words: what goes wrong without it with one real example, the one change you suggest and whether it adds, updates or removes something, what the user will notice, and your forecast of the answer. Say them again even if an earlier reply gave them. If there is no example, do not ask. Settle where it goes and what it overlaps before you ask, and leave file names, tables and alternatives out until the user asks. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
   - A one-line answer needs no label. An overview names a decision by title and never asks it. The ask appears once, in its own piece.
-- **Start a big answer small.** When an answer would pass about 300 words, or the user is tired or overloaded, give the short answer, a numbered list of the pieces, and piece 1. Before giving the number of pieces, search everywhere the topic could be. List every piece, where you looked and what you did not check. If the number changes later, say what was added and why. Send one piece per reply, numbered ("Piece 2 of 5") and ending with "Got it?", and wait for the user before the next. A report or document the user asked for is exempt. {#SMALL_CHUNKS}
+- **Start a big answer small.** When an answer would pass about 300 words, or the user is tired or overloaded, give the short answer, a numbered list of the pieces, and piece 1. Before giving the number of pieces, search everywhere the topic could be. List every piece, where you looked and what you did not check. If the number changes later, say what was added and why. Send one piece per reply, numbered ("Piece 2 of 5") and ending with "Got it?", and wait for the user before the next. A report or document the user asked for is exempt. Story: [short-answer-first](../../learnings/short-answer-first.md). {#SMALL_CHUNKS}
 - Before a decision, explain how the thing runs: when, who calls it, and at what point. {#EXPLAIN_BEFORE_DECISION}
 
 ## Judgement
@@ -59,7 +59,7 @@ No script can check these. They come from repeated corrections found in session 
 ## Compact at break points
 
 
-Don't wait for a warning. Offer a compaction at each break point: {#COMPACT_AT_BREAK}
+Don't wait for a warning. Story: [offer-to-compact](../../learnings/offer-to-compact.md). Offer a compaction at each break point: {#COMPACT_AT_BREAK}
 
 - a decision round just ended (the user said "go" or approved a checklist),
 - an ingest finished (never between a fetch and its ingest),
