@@ -9,7 +9,7 @@ decisions: workshop/decisions.md
 
 # Plan: cut the decisions a script already holds
 
-Nothing in `workshop/decisions.md` changes until the user approves.
+The user approved the obvious cuts, and they are applied: each row that a script enforces, or whose words a loaded file repeats, with no rejected option to lose. The remaining rows in the following tables wait for the user's yes.
 
 ## The test for each row
 
@@ -32,31 +32,19 @@ Every row in `workshop/decisions.md` that is not in the following tables stays a
 
 ### Cut
 
+The rows left here need a closer look. Four of them (Australian phone numbers, a wiki starts private, the private source cache, the Remove rules) carry a rejected option, which the Keep test says to keep: they should probably move to Shorten.
+
 | Decision | What already holds it |
 |---|---|
-| Switch branch by a formula | `branch-switch.mjs` asks, and `BRANCH_SWITCH_ASK` in `AGENTS.md` holds the formula |
-| The context-size hook is optional | `context-size.mjs` and its tests |
-| An extension is a rule option | `rules.mjs`, and the guard's `RULES_OPTIONS` |
 | The three roles | The guard's `READER_COMMIT` stops a reader. The pack `AGENTS.md` holds the rest, as text only. |
 | Pass 1 removes Australian phone numbers | `add.mjs`. A test fails if other long numbers are removed. |
-| No contacts in `people.md` | The guard's `PEOPLE_CONTACT` |
 | A wiki starts private, and names stay | `wiki.config.json` sets it, and `rules/redaction.md` says why names stay |
 | The private source cache | `.gitignore` hides it, and `AGENTS.md` says where it goes |
-| Internal links and customer IDs | `add.mjs`, the guard's `RULES_OPTIONS`, and `rules/redaction.md` |
 | The Remove rules run in every wiki | `rules.mjs` prints them whatever options are on, and a test checks it |
-| `add` redacts the origin, and how a hold works | `add.mjs` and its tests |
 | The pack ships the correction loop | No script. The pack `AGENTS.md` holds it in full. |
 | Never ask a non-builder about setup | No script. The pack `AGENTS.md` holds it in full. |
 | What goes in the working style | No script. The two `AGENTS.md` files already show the split. |
 | The pack's goal | No script. The Goal in `AGENTS.md` says the same. |
-| The root is the workshop, and only the default style is committed | `.gitignore`, the guard's `PRIVATE_WORD`, and `AGENTS.md` |
-| A story is for a stranger | No script. `STORY_PLAIN_CONTEXT` in `learnings/README.md` holds it. |
-| When a rule needs a story | `story-check.mjs`, and `learnings/README.md` |
-| What the story check does | `story-check.mjs`, whose header says the same |
-| Story front matter | `story-check.mjs`, and `learnings/README.md` |
-| The story index | `story-check.mjs`, and `learnings/README.md` |
-| The profile questions | `profile-check.mjs` and `profile.mjs` |
-| The prompt hook turns on the guard | `profile-check.mjs`, whose header gives the same reason |
 
 ### Shorten
 
