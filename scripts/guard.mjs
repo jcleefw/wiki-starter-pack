@@ -4,7 +4,8 @@
 //   node scripts/guard.mjs install    point this clone's Git hooks at .githooks/
 // Options: --root <workspace>
 // It refuses a commit on main, a staged file whose path or text holds a private word, and a story out of step with its rule (story-check.mjs).
-// It also prints a WARN line, never a block, for each line of workshop/status.md that looks finished or unexplained (STATUS_TRIM, STATUS_LABEL).
+// It also prints a WARN line, never a block, for each line of workshop/status.md that looks finished or unexplained (STATUS_TRIM, STATUS_LABEL),
+// and for each Next row with more than one sentence (STATUS_ROW).
 // The check reads the files on disk. Stage the whole file, or the check may see a different version.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,7 +13,7 @@ import fs from 'node:fs';
 import { DEFAULT_ROOT, git, gitLines } from './lib.mjs';
 import { readProfile } from './profile.mjs';
 import { storyCheck, STORY_DIR, RULE_FILES } from './story-check.mjs';
-import { statusTrim, statusLabels } from '../workshop/scripts/status-trim.mjs';
+import { statusTrim, statusLabels, statusRows } from '../workshop/scripts/status-trim.mjs';
 
 export const HOOKS_DIR = '.githooks';
 // Private words that must never reach this public repo (client names, people), one per line. Git-ignored.
@@ -75,6 +76,7 @@ export function guard({ root = DEFAULT_ROOT, files } = {}) {
   try {
     for (const f of statusTrim(root)) warnings.push({ code: 'STATUS_TRIM', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
     for (const f of statusLabels(root)) warnings.push({ code: 'STATUS_LABEL', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
+    for (const f of statusRows(root)) warnings.push({ code: 'STATUS_ROW', file: `${f.file}:${f.line}`, msg: `${f.reason}: ${f.text.slice(0, 80)}` });
   } catch { /* no status.md here */ }
   return { errors, warnings, checked: staged.length };
 }
