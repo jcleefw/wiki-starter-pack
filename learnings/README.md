@@ -60,6 +60,7 @@ The index of every story, grouped by stage. Add a row here when a story is writt
 | Rule | Story |
 |---|---|
 | `CORRECTION_LOOP` | [when-a-rule-needs-a-script.md](when-a-rule-needs-a-script.md) |
+| `CHECK_BEFORE_CLAIM` | [check-before-you-claim.md](check-before-you-claim.md) |
 | `SESSION_START_READ` | [session-start-read.md](session-start-read.md) |
 | `UPDATE_RECORDS` | [update-records.md](update-records.md) |
 | `NAME_THE_LEVEL` | [name-the-level.md](name-the-level.md) |
