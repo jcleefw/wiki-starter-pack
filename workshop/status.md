@@ -41,4 +41,5 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | Five more checks, each its own PR placed in the same plan: dead paths in the pack `AGENTS.md`, diary-style decision rows (an extension), the Topics line matching the headings in `decisions.md`, bad or repeated rule IDs, and a growing `held/` folder. | Builder |
 | The positional-phrase rule: its name, its story from the `nodejs/TSC` rerun cases, and a plain comment on the function. Ships with its PR in the same plan. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
+| Review of past agent sessions on this repo: settle what the review looks at, then run it in four batches by session length. The queue and its results stay in the builder's private notes. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
