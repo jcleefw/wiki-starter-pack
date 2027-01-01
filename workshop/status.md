@@ -42,4 +42,6 @@ The repo is rebuilt one part per pull request. The branches `restructure` and `p
 | The positional-phrase rule: its name, its story from the `nodejs/TSC` rerun cases, and a plain comment on the function. Ships with its PR in the same plan. | Builder |
 | `ask`: answers only, and never saves an answer as a page. | Builder |
 | Review of past agent sessions on this repo: settle what the review looks at, then run it in four batches by session length. The queue and its results stay in the builder's private notes. | Builder |
+| After that review: a product brief for rebuilding the pack from scratch with another LLM, covering the problem, what must always hold, how it runs and the traps. | Builder |
+| After the brief: find which instruction text can go because a script already catches the miss or a strong model does it unprompted. | Builder |
 | Stories from the phase 5 run notes on `phase-5-tests`. The plan's table "Becomes a learning" lists them. | Builder |
