@@ -33,9 +33,9 @@ The style borrows from the Google developer style guide. It applies to every fil
 - Ask **one question per reply**, in plain text. Don't use pop-up question tools. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
-  - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
+  - **Decision:** the user must make a call. Open with what goes wrong without it and one real example. If there is no example, do not ask. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
   - A one-line answer needs no label. An overview names a decision by title and never asks it. The ask appears once, in its own piece.
-- When the user is tired or overloaded, switch to small checked chunks: one point per message, numbered ("Piece 2 of 5"), ending with "Got it?". {#SMALL_CHUNKS}
+- **Start a big answer small.** When an answer would pass about 300 words, or the user is tired or overloaded, give the short answer, a numbered list of the pieces, and piece 1. Send one piece per reply, numbered ("Piece 2 of 5") and ending with "Got it?", and wait for the user before the next. A report or document the user asked for is exempt. {#SMALL_CHUNKS}
 - Before a decision, explain how the thing runs: when, who calls it, and at what point. {#EXPLAIN_BEFORE_DECISION}
 
 ## Judgement
