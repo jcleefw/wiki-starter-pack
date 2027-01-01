@@ -23,7 +23,7 @@ summary: Never reopen an item the user closed. A row the user removes from the s
 - **A newer version of the same material.** This happened many times. The agent read the new version and a closed item came back with it. In each case the agent added the question to the status file, and did not ask the user whether to reopen it. It happened in three ways:
   - The material said clearly that the question should not return, or the material was fixed so it should not. The question returned anyway.
   - The agent read the wording differently from how a person would, and raised the same question again.
-  - A new word at the start of a sentence in the newer version made the agent treat an old question as new.
+  - A leading word in the newer version made the agent treat an old question as new.
 
 ## What we tried
 
