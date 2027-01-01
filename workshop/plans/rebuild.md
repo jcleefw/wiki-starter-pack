@@ -94,7 +94,7 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 
 | Gap | Where it was | Notes |
 |---|---|---|
-| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | Left out of the pack for now. See Ingest in small PRs. |
+| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | The workshop has it as a flag in `decisions-trim.mjs`, which refuses nothing. Left out of the pack for now. See Ingest in small PRs. |
 | Warn on a row over 350 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
 | Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records`. The pack gets it as an extension. |
 | Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
