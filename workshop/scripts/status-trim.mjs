@@ -47,6 +47,26 @@ export function statusLabels(root = DEFAULT_ROOT, file = STATUS_FILE) {
   return flags;
 }
 
+// A Next row is one sentence of open work. A second sentence is usually history (what was settled) or detail that belongs in the plan or decisions.md.
+// A warning only, and it does not depend on which word the writer picks. The agent moves the extra sentence or keeps it.
+export function sentencesIn(row) {
+  const cell = row.split('|')[1] || '';
+  const t = cell.replace(/`[^`]*`/g, 'x').replace(/\[[^\]]*\]\([^)]*\)/g, 'x');
+  return t.split(/[.!?](?=\s+[A-Z])/).map((x) => x.trim()).filter(Boolean).length;
+}
+
+export function statusRows(root = DEFAULT_ROOT, file = STATUS_FILE) {
+  const flags = [];
+  let inNext = false;
+  readText(path.join(root, file)).split('\n').forEach((line, i) => {
+    if (/^## /.test(line)) inNext = /^## Next\b/.test(line);
+    if (!inNext || !/^\|/.test(line) || /^\|\s*(Step|-)/.test(line)) return;
+    const n = sentencesIn(line);
+    if (n > 1) flags.push({ file, line: i + 1, reason: `${n} sentences: keep the open work, move the rest to the plan or decisions.md`, text: line.trim() });
+  });
+  return flags;
+}
+
 export function statusTrim(root = DEFAULT_ROOT, file = STATUS_FILE) {
   const flags = [];
   readText(path.join(root, file)).split('\n').forEach((line, i) => {
@@ -60,6 +80,7 @@ export function main(argv) {
   const flags = statusTrim(DEFAULT_ROOT, argv[0] || STATUS_FILE);
   for (const f of flags) console.log(`${f.line}\t${f.reason}\t${f.text.slice(0, 110)}`);
   for (const f of statusLabels(DEFAULT_ROOT, argv[0] || STATUS_FILE)) console.log(`${f.line}\t${f.reason}\t${f.text.slice(0, 110)}`);
+  for (const f of statusRows(DEFAULT_ROOT, argv[0] || STATUS_FILE)) console.log(`${f.line}\t${f.reason}\t${f.text.slice(0, 110)}`);
   return 0;
 }
 
