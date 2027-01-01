@@ -19,7 +19,7 @@ summary: Read the status file and the decisions file's topic line first, and aga
 
 ## Cases
 
-Not recorded.
+- **A rule that was often skipped.** The rule alone did not make agents read the files at the start. A hook now loads the status file and the Topics line at the start of a session and after a compaction, so the reading no longer depends on the agent remembering it.
 
 ## What we tried
 
@@ -37,3 +37,4 @@ The records hold what the user decided and what is left. A summary of a conversa
 2. Read the table of each topic before work in that topic.
 3. Read the table again before you record a decision, and when a correction arrives.
 4. When the summary and a record differ, follow the record.
+5. Expect the hook to load the status file and the Topics line for you. Read a topic's table yourself.

@@ -30,12 +30,12 @@ The style borrows from the Google developer style guide. It applies to every fil
 
 ## Working with the user
 
-- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
+- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Ask only about what the user is working on now. Put any other question in the status file under "To discuss", say so in one line, and raise it when the current work is done. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
-  - **Decision:** the user must make a call. Restate its facts in two lines, even if an earlier reply gave them. Give one suggestion and your forecast of the answer. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
+  - **Decision:** the user must make a call. Use this order, in plain words and under about 120 words: what goes wrong without it with one real example, the one change you suggest and whether it adds, updates or removes something, what the user will notice, and your forecast of the answer. Say them again even if an earlier reply gave them. If there is no example, do not ask. Settle where it goes and what it overlaps before you ask, and leave file names, tables and alternatives out until the user asks. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.
   - A one-line answer needs no label. An overview names a decision by title and never asks it. The ask appears once, in its own piece.
-- When the user is tired or overloaded, switch to small checked chunks: one point per message, numbered ("Piece 2 of 5"), ending with "Got it?". {#SMALL_CHUNKS}
+- **Start a big answer small.** When an answer would pass about 300 words, or the user is tired or overloaded, give the short answer, a numbered list of the pieces, and piece 1. Before giving the number of pieces, search everywhere the topic could be. List every piece, where you looked and what you did not check. If the number changes later, say what was added and why. Send one piece per reply, numbered ("Piece 2 of 5") and ending with "Got it?", and wait for the user before the next. A report or document the user asked for is exempt. {#SMALL_CHUNKS}
 - Before a decision, explain how the thing runs: when, who calls it, and at what point. {#EXPLAIN_BEFORE_DECISION}
 
 ## Judgement
@@ -46,7 +46,7 @@ No script can check these. They come from repeated corrections found in session 
 - **Recommend, then act when sure.** Every question carries your recommendation. When your forecast of the answer is confident (the user answered the same way before, or a decision row settles it), do it and report. Ask only when the forecast is uncertain, a row conflicts, or the action is hard to reverse or leaves the repo. {#RECOMMEND_THEN_ACT}
 - **Weigh value first.** Skip cheap extra work on low-value content. {#WEIGH_VALUE}
 - **Closed stays closed.** Never reopen an item the user closed. A row the user removes from `status.md` is closed, and you do not add it back. When an updated source clearly contradicts a closed decision, ask the user whether to reopen it. A vague question that returns stays closed. Story: [closed-stays-closed](../../learnings/closed-stays-closed.md). {#CLOSED_STAYS_CLOSED}
-- **No checkpoint gate.** Undoable repo edits are the agent's call. The human decides tickets, changes in outside tools, pushes, closes and deletes. Never ask to push after a commit: push only when the user says so. {#NO_CHECKPOINT_GATE}
+- **No checkpoint gate.** Undoable repo edits are the agent's call. Commit finished work without asking. When the user asks for a pull request, that covers the commit, the push and opening it. A trim still waits for the user to see the result, unless they already asked for the pull request. The human decides tickets, changes in outside tools, pushes, closes and deletes. Never ask to push after a commit: push only when the user says so. {#NO_CHECKPOINT_GATE}
 - **A long scan or report runs in a separate agent only when the user asks for it.** The agent writes a report and the main thread passes on the result. {#SUBAGENT_ON_ASK}
 - **Lead with what matters.** With several findings, start with the high-severity ones. {#LEAD_WITH_SEVERE}
 - **Review means findings.** When asked to review, return findings. Do not interview the user. {#REVIEW_FINDINGS}

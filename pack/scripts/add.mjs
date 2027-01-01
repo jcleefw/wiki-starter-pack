@@ -43,6 +43,9 @@ export const PATTERNS = [
   { kind: 'password', re: /(?<=\b[a-z][a-z0-9+.-]*:\/\/[^\s:/@]+:)[^\s@/]+(?=@)/gi },
   // The lookahead skips a placeholder, so a redacted line passes add finish.
   { kind: 'secret', re: /(?<=\b(?:api[_-]?key|secret|token|password|passwd)\b["']?\s*[:=]\s*["']?)(?!\[removed: )[^\s"',;]{6,}/gi },
+  // A bare "key:" is often an ordinary field, so its value must look random: 16 or more
+  // characters with a letter and a digit.
+  { kind: 'secret', re: /(?<=\bkey\b["']?\s*[:=]\s*["']?)(?!\[removed: )(?=[^\s"',;]*\d)(?=[^\s"',;]*[a-z])[^\s"',;]{16,}/gi },
   // A role mailbox, such as support@ or info@, is a public contact (KEEP_ORGS), so it stays.
   { kind: 'email', re: /\b(?!(?:support|help|helpdesk|info|contact|enquiries|inquiries|sales|hello|noreply|no-reply)@)[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi },
   { kind: 'phone', re: /\+\d[\d ().-]{7,}\d/g },

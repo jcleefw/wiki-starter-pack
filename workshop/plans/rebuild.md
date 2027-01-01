@@ -3,7 +3,7 @@ title: Rebuild main in small parts
 status: active
 owner: Builder
 created: 2026-12-22
-updated: 2026-12-29
+updated: 2027-01-01
 decisions: workshop/decisions.md#direction
 ---
 
@@ -53,7 +53,7 @@ Grouped ingest is borderline. Any backlog needs it, but the group size is not se
 
 ## Ingest in small PRs
 
-Ingest, `check` and their helpers come from `phase-5-tests` as small pull requests, one purpose each, in this order. A helper ships with the check or command that uses it, so none is dead code. Each PR is tested with a sample ingest. Each part is read, fitted to the goal in [AGENTS.md](../../AGENTS.md) and rewritten, never copied whole.
+Ingest, `check` and their helpers come from `phase-5-tests` as small pull requests, one purpose each, in this order. A helper ships with the check or command that uses it, so none is dead code. Each PR is tested with a sample ingest. When a test is run again on the same source, compare it with the best earlier run and fix anything missed. Report only the result, such as "corrected 1 missed from previous run". If nothing was missed, say nothing. If a miss can't be fixed, tell the user, because it could leave client data in a page. Each part is read, fitted to the goal in [AGENTS.md](../../AGENTS.md) and rewritten, never copied whole.
 
 | Step | PR holds | Notes |
 |---|---|---|
@@ -94,7 +94,7 @@ What the rebuild lacks. Each returns as its own small pull request, not on the b
 
 | Gap | Where it was | Notes |
 |---|---|---|
-| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | Left out of the pack for now. See Ingest in small PRs. |
+| Decision rows must be newest first within a table, and the commit is refused if not | `decisions-check.mjs`, code `DECISIONS_ORDER` | The workshop has it as a flag in `decisions-trim.mjs`, which refuses nothing. Left out of the pack for now. See Ingest in small PRs. |
 | Warn on a row over 350 characters, on an edited or removed row, on a branch with no decision row, and on wording shared by a decision row and a status line | `decisions-check.mjs` | Rules `DECISION_PLAIN` and `UPDATE_RECORDS` have no check here |
 | Refuse a row that reports a conversation or holds two or more dates | `diary-check.mjs`, codes `DIARY_SAID` and `DIARY_DATES` | Backs the story `update-records`. The pack gets it as an extension. |
 | Block counts in plan files | `plan-check.mjs` | Backs `NO_COUNTS` |
@@ -138,6 +138,8 @@ A worked example, for the date rule:
 ## Pack picks
 
 What each pack part takes from the parts bins. A row is filled when its part starts. Paths are on `restructure` unless a row says otherwise. Each part is written new: a file listed here is read for ideas and is never copied whole.
+
+Before proposing a part, show the user the smallest version that meets the goal, then list what the old version adds and which of those are personal choices.
 
 | Verdict | Means |
 |---|---|

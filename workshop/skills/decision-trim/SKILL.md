@@ -1,6 +1,6 @@
 ---
 name: decision-trim
-description: Trim workshop/decisions.md in one pass. A script flags long rows, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions". Does not commit until the user has seen the result.
+description: Trim workshop/decisions.md in one pass. A script flags long rows, rows out of date order, overlapping rows and paths that are gone; you group by topic, look for conflicts and patterns, and propose changes. Use when the user says "trim decisions". Does not commit until the user has seen the result.
 metadata: { layer: engine }
 ---
 
@@ -27,6 +27,7 @@ Rule: a long row is allowed. The trim is a periodic review of all rows together,
    |---|---|
    | Long, and the length is the user's detail | Keep. |
    | Long, with a clause no future agent needs | Propose a cut. Keep every fact the user gave. |
+   | Out of date order | Propose moving the row up, among rows of the same date. If its date is wrong, propose fixing the date. |
    | Two rows overlap | Propose one merged row, in the user's words. |
    | Two rows conflict | Do not pick. Ask the user which stands, one conflict per message. |
    | Names a path that is gone | Fix the path. A pack path, a file made at run time or a branch name is a false positive: say so. |

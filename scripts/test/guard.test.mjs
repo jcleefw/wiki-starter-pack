@@ -71,6 +71,16 @@ test('guard: a finished-looking status line is a warning, and never blocks', () 
   assert.equal(main(['--root', dir]), 0);
 });
 
+test('guard: a Next row with more than one sentence warns, and the commit goes through', () => {
+  const dir = repo('work');
+  fs.mkdirSync(path.join(dir, 'workshop'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '# Status\n\n## Next\n\n| Step | Owner |\n|---|---|\n| Write the parser. The format is agreed. | Builder |\n| Write the docs. | Builder |\n');
+  const { errors, warnings } = guard({ root: dir, files: ['workshop/status.md'] });
+  assert.deepEqual(errors, []);
+  assert.deepEqual(warnings.map((w) => `${w.code} ${w.file}`), ['STATUS_ROW workshop/status.md:7']);
+  assert.equal(main(['--root', dir]), 0);
+});
+
 test('guard: no status.md means no warnings', () => {
   const dir = repo('work');
   assert.deepEqual(guard({ root: dir, files: [] }).warnings, []);

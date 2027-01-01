@@ -64,6 +64,25 @@ test('discuss: read-only Bash passes', () => {
   }
 });
 
+test('discuss: naming the To discuss table does not turn it on', () => {
+  assert.equal(promptAction('add to discuss for monitoring'), null);
+  assert.equal(promptAction('add this to the to discuss table'), null);
+  assert.equal(promptAction('is the To discuss table up to date?'), null);
+  assert.equal(promptAction('add a row, and I want to discuss it'), 'on');
+  assert.equal(promptAction('add to discuss. then discuss the plan'), 'on');
+});
+
+test('discuss: a worktree list and a comparison pass, a real change does not', () => {
+  for (const c of ['git worktree list', 'python3 -c "print(0.6 >= 0.5)"', 'node -e "a >=5"']) assert.equal(bashWrites(c), false, c);
+  for (const c of ['git worktree add ../x', 'git worktree remove x', 'echo x >> f', 'echo x >f', 'git worktree list > f']) assert.equal(bashWrites(c), true, c);
+});
+
+test('discuss: mkdir passes only for plain temp paths outside the repo', () => {
+  for (const c of ['mkdir -p /private/tmp/s/a', 'mkdir /tmp/a /tmp/b && ls', 'mkdir -p /tmp/a 2>/dev/null']) assert.equal(bashWrites(c, '/repo'), false, c);
+  for (const c of ['mkdir docs', 'mkdir /tmp/a docs', 'mkdir -p /repo/a', 'mkdir /tmp/../repo/a', 'mkdir /tmp/$X', 'mkdir /tmp/a > f', 'mkdir /tmp/a && rm f']) assert.equal(bashWrites(c, '/repo'), true, c);
+  assert.equal(bashWrites('mkdir /private/tmp/repo/a', '/tmp/repo'), true);
+});
+
 test('discuss: Edit and Write are blocked in the repo, allowed outside it', () => {
   assert.notEqual(refusal('Edit', { file_path: '/repo/AGENTS.md' }, '/repo'), '');
   assert.notEqual(refusal('Write', { file_path: '/repo/a/b.md' }, '/repo'), '');

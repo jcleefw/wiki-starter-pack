@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Flags rows in workshop/decisions.md for the decision-trim skill: long rows, rows in one topic that share most of their words, and paths a row names that no longer exist.
+// Flags rows in workshop/decisions.md for the decision-trim skill: long rows, rows out of date order, rows in one topic that share most of their words, and paths a row names that no longer exist.
 //   decisions-trim.mjs [<file>]    Prints "topic  line  reason  text". Always exits 0.
 // A flag is a candidate, not an error. Whether two rows conflict, or a long row should stay, is the agent's and the user's call (skill decision-trim).
 import fs from 'node:fs';
@@ -36,9 +36,14 @@ export function decisionsTrim(root = DEFAULT_ROOT, file = DECISIONS_FILE) {
   const flags = [];
   const rows = [];
   let topic = '(no topic)';
+  let prev = null; // the date of the row before, in the same table
   readText(path.join(root, file)).split('\n').forEach((text, i) => {
     if (/^## /.test(text)) topic = text.replace(/^##\s+/, '').trim();
-    else if (isRow(text)) rows.push({ topic, line: i + 1, text, words: words(text) });
+    if (!isRow(text)) { prev = null; return; }
+    const date = text.slice(2, 12);
+    if (prev && date > prev) flags.push({ topic, line: i + 1, reason: `out of order: dated later than the row before it (${prev}), so move it up`, text });
+    prev = date;
+    rows.push({ topic, line: i + 1, text, words: words(text) });
   });
   for (const r of rows) {
     if (r.text.length > LONG_ROW) flags.push({ topic: r.topic, line: r.line, reason: `long: ${r.text.length} characters`, text: r.text });

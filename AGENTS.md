@@ -37,6 +37,7 @@ These hold whatever working style a user picks. They protect the records and the
 - **Check before you claim.** Before I state a fact from outside data, the wiki, fetched sources, a chat thread or the code, I run the "proof" step on myself: I read the source this turn and quote file and line. If I did not read it, I write "not checked", "I infer" or "not shown". {#CHECK_BEFORE_CLAIM}
   - **Run it for:** a fact the user will act or decide on, a fact about what a page, source or file holds, a correction of an earlier claim, an answer to "what does X say".
   - **Also run it for:** git state (pushed, PR open, branch), a claim taken from a summary or snapshot about what the user ruled, and a proposal of a new name, command or mechanism (search for an existing one and cite file and line).
+  - **A script's behaviour:** before describing what a script does, run it on a small example and show the real output. If it is not safe to run, read its code and say it was not run.
   - **Skip it for:** my recommendation or opinion, something the user said that I can quote from this conversation, a source already quoted this turn, process talk (next step, my own work status).
   - **Comparing sources:** give the outside party's API doc, the test page and the project's own code on separate lines, each named. Never merge them into one claim.
   - **Cost:** one quote line per fact, never one per sentence.
@@ -44,7 +45,7 @@ These hold whatever working style a user picks. They protect the records and the
 ## Records
 
 - **Start a session by reading `workshop/status.md` and the Topics line at the top of `workshop/decisions.md`.** Read a topic's table before work in it, before you record a decision, and when a correction arrives. Read both again after a compaction. Story: [session-start-read](learnings/session-start-read.md). {#SESSION_START_READ}
-- **Update both in the turn that changes them.** Work changes: update `workshop/status.md`. The user decides: add a row to `workshop/decisions.md` and say which row. Edit or remove a row, never add an "Amended" note, and date the row by its last change. Story: [update-records](learnings/update-records.md). {#UPDATE_RECORDS}
+- **Update both in the turn that changes them.** Work changes: update `workshop/status.md`. The user decides: add a row to `workshop/decisions.md` and say which row. Before a proposal or a new row, search `workshop/decisions.md` for it, rejected rows included: if a row covers it, name that row, and edit it instead of adding another. Edit or remove a row, never add an "Amended" note, and date the row by its last change. When a check flags a record line, cut what it flags and never reword around it. Story: [update-records](learnings/update-records.md). {#UPDATE_RECORDS}
 - **Where a plan line goes.** Still true after the work merges? **Yes:** `workshop/decisions.md`. **No:** `status.md`. Read the file's header first. {#PLAN_LINE_PLACE}
 - **No counts in `status.md` or any plan.** Link to the list instead. Story: [no-counts](learnings/no-counts.md). {#NO_COUNTS}
 - **Commit in groups by purpose.** One purpose per commit, never one per file. Stage files by name. Story: [commit-by-purpose](learnings/commit-by-purpose.md). {#COMMIT_BY_PURPOSE}
