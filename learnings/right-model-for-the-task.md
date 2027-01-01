@@ -9,7 +9,7 @@ summary: An agent with no model named runs on the main chat's expensive model, a
 
 # Pick the model that fits the task
 
-**Summary.** The main chat runs on an expensive model. An agent that is not told a model takes the same one, so a test run or a fetch costs as much as the hard work. No one sees it until the bill. The fix has three parts. Name a cheap model before a run starts. Keep the expensive model for tasks that need judgement. Let a hook ask the user when an agent would start on an expensive one. The hook only watches agents, so the main chat can still waste tokens by doing cheap work itself.
+**Summary.** The main chat runs on an expensive model. An agent that is not told a model takes the same one, so a test run or a fetch costs as much as the hard work. No one sees it until the bill. The fix has three parts. Name a cheap model before a run starts. Keep the expensive model for tasks that need judgement. Let a hook ask the user when an agent would start on an expensive one. The hook watches agents, workflows and headless runs, so the main chat can still waste tokens by doing cheap work itself.
 
 ## The sources
 
