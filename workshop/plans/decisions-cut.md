@@ -9,7 +9,7 @@ decisions: workshop/decisions.md
 
 # Plan: cut the decisions a script already holds
 
-The user approved the obvious cuts, and they are applied: each row that a script enforces, or whose words a loaded file repeats, with no rejected option to lose. The user kept the five judgement rows. The rows in the Shorten table wait for the user's yes.
+The user approved the obvious cuts, and they are applied: each row that a script enforces, or whose words a loaded file repeats, with no rejected option to lose. The user kept the five judgement rows and approved the Shorten table, which is applied. The timestamps row was left as it stands, because it already holds a shorter wording that names its story.
 
 ## The test for each row
 
@@ -49,7 +49,6 @@ The user kept these five rows. They hold no script, and each carries a decision 
 | The model guard | Workshop level: agents and headless runs default to a cheap model. Rejected: forcing one model on every agent, which overrides the redaction agent's `haiku`. Story: [right-model-for-the-task](../../learnings/right-model-for-the-task.md). |
 | How a knowledge area starts | Pack level: a new knowledge area starts with no fixed page kinds, and its first ingest writes them. Reason: a team cannot pick folders before it has a page. |
 | Several knowledge areas | Pack level: a wiki holds several knowledge areas, and the generator makes exactly one on day one. The part is a knowledge area, in full. Stories: [settled-taxonomy](../../learnings/settled-taxonomy.md), [several-knowledge-areas](../../learnings/several-knowledge-areas.md). |
-| Timestamps and page front matter | Pack level: the shipped timestamp format is a date only, and every page starts with `title`, `summary`, `created` and `updated`. Reason: an ingest agent cannot know the time of day, and a page needs fields that `check` can read. |
 | The `add` step | Pack level: the `wiki-redaction-agent` stays on the cheaper `haiku` model on purpose. Reason: redaction is cheap work. |
 | Status warnings | Pack level: every wiki ships a `status.md`, and the pack has no `status-trim` skill. Reason: how a builder judges and cuts rows may differ from the workshop's. |
 | Support emails | Pack level: pass 1 keeps role mailboxes such as `support@` at any domain. Rejected: a `redaction.publicContacts` list that the user confirms address by address, a question per add for a rare case. |
