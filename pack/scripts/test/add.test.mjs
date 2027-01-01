@@ -66,6 +66,13 @@ test('redact: a private key block becomes one placeholder', () => {
   assert.equal(redact(text).text, 'before\n[removed: private key]\nafter');
 });
 
+test('redact: a bare key with a random value goes, an ordinary key field stays', () => {
+  assert.equal(redact('key: a8f3c19d77e24b60').text, 'key: [removed: secret]');
+  assert.equal(redact('key = "a8f3c19d77e24b60"').text, 'key = "[removed: secret]"');
+  const plain = 'key: customer_name\nKey: open the door first\nkey: internationalisation\nkey: [removed: secret]';
+  assert.equal(redact(plain).text, plain);
+});
+
 test('redact: a secret placeholder is not matched again', () => {
   const text = 'password: [removed: secret]\napi_key = "[removed: secret]"';
   assert.deepEqual(redact(text), { text, hits: [] });
