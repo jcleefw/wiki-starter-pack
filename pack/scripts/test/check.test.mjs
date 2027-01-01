@@ -18,6 +18,8 @@ function makeWiki(sources = {}) {
   const area = path.join(root, 'knowledge-areas', 'demo');
   fs.mkdirSync(path.join(area, 'sources'), { recursive: true });
   fs.writeFileSync(path.join(area, 'knowledge-area.json'), '{ "name": "demo", "parent": null }\n');
+  // The tests below use times with minutes, so they set that format and do not depend on the shipped default.
+  fs.writeFileSync(path.join(root, 'wiki.config.json'), '{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }\n');
   for (const [name, text] of Object.entries(sources)) fs.writeFileSync(path.join(area, 'sources', name), text);
   return root;
 }

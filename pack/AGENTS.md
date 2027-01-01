@@ -9,7 +9,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `knowledge-areas/<name>/` | One knowledge area: a part of the wiki with its own decisions |
 | `knowledge-areas/<name>/decisions.md` | The rules this knowledge area adds to this file |
 | `knowledge-areas/<name>/sources/` | The files the team added to this knowledge area |
-| `knowledge-areas/<name>/pages/` | The pages written from those sources, in `subjects/`, `concepts/` and `how-to/` |
+| `knowledge-areas/<name>/pages/` | The pages written from those sources, in one flat folder |
 | `knowledge-areas/<name>/AGENTS.md` | Optional. Agent rules for this knowledge area only. Read it when you work there. |
 | `knowledge-areas/<name>/knowledge-area.json` | Its name, parent and owner |
 | `PATTERN.md` | How the wiki works: principles, layout, run steps and roles. Read it before work on pages or sources. |
@@ -17,6 +17,7 @@ Every session in this wiki reads this file in full. It holds what a folder listi
 | `wiki.config.json` | Settings, such as the timestamp format |
 | `scripts/` | The commit guard, the profile script, the add script, the check script, the rules printer and the people file reader, with tests |
 | `rules/redaction.md` | What the add step removes from a source and what it keeps |
+| `rules/ingest.md` | How an agent turns sources into pages: the schema the first ingest writes, footnotes, placeholders, one home per fact and the check to run at the end |
 | `rules/dates.md` | How dates are written. Its page style is a choice set in `wiki.config.json`. |
 | `rules/context.md` | What to do when the context-size hook warns. Applies only with the `CONTEXT_SIZE` option on. |
 | `extensions/` | Optional parts a builder turns on. Today: `context-size/`, a prompt hook that warns before compaction. |

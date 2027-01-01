@@ -53,7 +53,7 @@ export function knowledgeAreaDir(root, name) {
 
 // The values a wiki gets when its config leaves a key out.
 export const DEFAULT_CONFIG = Object.freeze({
-  timestamps: Object.freeze({ format: 'YYYY-MM-DD HH:mm' }),
+  timestamps: Object.freeze({ format: 'YYYY-MM-DD' }),
   subjectKind: 'subject',
   // Host lists for the redaction options KEEP_WORK_EMAILS and REDACT_INTERNAL_LINK. A list does nothing while its option is off.
   redaction: Object.freeze({ workEmailDomains: Object.freeze([]), internalHosts: Object.freeze([]) }),

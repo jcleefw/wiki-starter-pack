@@ -38,10 +38,7 @@ knowledge-areas/<name>/
 ├─ decisions.md           rules this knowledge area adds
 ├─ sources/               the files the team added
 │  └─ ADDED.md            when and where each non-Markdown source came from
-├─ pages/
-│  ├─ subjects/           one page per main thing the wiki is about
-│  ├─ concepts/           an idea several subjects share
-│  └─ how-to/             the steps to do one task
+├─ pages/                 the pages, flat: no fixed page kinds
 ├─ index.md               every page, with a one-line summary
 └─ log.md                 one entry per ingest
 ```
@@ -79,7 +76,7 @@ An answer file starts with front matter:
 kind: answer
 question: "Do site A and site B share a quota?"
 confirmed-by: maintainer
-added: 2026-12-23 10:15
+added: 2026-12-23
 ---
 ```
 
@@ -105,11 +102,7 @@ Site A and site B share no quota.[^2]
 
 ## Pages
 
-| Kind | What it is |
-|---|---|
-| Subject page | One of the main things the wiki is about. The project names its subject kind in `wiki.config.json`, such as service, client or component. |
-| Concept page | An idea several subjects share, explained once |
-| How-to page | The steps to do one task, and the conditions before them |
+The default style fixes no page kinds. The first ingest writes the schema into the knowledge area's `AGENTS.md`: the kinds the sources show, such as a vendor or a procedure, the folder of each, and numbered placement rules. A page kind is a group of pages that share a shape. Another style may fix its kinds.
 
 A page is made of:
 
@@ -156,7 +149,7 @@ Each person's answer to the start-up question (role) stays in a private, Git-ign
 Sources, pages and logs carry timestamps in one format. The project sets the format, and the pack ships a default.
 
 ```json
-{ "timestamps": { "format": "YYYY-MM-DD HH:mm" } }
+{ "timestamps": { "format": "YYYY-MM-DD" } }
 ```
 
 Scripts read the format from `wiki.config.json` and never hard-code one.

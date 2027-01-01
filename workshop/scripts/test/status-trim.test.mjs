@@ -40,3 +40,23 @@ test('status labels: a label with its meaning, or a link, is not flagged', () =>
   assert.deepEqual(labelsIn('- Run the `status-trim` skill and `plan-check.mjs`.'), []);
 });
 
+
+import { sentencesIn, statusRows } from '../status-trim.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+test('status rows: a Next row counts its sentences, not its words', () => {
+  assert.equal(sentencesIn('| Build the page checks. | Builder |'), 1);
+  assert.equal(sentencesIn('| Build the page checks. The style is settled. | Builder |'), 2);
+  assert.equal(sentencesIn('| Run `a.b. C` and see [x. Y](u). | Builder |'), 1);
+});
+
+test('status rows: only the Next table is checked', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'st-'));
+  fs.mkdirSync(path.join(dir, 'workshop'));
+  fs.writeFileSync(path.join(dir, 'workshop/status.md'), '## To discuss\n\n| Item | Owner |\n|---|---|\n| One. Two. | B |\n\n## Next\n\n| Step | Owner |\n|---|---|\n| One. | B |\n| One. Two. | B |\n');
+  const flags = statusRows(dir);
+  assert.equal(flags.length, 1);
+  assert.equal(flags[0].line, 12);
+});
