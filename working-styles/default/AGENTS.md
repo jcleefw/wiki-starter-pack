@@ -30,7 +30,7 @@ The style borrows from the Google developer style guide. It applies to every fil
 
 ## Working with the user
 
-- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
+- Ask **one question per reply**, in plain text. Don't use pop-up question tools. Ask only about what the user is working on now. Put any other question in the status file under "To discuss", say so in one line, and raise it when the current work is done. Story: [one-question-per-reply](../../learnings/one-question-per-reply.md). {#ONE_QUESTION}
 - **Label each point of a reply that has more than one point, or any decision.** {#LABEL_POINTS}
   - **FYI:** no action needed.
   - **Decision:** the user must make a call. Use this order, in plain words and under about 120 words: what goes wrong without it with one real example, the one change you suggest and whether it adds, updates or removes something, what the user will notice, and your forecast of the answer. Say them again even if an earlier reply gave them. If there is no example, do not ask. Settle where it goes and what it overlaps before you ask, and leave file names, tables and alternatives out until the user asks. The user's silence means they agree with the forecast, and they speak only to disagree. A batch of items is not an answer: ask each item again, alone. End the reply with one yes/no or A/B question, alone on the last line.

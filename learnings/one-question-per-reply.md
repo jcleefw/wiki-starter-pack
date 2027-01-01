@@ -20,6 +20,7 @@ summary: Ask one question per reply, in plain text. Never use a pop-up question 
 
 - **A pop-up question.** The user can only choose from the options shown. They cannot add context to the answer, and they cannot ask a question before they answer.
 - **Several questions in one reply.** Agents tend to ask many questions at once. When the questions are about the same subject, the user can still manage. When they are about different subjects, they are hard to answer together. The user answers the one that stands out most, so one or a few get answered and the rest are missed.
+- **A side question, repeated.** A user was going through a set of documents one at a time. After each one, the agent added the same question about an unrelated check. The user kept going with the documents, so the agent asked it again. Each reply held one question, but the user had two subjects open at once.
 
 ## What we tried
 
@@ -35,3 +36,4 @@ A user answers what stands out first, so questions about different subjects get 
 - End the reply with one question, alone on the last line.
 - Make it a question the user can answer in a word, and let them say more if they want.
 - Never use a pop-up question tool.
+- Ask only about what the user is working on. Write any other question down where open work is tracked, and raise it when the current work is done.
