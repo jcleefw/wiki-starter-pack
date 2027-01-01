@@ -63,6 +63,7 @@ Read a topic's table before work in that topic.
 
 | Date | Decision |
 |---|---|
+| 2027-01-01 | Workshop level: the hook `session-start.mjs` loads `status.md` and the Topics line at the start of a session and after a compaction. Reason: the rule `SESSION_START_READ` alone was often skipped. Left out from the `restructure` version: the profile, the rules copy and the question template. |
 | 2027-01-01 | Rejected: a hook that refuses a decision reply when no file was read in that turn. Reason: replayed on past sessions, it caught 5 of 11 known cases and would have interrupted 222 of 579 replies, because most misses came from reading too little or the wrong file. |
 | 2026-12-27 | Workshop level: `status.md` and `decisions.md` each have a trim script and skill in `workshop/`. The root guard prints the status one's flags as warnings on every commit, never a block. The decisions one runs by hand. Reason: stale status rows sat unseen, and the long rows already in `decisions.md` would warn every time. |
 | 2026-12-22 | Workshop level: the generator starts a new wiki from the sample in `pack/`, a ready example with the day-one files. It copies only the saved version of the sample, so no private file reaches a team's wiki. It needs a new or empty folder. Story: [generator-starts-from-the-sample](../learnings/generator-starts-from-the-sample.md). |
