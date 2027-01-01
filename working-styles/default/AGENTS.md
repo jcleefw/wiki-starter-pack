@@ -86,3 +86,5 @@ Don't finish the whole checklist first. Context size does not matter for this: a
 | "discuss" | Start a discussion. Approving one item only queues it as a checklist. Implement nothing until the user says "go". {#KEYWORD_DISCUSS} |
 
 Optional hook: `working-styles/default/hooks/discuss-mode.mjs` blocks file changes while discuss or proof mode is on. It is a personal option. Turn it on in your git-ignored `.claude/settings.local.json`, on `UserPromptSubmit` and on `PreToolUse` with the matcher `Edit|Write|NotebookEdit|Bash`. Tests: `node --test working-styles/default/hooks/test/`.
+
+Optional hook: `working-styles/default/hooks/model-guard.mjs` asks before an agent starts on an expensive model. Turn it on in the same file, on `PreToolUse` with the matcher `Agent|Task|Workflow|Bash`, with `CLAUDE_CODE_SUBAGENT_MODEL` set and `Agent(fork)` denied.
